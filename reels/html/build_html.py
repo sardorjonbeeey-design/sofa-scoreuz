@@ -82,6 +82,68 @@ scene = f'''
  </g>
 </svg>'''
 
+
+EXTRA_CSS = ""
+if spec.get("scene") == "shade":
+    r2 = random.Random(5)
+    canopy = [(188,272,58),(250,232,68),(316,270,60),(228,306,52),(292,308,48),(262,276,56)]
+    ring = "".join(f'<circle cx="{x}" cy="{y}" r="{r+4}" fill="{pal["ink"]}"/>' for x,y,r in canopy)
+    leaf = "".join(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{"#86A06B" if i%2==0 else "#93AC78"}"/>' for i,(x,y,r) in enumerate(canopy))
+    sand = "".join(f'<circle class="sd" cx="-10" cy="{r2.uniform(395,575):.0f}" r="{r2.uniform(1.2,2.4):.1f}" fill="#D2A95E" '
+                   f'style="--p:{r2.uniform(3.2,6.5):.1f}s;--o:-{r2.uniform(0,6):.1f}s"/>' for _ in range(34))
+    rays = "".join(f'<line x1="{470+78*__import__("math").cos(a*0.3927):.1f}" y1="{130+78*__import__("math").sin(a*0.3927):.1f}" '
+                   f'x2="{470+104*__import__("math").cos(a*0.3927):.1f}" y2="{130+104*__import__("math").sin(a*0.3927):.1f}" '
+                   f'stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/>' for a in range(16))
+    scene = f"""
+<svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D487"/><stop offset="1" stop-color="#FAE8C3"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></radialGradient>
+  <clipPath id="card"><rect x="40" y="40" width="520" height="560" rx="30"/></clipPath>
+ </defs>
+ <g class="reveal">
+  <g clip-path="url(#card)">
+   <rect x="40" y="40" width="520" height="560" fill="url(#sk)"/>
+   <circle cx="470" cy="130" r="150" fill="url(#sg)" class="breathe"/>
+   <g class="rays">{rays}</g>
+   <circle cx="470" cy="130" r="58" fill="#F3B63F" stroke="{pal['ink']}" stroke-width="4"/>
+   <g class="bird" style="--p:19s;--o:-4s"><path d="M0,0 q8,-9 16,0 q8,-9 16,0" stroke="{pal['ink']}" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+   <g class="bird" style="--p:25s;--o:-15s;--y:34px"><path d="M0,0 q6,-7 12,0 q6,-7 12,0" stroke="{pal['ink']}" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+   <path d="M30,455 C140,418 260,430 360,448 C450,462 520,440 580,436 L580,610 L30,610 Z" fill="#EBCB8C"/>
+   <path d="M30,500 C150,478 300,490 420,505 C500,515 540,500 580,495" stroke="#D9B26A" stroke-width="3" fill="none"/>
+   <g transform="translate(-35.5 -113) scale(1.25)">
+   <ellipse class="shadow" cx="262" cy="458" rx="165" ry="22" fill="#A9803F" opacity=".38"/>
+   <path d="M222,452 C226,405 220,350 232,300 L260,300 C264,350 258,405 264,452 Z" fill="#9A7650" stroke="{pal['ink']}" stroke-width="4" stroke-linejoin="round"/>
+   <g class="canopy">{ring}{leaf}
+     <circle class="lf" cx="214" cy="250" r="5" fill="#A9C28A" style="--o:-1s"/><circle class="lf" cx="290" cy="232" r="5" fill="#A9C28A" style="--o:-2.3s"/><circle class="lf" cx="262" cy="300" r="5" fill="#A9C28A" style="--o:-.4s"/></g>
+   <ellipse cx="262" cy="470" rx="74" ry="14" fill="#C97B5A" stroke="{pal['ink']}" stroke-width="3"/>
+   <g class="tea"><path d="M226,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal['ink']}" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M276,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal['ink']}" stroke-width="3" stroke-linejoin="round"/></g>
+   <path class="steam" d="M239,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-.6s"/>
+   <path class="steam" d="M289,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-1.8s"/>
+   </g>
+   {sand}
+  </g>
+  <rect class="draw" x="40" y="40" width="520" height="560" rx="30" fill="none" stroke="{pal['ink']}" stroke-width="5" pathLength="1"/>
+ </g>
+</svg>"""
+    EXTRA_CSS = """
+.rays{transform-origin:470px 130px;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bird{animation:fly var(--p) linear infinite var(--o);transform:translate(-60px,calc(70px + var(--y,0px)))}
+@keyframes fly{from{transform:translate(-60px,calc(70px + var(--y,0px)))}50%{transform:translate(300px,calc(50px + var(--y,0px)))}to{transform:translate(680px,calc(80px + var(--y,0px)))}}
+.canopy{transform-origin:250px 450px;animation:cs 4.5s ease-in-out infinite alternate}
+@keyframes cs{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.lf{animation:lf 3.2s ease-in infinite var(--o)}
+@keyframes lf{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(26px,170px) rotate(160deg);opacity:0}}
+.shadow{transform-box:fill-box;transform-origin:30% 50%;animation:shd 4s cubic-bezier(.4,0,.2,1) both 1.6s}
+@keyframes shd{from{transform:scaleX(.45);opacity:.1}to{transform:scaleX(1);opacity:.38}}
+.steam{stroke-dasharray:60;animation:st 2.6s ease-in-out infinite var(--o)}
+@keyframes st{0%{stroke-dashoffset:60;opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-10px)}}
+.sd{animation:sd var(--p) linear infinite var(--o)}
+@keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
+"""
+
 # ---------- text ----------
 def esc(s): return html.escape(s, quote=False)
 
@@ -103,6 +165,8 @@ caps = "".join(caption_html(i, c) for i, c in enumerate(spec["captions"]))
 arabic = hd["arabic"]; hw = hd.get("arabic_highlight", "")
 arabic_html = esc(arabic).replace(esc(hw), f'<span class="hl" style="--hd:{hd["highlight_at"]}s">{esc(hw)}</span>') if hw else esc(arabic)
 
+e = spec.get("end_card")
+endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="h">{esc(e["headline"])}</div><div class="s">{esc(e.get("sub",""))}</div></div>' if e else ""
 box = spec["illustration_box"]; sx, sy, sw, sh = 60, 310, 600, 640   # scene placed like the PNG pipeline
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}}
@@ -166,11 +230,17 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .mk::before{{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
  transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}}
 @keyframes mw{{to{{transform:scaleX(1)}}}}
+{EXTRA_CSS}
+.end{{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}}
+@keyframes endin{{to{{opacity:1}}}}
+.end .h{{font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}}
+.end .s{{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}}
 </style></head><body><div id="page">
 <div class="glow"></div>
 <div id="head"><div class="ar">{arabic_html}</div><div class="tr">{esc(hd['translation'])}</div><div class="rf">{esc(hd['reference'])}</div></div>
 <div id="stage">{scene}</div>
 <div id="caps">{caps}</div>
+{endcard}
 </div></body></html>'''
 out = os.path.join(ROOT, "html", spec["id"] + ".html")
 open(out, "w").write(doc); print(out)

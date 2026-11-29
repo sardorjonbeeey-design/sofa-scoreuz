@@ -1,0 +1,73 @@
+{
+  "id": "09_soya_ostida",
+  "topic": "Do'stlik / soya ostida (Sahih Muslim)",
+  "scene": "shade",
+  "duration": 18.0,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "caption_y": 1046,
+  "palette": {
+    "bg": "#F1EBD6",
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227"
+  },
+  "header": {
+    "y": 175,
+    "arabic": "أَيْنَ الْمُتَحَابُّونَ بِجَلَالِي الْيَوْمَ أُظِلُّهُمْ فِي ظِلِّي",
+    "arabic_highlight": "ظِلِّي",
+    "arabic_size": 40,
+    "highlight_at": 12.3,
+    "translation": "«Qiyomat kuni Alloh shunday deydi»",
+    "translation_size": 22,
+    "reference": "Hadisi qudsiy · Sahih Muslim"
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.6,
+      "text": "Sizda shunday doʻst bormi"
+    },
+    {
+      "start": 2.12,
+      "end": 3.44,
+      "text": "Dunyo uchun emas,"
+    },
+    {
+      "start": 3.56,
+      "end": 5.12,
+      "text": "Alloh uchun sevadigan?"
+    },
+    {
+      "start": 5.44,
+      "end": 7.6,
+      "text": "Qiyomat kuni Alloh aytadi:"
+    },
+    {
+      "start": 7.64,
+      "end": 10.19,
+      "text": "«Meni deb bir-birini\nsevganlar qani?»"
+    },
+    {
+      "start": 10.4,
+      "end": 13.17,
+      "text": "«Bugun ularni Oʻz soyamda\nsoyalataman.»"
+    },
+    {
+      "start": 13.36,
+      "end": 15.84,
+      "text": "Soyadan boshqa soya\nyoʻq kunda."
+    }
+  ],
+  "end_card": {
+    "start": 15.9,
+    "headline": "Oʻsha doʻstingizga yuboring.",
+    "sub": "@18.sakinat"
+  }
+}
