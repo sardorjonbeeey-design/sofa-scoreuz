@@ -1,0 +1,72 @@
+{
+  "id": "11_rahmat_v2",
+  "scene": "door",
+  "scene_t": 8.05,
+  "duration": 16.3,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E7D8"
+  },
+  "header": {
+    "arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ",
+    "arabic_highlight": "رَحْمَةِ",
+    "translation": "«Alloh taolo aytdi»",
+    "reference": "Zumar surasi · 39:53",
+    "highlight_at": 9.32,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.24,
+      "text": "Oʻzingni juda yomon\nhis qilyapsanmi?",
+      "highlight": [
+        "yomon"
+      ]
+    },
+    {
+      "start": 2.72,
+      "end": 6.24,
+      "text": "Gunohlaring seni Undan\nuzoqlashtirdi deb oʻylaysanmi?"
+    },
+    {
+      "start": 6.32,
+      "end": 8.0,
+      "text": "Alloh taolo aytdi:"
+    },
+    {
+      "start": 8.05,
+      "end": 10.88,
+      "text": "«Allohning rahmatidan\nnoumid boʻlmanglar.»",
+      "highlight": [
+        "rahmatidan"
+      ]
+    },
+    {
+      "start": 11.04,
+      "end": 12.56,
+      "text": "Eshik hali ochiq.",
+      "highlight": [
+        "ochiq."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 12.7,
+    "headline": "Kimdir buni bugun eshitishi kerak.",
+    "sub": "@18.sakinat"
+  }
+}

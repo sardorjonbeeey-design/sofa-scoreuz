@@ -144,6 +144,89 @@ if spec.get("scene") == "shade":
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
 """
 
+if spec.get("scene") in ("lantern", "door"):
+    T = float(spec.get("scene_t", 8))
+    r3 = random.Random(21)
+    CREAM = "#F3E7C8"
+    stars3 = "".join(f'<circle class="tw" cx="{r3.uniform(60,540):.0f}" cy="{r3.uniform(60,380):.0f}" r="{r3.choice([1.2,1.6,2.0,2.4])}" fill="#F7EBCB" '
+                     f'style="--p:{r3.uniform(1.6,4.2):.2f}s;--o:-{r3.uniform(0,6):.2f}s"/>' for _ in range(46))
+    head = f"""<svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="nk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2232"/><stop offset="1" stop-color="#3B3652"/></linearGradient>
+  <radialGradient id="wg"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="1" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="bm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".0"/><stop offset=".5" stop-color="#FFE9A8" stop-opacity=".55"/><stop offset="1" stop-color="#FFE9A8" stop-opacity=".0"/></linearGradient>
+  <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9A8" stop-opacity=".85"/><stop offset="1" stop-color="#FFE9A8" stop-opacity=".05"/></linearGradient>
+  <clipPath id="card"><rect x="40" y="40" width="520" height="560" rx="30"/></clipPath>
+ </defs><g class="reveal"><g clip-path="url(#card)"><rect x="40" y="40" width="520" height="560" fill="url(#nk)"/>{stars3}"""
+    tail = f"""</g><rect class="draw" x="40" y="40" width="520" height="560" rx="30" fill="none" stroke="{pal['ink']}" stroke-width="5" pathLength="1"/></g></svg>"""
+    if spec["scene"] == "lantern":
+        rings = "".join(f'<circle class="rg" cx="300" cy="470" r="14" fill="none" stroke="#F2D98B" stroke-width="2.5" style="--o:-{i*1.1:.1f}s"/>' for i in range(3))
+        blades = "".join(f'<path class="gr" d="M{x},560 q{r3.uniform(-6,6):.0f},-{r3.uniform(14,26):.0f} {r3.uniform(-8,8):.0f},-{r3.uniform(26,40):.0f}" stroke="#2B3046" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-{r3.uniform(0,4):.1f}s"/>' for x in range(60,560,14))
+        scene = head + f"""
+   <circle class="ans" cx="300" cy="135" r="9" fill="#FFF3C4"/>
+   <circle class="ansg" cx="300" cy="135" r="70" fill="url(#wg)"/>
+   <polygon class="beam" points="296,140 304,140 340,470 260,470" fill="url(#bm)"/>
+   <line class="sh" x1="90" y1="90" x2="150" y2="130" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="--o:-3s"/>
+   <line class="sh" x1="360" y1="70" x2="420" y2="110" stroke="#fff" stroke-width="2.5" stroke-linecap="round" style="--o:-8s"/>
+   <path d="M30,520 C120,480 220,500 300,490 C390,480 470,495 580,470 L580,610 L30,610 Z" fill="#171B2A"/>
+   {blades}{rings}
+   <circle class="fl" cx="300" cy="468" r="46" fill="url(#wg)"/>
+   <path d="M284,500 h32 l-4,-46 h-24 z" fill="#FFE9A8" stroke="{CREAM}" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M280,454 h40 l-6,-16 h-28 z" fill="#171B2A" stroke="{CREAM}" stroke-width="3.5" stroke-linejoin="round"/>
+   <path d="M293,438 q7,-16 14,0" stroke="{CREAM}" stroke-width="3.5" fill="none"/>
+   <path class="fl2" d="M300,494 q-9,-14 0,-30 q9,16 0,30z" fill="#E8A53A"/>
+   <rect x="280" y="500" width="40" height="7" rx="2" fill="{CREAM}"/>""" + tail
+        extra = f"""
+.ans{{animation:an 2.2s ease-out both {T}s}}
+@keyframes an{{from{{r:4;opacity:.3}}to{{r:15;opacity:1}}}}
+.ansg{{opacity:0;animation:ag 2.4s ease-out both {T}s,breathe 3s ease-in-out infinite alternate {T+2.4}s}}
+@keyframes ag{{to{{opacity:1}}}}@keyframes breathe{{from{{opacity:.6}}to{{opacity:1}}}}
+.beam{{opacity:0;animation:bm 2.6s ease-out both {T+0.8}s}}
+@keyframes bm{{to{{opacity:1}}}}
+.rg{{animation:rg 3.3s ease-out infinite var(--o)}}
+@keyframes rg{{from{{r:14;opacity:.9}}to{{r:230;opacity:0}}}}
+.fl{{animation:fl .9s ease-in-out infinite alternate}}
+@keyframes fl{{from{{opacity:.7;transform:scale(.94)}}to{{opacity:1;transform:scale(1.05)}}}}
+.fl,.fl2{{transform-box:fill-box;transform-origin:50% 100%}}
+.fl2{{animation:fl2 .6s ease-in-out infinite alternate}}
+@keyframes fl2{{from{{transform:scale(.92,.9)}}to{{transform:scale(1.06,1.12) skewX(3deg)}}}}
+.sh{{opacity:0;animation:sh2 9s linear infinite var(--o)}}
+@keyframes sh2{{0%{{opacity:0;transform:translate(0,0)}}4%{{opacity:1}}10%{{opacity:0;transform:translate(180px,120px)}}100%{{opacity:0}}}}
+.gr{{transform-box:fill-box;transform-origin:50% 100%;animation:gs 3s ease-in-out infinite alternate var(--o)}}
+@keyframes gs{{from{{transform:rotate(-5deg)}}to{{transform:rotate(5deg)}}}}
+"""
+    else:
+        dust = "".join(f'<circle class="dm" cx="{r3.uniform(210,330):.0f}" cy="{r3.uniform(300,520):.0f}" r="{r3.uniform(1,2.4):.1f}" fill="#FFF3C4" style="--p:{r3.uniform(4,8):.1f}s;--o:-{r3.uniform(0,8):.1f}s"/>' for _ in range(26))
+        rain = "".join((lambda x: f'<line class="rn" x1="{x:.0f}" y1="-40" x2="{x-5:.0f}" y2="-12" style="--p:{r3.uniform(.9,1.5):.2f}s;--o:-{r3.uniform(0,2):.2f}s;opacity:{r3.uniform(.25,.5):.2f}"/>')(r3.uniform(40,560)) for _ in range(44))
+        scene = head + f"""
+   <g class="rainstop">{rain}</g>
+   <rect x="40" y="470" width="520" height="130" fill="#14172A"/>
+   <rect x="170" y="140" width="260" height="360" rx="6" fill="#222638" stroke="{CREAM}" stroke-width="4"/>
+   <polygon class="spill" points="210,500 390,500 470,600 130,600" fill="url(#spill)"/>
+   <rect class="opn" x="196" y="166" width="208" height="334" fill="#FFE2A0"/>
+   <circle class="breathe" cx="300" cy="330" r="190" fill="url(#wg)" opacity=".55"/>
+   <g class="dust">{dust}</g>
+   <g class="dp"><rect x="196" y="166" width="208" height="334" fill="#6D4B34" stroke="{CREAM}" stroke-width="4"/>
+     <rect x="216" y="190" width="68" height="120" rx="4" fill="none" stroke="#4B3322" stroke-width="3"/><rect x="316" y="190" width="68" height="120" rx="4" fill="none" stroke="#4B3322" stroke-width="3"/>
+     <rect x="216" y="340" width="68" height="130" rx="4" fill="none" stroke="#4B3322" stroke-width="3"/><rect x="316" y="340" width="68" height="130" rx="4" fill="none" stroke="#4B3322" stroke-width="3"/>
+     <circle cx="372" cy="340" r="7" fill="#E8C66A"/></g>
+   <rect x="156" y="500" width="288" height="14" rx="3" fill="#3A3F55" stroke="{CREAM}" stroke-width="3"/>""" + tail
+        extra = f"""
+.dp{{transform-box:fill-box;transform-origin:0% 50%;animation:op {max(T,4)+1}s cubic-bezier(.45,0,.2,1) both 2.2s}}
+@keyframes op{{from{{transform:scaleX(1)}}to{{transform:scaleX(.22)}}}}
+.spill{{opacity:.08;animation:spl {max(T,4)+1}s ease-out both 2.2s}}
+@keyframes spl{{to{{opacity:1}}}}
+.dm{{animation:dm var(--p) ease-in-out infinite alternate var(--o)}}
+@keyframes dm{{from{{transform:translate(0,0);opacity:.2}}to{{transform:translate(14px,-40px);opacity:.95}}}}
+.dust{{opacity:0;animation:fadein 2s ease both {T-3}s}}
+.rn{{stroke:#C9D2E4;stroke-width:1.3;animation:rn var(--p) linear infinite var(--o)}}
+@keyframes rn{{from{{transform:translate(0,0)}}to{{transform:translate(-60px,640px)}}}}
+.rainstop{{animation:rs 2.5s ease both {T}s}}
+@keyframes rs{{to{{opacity:0}}}}
+"""
+    scene = scene
+    EXTRA_CSS = extra
+
 # ---------- text ----------
 def esc(s): return html.escape(s, quote=False)
 
@@ -233,7 +316,7 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 {EXTRA_CSS}
 .end{{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}}
 @keyframes endin{{to{{opacity:1}}}}
-.end .h{{font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}}
+.end .h{{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}}
 .end .s{{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}}
 </style></head><body><div id="page">
 <div class="glow"></div>

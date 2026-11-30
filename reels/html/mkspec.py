@@ -1,0 +1,53 @@
+import json, os, sys, subprocess
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from make_spec import load_alignment, audio_duration
+R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAL = {"ink":"#3B352C","muted":"#7A7265","faint":"#A79E90","highlight":"#F2D98B","gold":"#C9A227"}
+
+def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, end, hl_frac=0.62, arabic_size=44):
+    d = f"{R}/assets/{vid}/"
+    chars, st, en = load_alignment(d + "timestamps.json"); j = "".join(chars)
+    dur = audio_duration(d + "voice.mp3")
+    caps, cur = [], 0
+    for text, a_s, a_e, hl in phrases:
+        a = j.find(a_s, cur); assert a >= 0, a_s
+        b = j.find(a_e, a) + len(a_e); assert b > a, a_e
+        cur = b
+        c = {"start": round(st[a], 2), "end": round(en[min(b, len(en)) - 1], 2), "text": text}
+        if hl: c["highlight"] = hl
+        caps.append(c)
+    last = caps.pop()                      # final spoken line becomes the end card
+    v = caps[verse_idx]
+    header["highlight_at"] = round(v["start"] + (v["end"] - v["start"]) * hl_frac, 2)
+    header.setdefault("arabic_size", arabic_size); header.setdefault("translation_size", 22); header.setdefault("y", 175)
+    spec = {"id": vid, "scene": scene, "scene_t": round(caps[scene_t_idx]["start"] + scene_t_off, 2),
+            "duration": round(dur + 0.5, 2), "caption_y": 1046, "illustration_box": [110, 320, 610, 820],
+            "palette": dict(PAL, bg=bg), "header": header, "captions": caps,
+            "end_card": {"start": round(last["start"] - 0.1, 2), "headline": end, "sub": "@18.sakinat"}}
+    json.dump(spec, open(f"{R}/videos/{vid}.json", "w"), ensure_ascii=False, indent=2)
+    print(vid, spec["duration"], spec["scene_t"], spec["header"]["highlight_at"]); [print(" ", c) for c in caps]
+
+if __name__ == "__main__":
+    which = sys.argv[1]
+    if which == "10":
+        make("10_zikr_v2", "lantern", "#EBE7F0",
+             {"arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ", "arabic_highlight": "أَذْكُرْكُمْ",
+              "translation": "«Alloh taolo aytdi»", "reference": "Baqara surasi · 2:152"},
+             [("Uni oxirgi marta\nqachon eslading?", "Uni oxirgi", "eslading?", ["eslading?"]),
+              ("Alloh taolo aytdi:", "Alloh taolo", "aytdi:", None),
+              ("«Meni eslanglar,\nMen sizlarni eslayman.»", "«Meni", "eslayman.»", ["Men"]),
+              ("Sen bir soʻz desang —\nU seni eslaydi.", "Sen bir", "eslaydi.", ["eslaydi."]),
+              ("Hozir shu yerga yoz:\nSubhanalloh.", "Hozir shu", "Subhanalloh.", ["Subhanalloh."]),
+              ("", "Bir doʻstingizga", "yuboring.", None)],
+             verse_idx=2, scene_t_idx=3, scene_t_off=0.5, end="Bir doʻstingizga yuboring.")
+    else:
+        make("11_rahmat_v2", "door", "#F1E7D8",
+             {"arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ", "arabic_highlight": "رَحْمَةِ",
+              "translation": "«Alloh taolo aytdi»", "reference": "Zumar surasi · 39:53"},
+             [("Oʻzingni juda yomon\nhis qilyapsanmi?", "Oʻzingni", "qilyapsanmi?", ["yomon"]),
+              ("Gunohlaring seni Undan\nuzoqlashtirdi deb oʻylaysanmi?", "Gunohlaring", "oʻylaysanmi?", None),
+              ("Alloh taolo aytdi:", "Alloh taolo", "aytdi:", None),
+              ("«Allohning rahmatidan\nnoumid boʻlmanglar.»", "«Allohning", "boʻlmanglar.»", ["rahmatidan"]),
+              ("Eshik hali ochiq.", "Eshik hali", "ochiq.", ["ochiq."]),
+              ("", "Kimdir buni", "Yuboring.", None)],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="Kimdir buni bugun eshitishi kerak.", hl_frac=0.45)
