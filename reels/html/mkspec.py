@@ -30,7 +30,7 @@ def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, e
 if __name__ == "__main__":
     which = sys.argv[1]
     if which == "10":
-        make("10_zikr_v2", "lantern", "#EBE7F0",
+        make(sys.argv[2] if len(sys.argv)>2 else "10_zikr_v2", "lantern", "#EBE7F0",
              {"arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ", "arabic_highlight": "أَذْكُرْكُمْ",
               "translation": "«Alloh taolo aytdi»", "reference": "Baqara surasi · 2:152"},
              [("Uni oxirgi marta\nqachon eslading?", "Uni oxirgi", "eslading?", ["eslading?"]),
