@@ -43,6 +43,19 @@ if __name__ == "__main__":
               ("Hozir shu yerga yoz:\nSubhanalloh.", "Hozir shu", "Subhanalloh.", ["Subhanalloh."]),
               ("", "Bir doʻstingizga", "yuboring.", None)],
              verse_idx=2, scene_t_idx=3, scene_t_off=0.5, end="Bir doʻstingizga yuboring.")
+    elif which == "12":
+        make("12_gʻoyibona".replace("ʻ","g") if False else "12_goyibona_duo", "thread", "#EFE8DC",
+             {"arabic": "آمِينَ وَلَكَ بِمِثْلٍ", "arabic_highlight": "بِمِثْلٍ",
+              "translation": "«Farishta shunday deydi»", "reference": "Hadis · Sahih Muslim"},
+             [("Doʻstingga bilintirmasdan\nduo qilganmisan?", "Doʻstingga", "qilganmisan?", ["duo"]),
+              ("Paygʻambarimiz aytdilar:", "Paygʻambarimiz", "aytdilar:", None),
+              ("«Kim birodari uchun\nyoʻqligida duo qilsa,", "«Kim", "qilsa,", None),
+              ("farishta aytadi:\n«Omin, senga ham\nshunday boʻlsin.»", "farishta", "boʻlsin.»", ["Omin"]),
+              ("Bir duo —\nikki kishiga.", "Bir duo", "kishiga.", None),
+              ("Hozir doʻstingni eslab,\nbitta duo qil.", "Hozir", "duo qil.", None),
+              ("Izohda faqat\n«Omin» deb yoz.", "Izohda", "yoz.", ["Omin"]),
+              ("", "Doʻstingga yuboring", "yuboring.", None)],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.3, end="Doʻstingga yuboring.", hl_frac=0.3)
     else:
         make("11_rahmat_v2", "door", "#F1E7D8",
              {"arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ", "arabic_highlight": "رَحْمَةِ",

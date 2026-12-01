@@ -144,7 +144,7 @@ if spec.get("scene") == "shade":
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
 """
 
-if spec.get("scene") in ("lantern", "door"):
+if spec.get("scene") in ("lantern", "door", "thread"):
     T = float(spec.get("scene_t", 8))
     r3 = random.Random(21)
     CREAM = "#F3E7C8"
@@ -194,6 +194,38 @@ if spec.get("scene") in ("lantern", "door"):
 @keyframes sh2{{0%{{opacity:0;transform:translate(0,0)}}4%{{opacity:1}}10%{{opacity:0;transform:translate(180px,120px)}}100%{{opacity:0}}}}
 .gr{{transform-box:fill-box;transform-origin:50% 100%;animation:gs 3s ease-in-out infinite alternate var(--o)}}
 @keyframes gs{{from{{transform:rotate(-5deg)}}to{{transform:rotate(5deg)}}}}
+"""
+    elif spec["scene"] == "thread":
+        A1 = "M178,478 Q300,120 422,478"; A2 = "M422,490 Q300,250 178,490"
+        scene = head + f"""
+   <path d="M410,120 m0,0" />
+   <circle cx="450" cy="120" r="26" fill="#F3E7C8"/><circle cx="462" cy="112" r="23" fill="#2A2E40"/>
+   <path d="M30,540 L30,470 L60,470 L60,440 L96,440 L96,470 L120,470 L120,540 Z" fill="#171B2A"/>
+   <path d="M480,540 L480,455 L505,455 L505,425 L540,425 L540,455 L570,455 L570,540 Z" fill="#171B2A"/>
+   <rect x="120" y="440" width="120" height="170" fill="#171B2A"/><path d="M110,440 L180,396 L250,440 Z" fill="#171B2A" stroke="{CREAM}" stroke-width="3.5" stroke-linejoin="round"/>
+   <rect x="360" y="440" width="120" height="170" fill="#171B2A"/><path d="M350,440 L420,396 L490,440 Z" fill="#171B2A" stroke="{CREAM}" stroke-width="3.5" stroke-linejoin="round"/>
+   <rect x="40" y="540" width="520" height="70" fill="#10131F"/>
+   <circle class="wl2" cx="178" cy="490" r="70" fill="url(#wg)"/>
+   <rect x="160" y="466" width="36" height="46" fill="#FFE2A0" stroke="{CREAM}" stroke-width="3"/>
+   <circle class="wr1" cx="422" cy="490" r="70" fill="url(#wg)"/>
+   <rect x="404" y="466" width="36" height="46" fill="#FFE2A0" stroke="{CREAM}" stroke-width="3" class="wr1"/>
+   <rect x="404" y="466" width="36" height="46" fill="#171B2A" class="wrdim"/>
+   <path class="a1" d="{A1}" fill="none" stroke="#F2D98B" stroke-width="3.5" stroke-linecap="round" pathLength="1"/>
+   <path class="a2" d="{A2}" fill="none" stroke="#F3E7C8" stroke-width="3" stroke-linecap="round" pathLength="1" stroke-dasharray="1" />
+   <circle class="d1" r="7" fill="#FFF3C4"/><circle class="d2" r="6" fill="#FFF3C4"/>""" + tail
+        extra = f"""
+.a1{{stroke-dasharray:1;stroke-dashoffset:1;animation:da 3s ease-in-out both {max(T-3,1)}s}}
+.a2{{stroke-dasharray:1;stroke-dashoffset:1;animation:da 3s ease-in-out both {T+0.5}s}}
+@keyframes da{{to{{stroke-dashoffset:0}}}}
+.d1{{offset-path:path('{A1}');offset-distance:0%;opacity:0;animation:dd 3s ease-in-out both {max(T-3,1)}s}}
+.d2{{offset-path:path('{A2}');offset-distance:0%;opacity:0;animation:dd 3s ease-in-out both {T+0.5}s}}
+@keyframes dd{{0%{{offset-distance:0%;opacity:0}}8%{{opacity:1}}92%{{opacity:1}}100%{{offset-distance:100%;opacity:0}}}}
+.wrdim{{animation:wd 1.6s ease-out both {T}s}}
+@keyframes wd{{from{{opacity:.85}}to{{opacity:0}}}}
+.wr1{{opacity:0;animation:wo2 1.6s ease-out both {T}s}}
+@keyframes wo2{{to{{opacity:1}}}}
+.wl2{{animation:wl 3s ease-in-out infinite alternate}}
+@keyframes wl{{from{{opacity:.5}}to{{opacity:.9}}}}
 """
     else:
         dust = "".join(f'<circle class="dm" cx="{r3.uniform(210,330):.0f}" cy="{r3.uniform(300,520):.0f}" r="{r3.uniform(1,2.4):.1f}" fill="#FFF3C4" style="--p:{r3.uniform(4,8):.1f}s;--o:-{r3.uniform(0,8):.1f}s"/>' for _ in range(26))

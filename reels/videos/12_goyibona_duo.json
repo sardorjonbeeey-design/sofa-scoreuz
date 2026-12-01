@@ -1,0 +1,82 @@
+{
+  "id": "12_goyibona_duo",
+  "scene": "thread",
+  "scene_t": 7.94,
+  "duration": 21.58,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EFE8DC"
+  },
+  "header": {
+    "arabic": "آمِينَ وَلَكَ بِمِثْلٍ",
+    "arabic_highlight": "بِمِثْلٍ",
+    "translation": "«Farishta shunday deydi»",
+    "reference": "Hadis · Sahih Muslim",
+    "highlight_at": 8.88,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.76,
+      "text": "Doʻstingga bilintirmasdan\nduo qilganmisan?",
+      "highlight": [
+        "duo"
+      ]
+    },
+    {
+      "start": 3.04,
+      "end": 4.52,
+      "text": "Paygʻambarimiz aytdilar:"
+    },
+    {
+      "start": 4.8,
+      "end": 7.52,
+      "text": "«Kim birodari uchun\nyoʻqligida duo qilsa,"
+    },
+    {
+      "start": 7.64,
+      "end": 11.76,
+      "text": "farishta aytadi:\n«Omin, senga ham\nshunday boʻlsin.»",
+      "highlight": [
+        "Omin"
+      ]
+    },
+    {
+      "start": 12.08,
+      "end": 14.16,
+      "text": "Bir duo —\nikki kishiga."
+    },
+    {
+      "start": 14.48,
+      "end": 17.28,
+      "text": "Hozir doʻstingni eslab,\nbitta duo qil."
+    },
+    {
+      "start": 17.32,
+      "end": 19.84,
+      "text": "Izohda faqat\n«Omin» deb yoz.",
+      "highlight": [
+        "Omin"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 19.82,
+    "headline": "Doʻstingga yuboring.",
+    "sub": "@18.sakinat"
+  }
+}
