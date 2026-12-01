@@ -1,0 +1,75 @@
+{
+  "id": "10e_zikr_cyr",
+  "scene": "lantern",
+  "scene_t": 9.46,
+  "duration": 17.98,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EBE7F0"
+  },
+  "header": {
+    "arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ",
+    "arabic_highlight": "أَذْكُرْكُمْ",
+    "translation": "«Alloh taolo aytdi»",
+    "reference": "Baqara surasi · 2:152",
+    "highlight_at": 7.23,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.96,
+      "text": "Uni oxirgi marta\nqachon eslading?",
+      "highlight": [
+        "eslading?"
+      ]
+    },
+    {
+      "start": 3.04,
+      "end": 4.8,
+      "text": "Alloh taolo aytdi:"
+    },
+    {
+      "start": 4.88,
+      "end": 8.67,
+      "text": "«Meni eslanglar,\nMen sizlarni eslayman.»",
+      "highlight": [
+        "Men"
+      ]
+    },
+    {
+      "start": 8.96,
+      "end": 12.56,
+      "text": "Sen bir soʻz desang —\nU seni eslaydi.",
+      "highlight": [
+        "eslaydi."
+      ]
+    },
+    {
+      "start": 12.64,
+      "end": 15.44,
+      "text": "Hozir shu yerga yoz:\nSubhanalloh.",
+      "highlight": [
+        "Subhanalloh."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 15.9,
+    "headline": "Bir doʻstingizga yuboring.",
+    "sub": "@18.sakinat"
+  }
+}

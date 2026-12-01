@@ -27,13 +27,16 @@ def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, e
     json.dump(spec, open(f"{R}/videos/{vid}.json", "w"), ensure_ascii=False, indent=2)
     print(vid, spec["duration"], spec["scene_t"], spec["header"]["highlight_at"]); [print(" ", c) for c in caps]
 
+VAR = sys.argv[3] if len(sys.argv) > 3 else ""
+FIRST = {"cyr": ("Уни", "эсладинг?"), "h": ("Uni ohirgi", "eslading?")}.get(VAR, ("Uni oxirgi", "eslading?"))
+
 if __name__ == "__main__":
     which = sys.argv[1]
     if which == "10":
         make(sys.argv[2] if len(sys.argv)>2 else "10_zikr_v2", "lantern", "#EBE7F0",
              {"arabic": "فَاذْكُرُونِي أَذْكُرْكُمْ", "arabic_highlight": "أَذْكُرْكُمْ",
               "translation": "«Alloh taolo aytdi»", "reference": "Baqara surasi · 2:152"},
-             [("Uni oxirgi marta\nqachon eslading?", "Uni oxirgi", "eslading?", ["eslading?"]),
+             [("Uni oxirgi marta\nqachon eslading?", FIRST[0], FIRST[1], ["eslading?"]),
               ("Alloh taolo aytdi:", "Alloh taolo", "aytdi:", None),
               ("«Meni eslanglar,\nMen sizlarni eslayman.»", "«Meni", "eslayman.»", ["Men"]),
               ("Sen bir soʻz desang —\nU seni eslaydi.", "Sen bir", "eslaydi.", ["eslaydi."]),
