@@ -1,0 +1,98 @@
+{
+  "id": "13_mehr_rahmat",
+  "scene": "candles",
+  "scene_t": 12.64,
+  "duration": 29.42,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "arabic": "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً",
+    "arabic_highlight": "مَّوَدَّةً",
+    "translation": "«Sevgi ham Allohning oyati»",
+    "reference": "Rum surasi · 30:21",
+    "highlight_at": 13.92,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.16,
+      "text": "Sevgi ham\nAllohning oyati.",
+      "highlight": [
+        "Allohning"
+      ]
+    },
+    {
+      "start": 2.72,
+      "end": 4.44,
+      "text": "Qurʼonda shunday\ndeyilgan:"
+    },
+    {
+      "start": 4.72,
+      "end": 10.16,
+      "text": "«Allohning oyatlaridan biri —\nsizlar uchun oʻzlaringizdan\njuftlar yaratgani,"
+    },
+    {
+      "start": 10.28,
+      "end": 12.56,
+      "text": "ular bilan orom\ntopishingiz uchun,",
+      "highlight": [
+        "orom"
+      ]
+    },
+    {
+      "start": 12.64,
+      "end": 16.91,
+      "text": "va oralaringizda muhabbat\nva rahmat paydo qilgani.»",
+      "highlight": [
+        "muhabbat"
+      ]
+    },
+    {
+      "start": 17.12,
+      "end": 20.96,
+      "text": "Yoningizdagi insonga\nboʻlgan mehringiz —\nAllohdan.",
+      "highlight": [
+        "Allohdan."
+      ]
+    },
+    {
+      "start": 21.0,
+      "end": 22.68,
+      "text": "Hozir oʻsha insonga ayt:"
+    },
+    {
+      "start": 22.96,
+      "end": 24.96,
+      "text": "«Sen mening\ntinchligimsan.»",
+      "highlight": [
+        "tinchligimsan"
+      ]
+    },
+    {
+      "start": 25.2,
+      "end": 26.96,
+      "text": "Izohga yurak qoldir."
+    }
+  ],
+  "end_card": {
+    "start": 26.9,
+    "headline": "Yoningizdagi insonga yuboring.",
+    "sub": "@18.sakinat"
+  }
+}

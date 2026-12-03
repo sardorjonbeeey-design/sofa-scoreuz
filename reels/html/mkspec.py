@@ -58,18 +58,19 @@ if __name__ == "__main__":
              verse_idx=3, scene_t_idx=3, scene_t_off=0.3, end="Doʻstingga yuboring.", hl_frac=0.3)
     elif which == "13":
         make("13_mehr_rahmat", "candles", "#F1E4DA",
-             {"arabic": "وَجَعَلَ بَيْنَكُمْ مَوَدَّةً وَرَحْمَةً", "arabic_highlight": "مَوَدَّةً",
-              "translation": "«Sevgi — Allohning oyati»", "reference": "Rum surasi · 30:21"},
-             [("Sevgi tasodif\nemas.", "Sevgi", "emas.", ["tasodif"]),
-              ("Alloh taolo aytdi:", "Alloh taolo", "aytdi:", None),
-              ("«Oromgoh topishingiz uchun\nsizlarga oʻzlaringizdan\njuftlar yaratdi,", "«Oromgoh", "yaratdi,", None),
-              ("va oralaringizda\nmehr-muhabbat va\nrahmat paydo qildi.»", "va oralaringizda", "qildi.»", ["mehr-muhabbat"]),
-              ("Seni topgan inson\ntasodif emas.", "Seni", "emas.", None),
+             {"arabic": "وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً", "arabic_highlight": "مَّوَدَّةً",
+              "translation": "«Sevgi ham Allohning oyati»", "reference": "Rum surasi · 30:21"},
+             [("Sevgi ham\nAllohning oyati.", "Sevgi", "oyati.", ["Allohning"]),
+              ("Qurʼonda shunday\ndeyilgan:", "Qurʼonʼda", "deyilgan:", None),
+              ("«Allohning oyatlaridan biri —\nsizlar uchun oʻzlaringizdan\njuftlar yaratgani,", "«Allohning", "yaratgani,", None),
+              ("ular bilan orom\ntopishingiz uchun,", "ular bilan", "uchun,", ["orom"]),
+              ("va oralaringizda muhabbat\nva rahmat paydo qilgani.»", "va oralaringizda", "qilgani.»", ["muhabbat"]),
+              ("Yoningizdagi insonga\nboʻlgan mehringiz —\nAllohdan.", "Yoningizdagi insonga boʻlgan", "Allohdan.", ["Allohdan."]),
               ("Hozir oʻsha insonga ayt:", "Hozir", "ayt:", None),
-              ("«Sen mening\noromgohimsan.»", "«Sen", "oromgohimsan.»", ["oromgohimsan"]),
+              ("«Sen mening\ntinchligimsan.»", "«Sen", "tinchligimsan.»", ["tinchligimsan"]),
               ("Izohga yurak qoldir.", "Izohga", "qoldir.", None),
-              ("", "Oʻsha insonga yuboring", "yuboring.", None)],
-             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="Oʻsha insonga yuboring.", hl_frac=0.3)
+              ("", "Yoningizdagi insonga yuboring", "yuboring.", None)],
+             verse_idx=4, scene_t_idx=4, scene_t_off=0.0, end="Yoningizdagi insonga yuboring.", hl_frac=0.3)
     else:
         make("11_rahmat_v2", "door", "#F1E7D8",
              {"arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ", "arabic_highlight": "رَحْمَةِ",
