@@ -1,0 +1,70 @@
+{
+ "size": [
+  1080,
+  1920
+ ],
+ "stories": [
+  {
+   "n": 1,
+   "file": "r1_savol.png",
+   "bg": "#F1E7D8",
+   "headline": "Qaysi mavzuda\nvideo kerak?",
+   "body": "Yozing — keyingi videoni\nsizning soʻrovingiz bilan qilaman.",
+   "card": "art/door.png",
+   "sticker_hint": "SAVOL stikerini shu yerga qoʻying",
+   "sticker_band": true,
+   "footer": "@18.sakinat"
+  },
+  {
+   "n": 2,
+   "file": "r2_shukr_sorov.png",
+   "bg": "#E9EDE4",
+   "headline": "Bugun shukr\nqildingizmi?",
+   "body": "Bir soniya oʻylab koʻring.",
+   "card": "art/candles.png",
+   "sticker_hint": "SOʻROV stikeri: Ha / Hali yoʻq",
+   "sticker_band": true,
+   "footer": "@18.sakinat"
+  },
+  {
+   "n": 3,
+   "file": "r3_add_yours.png",
+   "bg": "#EEE9F2",
+   "headline": "Bugun nimaga\nshukr qildingiz?",
+   "body": "Bitta narsa yozing.\nKichigi ham boʻladi.",
+   "card": "art/shade.png",
+   "sticker_hint": "“Add Yours” stikeri: #SHUKR",
+   "sticker_band": true,
+   "footer": "@18.sakinat"
+  },
+  {
+   "n": 4,
+   "file": "r4_dost.png",
+   "bg": "#F2E7E4",
+   "headline": "Kishi doʻstining\ndini ustidadir.",
+   "body": "Hadis · Abu Dovud, Termiziy\nDoʻstingizga yuboring.",
+   "card": "art/thread.png",
+   "footer": "@18.sakinat"
+  },
+  {
+   "n": 5,
+   "file": "r5_test.png",
+   "bg": "#EBE6F0",
+   "headline": "Oyatni tugallang",
+   "body": "«Albatta, Alloh ______\nbilan birgadir.»",
+   "card": "art/lantern.png",
+   "sticker_hint": "TEST stikeri: sabr qiluvchilar / shoshqaloqlar / boylar",
+   "sticker_band": true,
+   "footer": "@18.sakinat"
+  },
+  {
+   "n": 6,
+   "file": "r6_kuzating.png",
+   "bg": "#F2E9DC",
+   "word": "سكينة",
+   "headline": "Har kuni bitta oyat.\nQalbga bitta tinchlik.",
+   "body": "Kuzatib boring —\nbirinchi boʻlib koʻring.",
+   "footer": "@18.sakinat"
+  }
+ ]
+}

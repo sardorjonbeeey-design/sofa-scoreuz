@@ -53,7 +53,7 @@ def render(st: dict, size, out_dir: str) -> str:
     cx = W // 2
     y = SAFE_TOP + 60
 
-    if not st.get("illustration"):
+    if not (st.get("illustration") or st.get("card")):
         # nothing to fill the lower half, so centre the type block instead
         block = (210 if st.get("word") else 0) + (150 if st.get("arabic") else 0)
         block += 50 + (st["headline"].count("\n") + 1) * 92
@@ -80,7 +80,14 @@ def render(st: dict, size, out_dir: str) -> str:
     # illustration fills what is left above the sticker band
     band = 300 if st.get("sticker_band") else 170
     bottom = H - SAFE_BOTTOM - band
-    if st.get("illustration"):
+    if st.get("card"):
+        card = Image.open(os.path.join(HERE, st["card"])).convert("RGBA")
+        box_w, box_h = 800, max(80, bottom - (y + 40))
+        k = min(box_w / card.width, box_h / card.height)
+        card = card.resize((int(card.width * k), int(card.height * k)), Image.LANCZOS)
+        top = (y + 40) + (box_h - card.height) // 2
+        page.paste(card.convert("RGB"), (cx - card.width // 2, top), card.getchannel("A"))
+    elif st.get("illustration"):
         art = cutout(os.path.join(HERE, st["illustration"]), [12.0, 28.0])
         box_w, box_h = 820, max(80, bottom - (y + 40))
         k = min(box_w / art.width, box_h / art.height)
@@ -109,7 +116,7 @@ def render(st: dict, size, out_dir: str) -> str:
 
 
 def main() -> None:
-    spec = json.load(open(os.path.join(HERE, "stories.json"), encoding="utf-8"))
+    spec = json.load(open(os.path.join(HERE, sys.argv[1] if len(sys.argv) > 1 else "stories.json"), encoding="utf-8"))
     out_dir = os.path.join(HERE, "out")
     os.makedirs(out_dir, exist_ok=True)
     for st in spec["stories"]:
