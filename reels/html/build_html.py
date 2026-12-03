@@ -144,7 +144,7 @@ if spec.get("scene") == "shade":
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
 """
 
-if spec.get("scene") in ("lantern", "door", "thread"):
+if spec.get("scene") in ("lantern", "door", "thread", "candles"):
     T = float(spec.get("scene_t", 8))
     r3 = random.Random(21)
     CREAM = "#F3E7C8"
@@ -226,6 +226,38 @@ if spec.get("scene") in ("lantern", "door", "thread"):
 @keyframes wo2{{to{{opacity:1}}}}
 .wl2{{animation:wl 3s ease-in-out infinite alternate}}
 @keyframes wl{{from{{opacity:.5}}to{{opacity:.9}}}}
+"""
+    elif spec["scene"] == "candles":
+        SP = "M246,330 Q300,270 354,330"
+        sparks = "".join(f'<circle class="sp" cx="{r3.uniform(200,400):.0f}" cy="{r3.uniform(380,470):.0f}" r="{r3.uniform(1,2.2):.1f}" fill="#FFE9A8" style="--p:{r3.uniform(3,6):.1f}s;--o:-{r3.uniform(0,6):.1f}s"/>' for _ in range(22))
+        scene = head + f"""
+   <circle class="pg" cx="300" cy="360" r="230" fill="url(#wg)"/>
+   <circle class="g1" cx="246" cy="340" r="90" fill="url(#wg)"/>
+   <circle class="g2" cx="354" cy="340" r="90" fill="url(#wg)"/>
+   <rect x="40" y="470" width="520" height="140" fill="#14172A"/><rect x="40" y="466" width="520" height="8" fill="#2A2E40"/>
+   <rect x="226" y="350" width="40" height="120" rx="4" fill="#E9DCC0" stroke="{CREAM}" stroke-width="3"/>
+   <rect x="334" y="372" width="40" height="98" rx="4" fill="#E9DCC0" stroke="{CREAM}" stroke-width="3"/>
+   <path d="M232,350 q-4,14 0,24 M258,350 q4,10 0,18" stroke="#FFF5DA" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <line x1="246" y1="350" x2="246" y2="338" stroke="#3B352C" stroke-width="3"/><line x1="354" y1="372" x2="354" y2="360" stroke="#3B352C" stroke-width="3"/>
+   <path class="f1" d="M246,342 q-12,-18 0,-40 q12,22 0,40z" fill="#F2B544"/><path class="f1 fi" d="M246,340 q-6,-9 0,-22 q6,13 0,22z" fill="#FFF1B8"/>
+   <path class="f2" d="M354,364 q-12,-18 0,-40 q12,22 0,40z" fill="#F2B544"/><path class="f2 fi" d="M354,362 q-6,-9 0,-22 q6,13 0,22z" fill="#FFF1B8"/>
+   <circle class="sd2" r="6" fill="#FFF3C4"/>{sparks}""" + tail
+        extra = f"""
+.f1,.f2{{transform-box:fill-box;transform-origin:50% 100%}}
+.f1{{animation:fk .7s ease-in-out infinite alternate,lean 2.2s ease-in-out both {max(T-1.4,1)}s}}
+@keyframes fk{{from{{transform:scale(.94,.9) skewX(-2deg)}}to{{transform:scale(1.05,1.12) skewX(3deg)}}}}
+@keyframes lean{{from{{rotate:0deg}}40%{{rotate:14deg}}to{{rotate:0deg}}}}
+.f2{{transform:scale(0);animation:f2in 1.6s cubic-bezier(.3,.7,.2,1) both {T}s,fk .7s ease-in-out infinite alternate {T+1.6}s}}
+@keyframes f2in{{from{{transform:scale(0)}}to{{transform:scale(1)}}}}
+.g1{{animation:gl 2.6s ease-in-out infinite alternate}}
+.g2{{opacity:0;animation:g2i 2s ease-out both {T+0.6}s,gl 2.6s ease-in-out infinite alternate {T+2.6}s}}
+@keyframes g2i{{to{{opacity:.95}}}}@keyframes gl{{from{{opacity:.55}}to{{opacity:.95}}}}
+.pg{{opacity:0;animation:pgi 3s ease-out both {T+1.2}s}}
+@keyframes pgi{{to{{opacity:.55}}}}
+.sd2{{offset-path:path('{SP}');offset-distance:0%;opacity:0;animation:dd2 1.6s ease-in-out both {max(T-1.2,1)}s}}
+@keyframes dd2{{0%{{offset-distance:0%;opacity:0}}12%{{opacity:1}}88%{{opacity:1}}100%{{offset-distance:100%;opacity:0}}}}
+.sp{{animation:spk var(--p) ease-out infinite var(--o)}}
+@keyframes spk{{from{{transform:translate(0,0);opacity:0}}20%{{opacity:.9}}to{{transform:translate(8px,-130px);opacity:0}}}}
 """
     else:
         dust = "".join(f'<circle class="dm" cx="{r3.uniform(210,330):.0f}" cy="{r3.uniform(300,520):.0f}" r="{r3.uniform(1,2.4):.1f}" fill="#FFF3C4" style="--p:{r3.uniform(4,8):.1f}s;--o:-{r3.uniform(0,8):.1f}s"/>' for _ in range(26))
