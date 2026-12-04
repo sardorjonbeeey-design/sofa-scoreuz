@@ -1,0 +1,14 @@
+# 14 · Ona-otaga duo (Isro 17:24)
+
+```
+«Rabbim, ularni meni kichikligimda tarbiyalagandek, ularga rahm qil.»
+
+Alloh bizga ota-onamiz uchun shu duoni oʻrgatgan.
+
+Onangizga bugun qoʻngʻiroq qildingizmi?
+Videoni unga yuboring 🤍
+
+📖 Isro surasi, 17:24
+
+#ona #otaona #duo #oyat #uzbekreels
+```

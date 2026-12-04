@@ -94,6 +94,17 @@ if spec.get("scene") == "shade":
     rays = "".join(f'<line x1="{470+78*__import__("math").cos(a*0.3927):.1f}" y1="{130+78*__import__("math").sin(a*0.3927):.1f}" '
                    f'x2="{470+104*__import__("math").cos(a*0.3927):.1f}" y2="{130+104*__import__("math").sin(a*0.3927):.1f}" '
                    f'stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/>' for a in range(16))
+    PALINK = pal["ink"]
+    if spec.get("variant") == "sapling":
+        under = f"""<g class="sap"><path d="M372,462 q-3,-18 0,-34" stroke="#6F7F5C" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+     <ellipse cx="362" cy="430" rx="10" ry="6" fill="#8FA070" transform="rotate(-25 362 430)" stroke="{PALINK}" stroke-width="2"/>
+     <ellipse cx="383" cy="426" rx="10" ry="6" fill="#93AC78" transform="rotate(25 383 426)" stroke="{PALINK}" stroke-width="2"/></g>"""
+    else:
+        under = f"""   <ellipse cx="262" cy="470" rx="74" ry="14" fill="#C97B5A" stroke="{pal["ink"]}" stroke-width="3"/>
+   <g class="tea"><path d="M226,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal["ink"]}" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M276,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal["ink"]}" stroke-width="3" stroke-linejoin="round"/></g>
+   <path class="steam" d="M239,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-.6s"/>
+   <path class="steam" d="M289,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-1.8s"/>"""
     scene = f"""
 <svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg">
  <defs>
@@ -116,11 +127,7 @@ if spec.get("scene") == "shade":
    <path d="M222,452 C226,405 220,350 232,300 L260,300 C264,350 258,405 264,452 Z" fill="#9A7650" stroke="{pal['ink']}" stroke-width="4" stroke-linejoin="round"/>
    <g class="canopy">{ring}{leaf}
      <circle class="lf" cx="214" cy="250" r="5" fill="#A9C28A" style="--o:-1s"/><circle class="lf" cx="290" cy="232" r="5" fill="#A9C28A" style="--o:-2.3s"/><circle class="lf" cx="262" cy="300" r="5" fill="#A9C28A" style="--o:-.4s"/></g>
-   <ellipse cx="262" cy="470" rx="74" ry="14" fill="#C97B5A" stroke="{pal['ink']}" stroke-width="3"/>
-   <g class="tea"><path d="M226,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal['ink']}" stroke-width="3" stroke-linejoin="round"/>
-     <path d="M276,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="{pal['ink']}" stroke-width="3" stroke-linejoin="round"/></g>
-   <path class="steam" d="M239,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-.6s"/>
-   <path class="steam" d="M289,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-1.8s"/>
+   {under}
    </g>
    {sand}
   </g>
@@ -140,6 +147,8 @@ if spec.get("scene") == "shade":
 @keyframes shd{from{transform:scaleX(.45);opacity:.1}to{transform:scaleX(1);opacity:.38}}
 .steam{stroke-dasharray:60;animation:st 2.6s ease-in-out infinite var(--o)}
 @keyframes st{0%{stroke-dashoffset:60;opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-10px)}}
+.sap{transform-box:fill-box;transform-origin:50% 100%;animation:sg 14s cubic-bezier(.3,.6,.2,1) both 1s}
+@keyframes sg{from{transform:scale(.55)}to{transform:scale(1.55)}}
 .sd{animation:sd var(--p) linear infinite var(--o)}
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
 """
