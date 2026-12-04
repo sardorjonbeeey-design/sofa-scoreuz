@@ -1,0 +1,70 @@
+{
+  "id": "18_uch_duo",
+  "scene": "none",
+  "scene_t": 0,
+  "caption_y": 640,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "header": {
+    "arabic": "",
+    "translation": "",
+    "reference": "",
+    "highlight_at": 0,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "no_header": false,
+  "duration": 20.0,
+  "cap_css": ".ln{font-size:56px;line-height:1.25}",
+  "headers": [
+    {
+      "arabic": "رَبِّ زِدْنِي عِلْمًا",
+      "translation": "«Rabbim, ilmimni ziyoda qil.»",
+      "reference": "Toha surasi · 20:114",
+      "start": 2.6,
+      "end": 7.0
+    },
+    {
+      "arabic": "حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ",
+      "translation": "«Alloh bizga yetarlidir, U naqadar yaxshi vakildir.»",
+      "reference": "Oli Imron surasi · 3:173",
+      "start": 7.2,
+      "end": 11.6
+    },
+    {
+      "arabic": "رَبِّ إِنِّي لِمَا أَنزَلْتَ إِلَيَّ مِنْ خَيْرٍ فَقِيرٌ",
+      "translation": "«Rabbim, Sen menga nozil qilgan har bir yaxshilikka muhtojman.»",
+      "reference": "Qasas surasi · 28:24",
+      "start": 11.8,
+      "end": 16.6
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.3,
+      "end": 2.3,
+      "text": "3 ta qisqa duo —\nyod oling.",
+      "highlight": [
+        "duo"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 17.0,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E7D8"
+  }
+}

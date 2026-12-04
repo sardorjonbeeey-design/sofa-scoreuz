@@ -332,6 +332,28 @@ elif e:
     endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="h">{esc(e["headline"])}</div><div class="s">{esc(e.get("sub",""))}</div></div>'
 else:
     endcard = ""
+if spec.get("scene") == "none": scene = ""
+EXTRA_CSS += spec.get("cap_css", "")
+if spec.get("no_header"):
+    head_html = ""
+elif spec.get("headers"):
+    EXTRA_CSS += """
+.hx{position:absolute;left:0;width:720px;top:290px;text-align:center;opacity:0;animation:hxl var(--l) ease both var(--s)}
+@keyframes hxl{0%{opacity:0;transform:translateY(16px)}8%{opacity:1;transform:none}92%{opacity:1}100%{opacity:0}}
+.dots{display:flex;gap:16px;justify-content:center;margin-bottom:54px}
+.dt{width:14px;height:14px;border-radius:50%;background:var(--faint);opacity:.4}.dt.on{background:#C9A227;opacity:1}
+.ar2{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:66px;line-height:1.55;direction:rtl;padding:0 40px}
+.tr2{font-size:34px;font-weight:500;margin-top:26px;padding:0 70px;line-height:1.3}
+.rf2{font-size:16px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:22px}
+"""
+    n = len(spec["headers"]); parts_h = []
+    for i, h in enumerate(spec["headers"]):
+        dots = "".join(f'<i class="dt{" on" if j == i else ""}"></i>' for j in range(n))
+        parts_h.append(f'<div class="hx" style="--s:{h["start"]}s;--l:{h["end"]-h["start"]}s"><div class="dots">{dots}</div>'
+                       f'<div class="ar2">{esc(h["arabic"])}</div><div class="tr2">{esc(h["translation"])}</div><div class="rf2">{esc(h["reference"])}</div></div>')
+    head_html = "".join(parts_h)
+else:
+    head_html = f'<div id="head"><div class="ar">{arabic_html}</div><div class="tr">{esc(hd["translation"])}</div><div class="rf">{esc(hd["reference"])}</div></div>'
 box = spec["illustration_box"]; sx, sy, sw, sh = 60, 310, 600, 640   # scene placed like the PNG pipeline
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}}
@@ -406,7 +428,7 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .end .s{{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}}
 </style></head><body><div id="page">
 <div class="glow"></div>
-<div id="head"><div class="ar">{arabic_html}</div><div class="tr">{esc(hd['translation'])}</div><div class="rf">{esc(hd['reference'])}</div></div>
+{head_html}
 <div id="stage">{scene}</div>
 <div id="caps">{caps}</div>
 {endcard}

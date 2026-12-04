@@ -1,0 +1,78 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}
+@font-face{font-family:NN;font-weight:600;src:url("../fonts/NotoNaskh-SemiBold.ttf")}
+:root{--bg:#F3EBDD;--ink:#3B352C;--muted:#7A7265;--faint:#A79E90;--hl:#F2D98B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#page{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg)}
+#page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;left:-60px;top:510px;width:840px;height:560px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(242,217,139,.55),rgba(242,217,139,0));animation:glow 4.2s ease-in-out infinite alternate,fadein 2s ease both 1.4s}
+@keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 17.0s linear both}
+@keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.075) translateY(-6px)}}
+.reveal{animation:rev 1.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes rev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.tw{animation:tw var(--p) ease-in-out infinite alternate var(--o)}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.moon{animation:mv 14s ease-in-out infinite alternate}
+@keyframes mv{from{transform:translate(-10px,6px)}to{transform:translate(14px,-8px)}}
+.breathe{animation:br 3.6s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.55}to{opacity:1}}
+.cl{fill:#6B6878;animation:cl var(--p) linear infinite var(--o)}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(760px)}}
+.par1{animation:p1 17.0s linear both} .par2{animation:p2 17.0s linear both}
+@keyframes p1{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+@keyframes p2{from{transform:translateX(0)}to{transform:translateX(-32px)}}
+.wo{animation:wo .6s steps(1,end) forwards var(--off);opacity:var(--dim)}
+@keyframes wo{0%{opacity:var(--dim)}30%{opacity:0}50%{opacity:var(--dim)}70%{opacity:0}100%{opacity:0}}
+.lone{animation:lone 1.2s ease-out both 2.4s}
+@keyframes lone{from{opacity:0}20%{opacity:.9}35%{opacity:.2}to{opacity:1}}
+.rn{stroke:#C9D2E4;stroke-width:1.3;animation:rn var(--p) linear infinite var(--o)}
+@keyframes rn{from{transform:translate(0,0)}to{transform:translate(-60px,640px)}}
+.sheen{animation:sh 9s ease-in-out infinite 3s}
+@keyframes sh{0%{transform:translateX(0) skewX(-14deg)}35%,100%{transform:translateX(760px) skewX(-14deg)}}
+.plant{transform-origin:0 0;animation:sw 5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:translate(120px,586px) rotate(-2.5deg)}to{transform:translate(120px,586px) rotate(3deg)}}
+/* header */
+#head{position:absolute;left:0;width:720px;top:123px;text-align:center}
+.ar{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:44px;line-height:1.5;direction:rtl;display:inline-block;
+ animation:wr 1.9s cubic-bezier(.5,0,.2,1) both .5s}
+@keyframes wr{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% 0 -20% -2%)}}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:34%;bottom:2%;border-radius:10px;background:var(--hl);
+ transform:scaleX(0);transform-origin:100% 50%;animation:hlw .55s cubic-bezier(.6,0,.2,1) forwards var(--hd)}
+@keyframes hlw{to{transform:scaleX(1)}}
+.tr{font-size:22px;color:var(--muted);margin-top:6px;animation:up .9s ease-out both 2.3s}
+.rf{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px;animation:up .9s ease-out both 2.7s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* captions */
+#caps{position:absolute;left:0;width:720px;top:580px}
+.cap{position:absolute;left:0;right:0;text-align:center;animation:out .28s ease-in both var(--end)}
+@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+.ln{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.005em}
+.w{display:inline-block;position:relative;z-index:0;opacity:0;animation:wi .55s cubic-bezier(.2,.7,.2,1) both var(--d)}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mk::before{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
+ transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}
+@keyframes mw{to{transform:scaleX(1)}}
+.ln{font-size:60px;line-height:1.25}
+.end{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}
+@keyframes endin{to{opacity:1}}
+.end .h{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}
+.end .ics{display:flex;gap:70px;margin-bottom:26px}
+.ic{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}
+@keyframes icin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.il{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}
+.end .s{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}
+</style></head><body><div id="page">
+<div class="glow"></div>
+
+<div id="stage"></div>
+<div id="caps"><div class="cap" style="--end:3.62s"><div class="ln"><span class="w" style="--d:0.40s;--m:0.75s">Bugun</span> <span class="w" style="--d:0.47s;--m:0.82s">nechta</span> <span class="w" style="--d:0.54s;--m:0.89s">narsa</span></div><div class="ln"><span class="w" style="--d:0.61s;--m:0.96s">uchun</span> <span class="w mk" style="--d:0.68s;--m:1.03s">shukr</span> <span class="w" style="--d:0.75s;--m:1.10s">qilding?</span></div></div><div class="cap" style="--end:6.32s"><div class="ln"><span class="w" style="--d:4.50s;--m:4.85s">Nafas</span> <span class="w" style="--d:4.57s;--m:4.92s">olding.</span></div></div><div class="cap" style="--end:8.72s"><div class="ln"><span class="w" style="--d:6.90s;--m:7.25s">Eshitding.</span></div></div><div class="cap" style="--end:11.12s"><div class="ln"><span class="w" style="--d:9.30s;--m:9.65s">Koʻrding.</span></div></div></div>
+<div class="end" style="--es:11.6s"><div class="h">«Agar shukr qilsangiz, albatta, ziyoda qilaman.»</div><div class="s">Ibrohim surasi · 14:7</div></div>
+</div></body></html>

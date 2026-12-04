@@ -1,0 +1,77 @@
+{
+  "id": "17_yunus_duo",
+  "scene": "lantern",
+  "scene_t": 9.12,
+  "duration": 22.68,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EBE7F0"
+  },
+  "header": {
+    "arabic": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ",
+    "arabic_highlight": "سُبْحَانَكَ",
+    "translation": "«Yunus alayhissalom duosi»",
+    "reference": "Anbiyo surasi · 21:87",
+    "highlight_at": 11.68,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.2,
+      "text": "Yunus alayhissalom baliqning\nqornida qoldi.",
+      "highlight": [
+        "baliqning"
+      ]
+    },
+    {
+      "start": 3.32,
+      "end": 7.12,
+      "text": "Atrofi zulmat. Yordam\nberadigan hech kim yoʻq.",
+      "highlight": [
+        "zulmat"
+      ]
+    },
+    {
+      "start": 7.2,
+      "end": 9.04,
+      "text": "Shunda duo qildi:"
+    },
+    {
+      "start": 9.12,
+      "end": 14.8,
+      "text": "«Sendan oʻzga iloh yoʻq.\nSen pokdirsan. Men\nzolimlardan boʻldim.»",
+      "highlight": [
+        "pokdirsan"
+      ]
+    },
+    {
+      "start": 15.04,
+      "end": 17.52,
+      "text": "Alloh duosini\nijobat qildi."
+    },
+    {
+      "start": 17.6,
+      "end": 19.92,
+      "text": "Zulmatda ham\nduo eshitiladi."
+    }
+  ],
+  "end_card": {
+    "start": 20.02,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "16_savol_shukr",
+  "scene": "none",
+  "scene_t": 0,
+  "caption_y": 640,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "header": {
+    "arabic": "",
+    "translation": "",
+    "reference": "",
+    "highlight_at": 0,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "no_header": true,
+  "duration": 17.0,
+  "cap_css": ".ln{font-size:60px;line-height:1.25}",
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 3.9,
+      "text": "Bugun nechta narsa\nuchun shukr qilding?",
+      "highlight": [
+        "shukr"
+      ]
+    },
+    {
+      "start": 4.5,
+      "end": 6.6,
+      "text": "Nafas olding."
+    },
+    {
+      "start": 6.9,
+      "end": 9.0,
+      "text": "Eshitding."
+    },
+    {
+      "start": 9.3,
+      "end": 11.4,
+      "text": "Koʻrding."
+    }
+  ],
+  "end_card": {
+    "start": 12.0,
+    "headline": "«Agar shukr qilsangiz, albatta, ziyoda qilaman.»",
+    "sub": "Ibrohim surasi · 14:7"
+  },
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F3EBDD"
+  }
+}

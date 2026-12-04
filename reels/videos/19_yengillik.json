@@ -1,0 +1,61 @@
+{
+  "id": "19_yengillik",
+  "scene": "door",
+  "scene_t": 7.6,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "header": {
+    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "arabic_highlight": "يُسْرًا",
+    "translation": "«Alloh taolo aytdi»",
+    "reference": "Inshirah surasi · 94:5–6",
+    "highlight_at": 10.4,
+    "arabic_size": 50,
+    "translation_size": 22,
+    "y": 175
+  },
+  "duration": 19.6,
+  "captions": [
+    {
+      "start": 0.4,
+      "end": 3.4,
+      "text": "Hozir qiyinmi?"
+    },
+    {
+      "start": 3.8,
+      "end": 7.2,
+      "text": "Qurʼonda ikki marta\ntakrorlangan:"
+    },
+    {
+      "start": 7.6,
+      "end": 13.2,
+      "text": "«Albatta, qiyinchilik bilan\nbirga yengillik bor.»",
+      "highlight": [
+        "yengillik"
+      ]
+    },
+    {
+      "start": 13.7,
+      "end": 16.6,
+      "text": "Yengillik uning\nyonida turibdi."
+    }
+  ],
+  "end_card": {
+    "start": 16.9,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E7D8"
+  }
+}

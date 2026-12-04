@@ -83,6 +83,17 @@ if __name__ == "__main__":
               ("Seni ular mehr bilan\nkatta qilishdi.", "Seni ular", "qilishdi.", None)],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45,
              extra={"variant": "sapling"}, end_icons=True)
+    elif which == "17":
+        make("17_yunus_duo", "lantern", "#EBE7F0",
+             {"arabic": "لَا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ إِنِّي كُنتُ مِنَ الظَّالِمِينَ", "arabic_highlight": "سُبْحَانَكَ",
+              "translation": "«Yunus alayhissalom duosi»", "reference": "Anbiyo surasi · 21:87"},
+             [("Yunus alayhissalom baliqning\nqornida qoldi.", "Yunus", "qoldi.", ["baliqning"]),
+              ("Atrofi zulmat. Yordam\nberadigan hech kim yoʻq.", "Atrofi", "yoʻq.", ["zulmat"]),
+              ("Shunda duo qildi:", "Shunda", "qildi:", None),
+              ("«Sendan oʻzga iloh yoʻq.\nSen pokdirsan. Men\nzolimlardan boʻldim.»", "«Sendan", "boʻldim.»", ["pokdirsan"]),
+              ("Alloh duosini\nijobat qildi.", "Alloh duosini", "qildi.", None),
+              ("Zulmatda ham\nduo eshitiladi.", "Zulmatda", "eshitiladi.", None)],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
