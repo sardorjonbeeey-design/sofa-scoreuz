@@ -1,8 +1,8 @@
 {
   "id": "14_ona_duo",
   "scene": "shade",
-  "scene_t": 5.56,
-  "duration": 16.4,
+  "scene_t": 9.84,
+  "duration": 22.03,
   "caption_y": 1046,
   "illustration_box": [
     110,
@@ -23,7 +23,7 @@
     "arabic_highlight": "ارْحَمْهُمَا",
     "translation": "«Alloh bizga shunday duo oʻrgatgan»",
     "reference": "Isro surasi · 17:24",
-    "highlight_at": 7.62,
+    "highlight_at": 12.72,
     "arabic_size": 44,
     "translation_size": 22,
     "y": 175
@@ -38,26 +38,31 @@
       ]
     },
     {
-      "start": 2.76,
-      "end": 5.52,
-      "text": "Alloh bizga shunday\nduo oʻrgatgan:"
+      "start": 2.72,
+      "end": 5.12,
+      "text": "Alloh taolo shunday\nbuyuradi:"
     },
     {
-      "start": 5.56,
-      "end": 10.72,
-      "text": "«Rabbim, ularni meni\nkichikligimda tarbiyalagandek,\nularga rahm qil.»",
+      "start": 5.16,
+      "end": 9.76,
+      "text": "«Ota-onangga rahm-shafqat\nbilan kamtarlik qanotini\npast tut,"
+    },
+    {
+      "start": 9.84,
+      "end": 16.24,
+      "text": "va ayt: Rabbim, ularni meni\nkichikligimda tarbiyalagandek,\nularga rahm qil.»",
       "highlight": [
         "rahm"
       ]
     },
     {
-      "start": 11.04,
-      "end": 13.84,
+      "start": 16.64,
+      "end": 19.28,
       "text": "Seni ular mehr bilan\nkatta qilishdi."
     }
   ],
   "end_card": {
-    "start": 13.9,
+    "start": 19.38,
     "icons": true,
     "sub": "@18.sakinat"
   },

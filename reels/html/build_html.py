@@ -147,7 +147,7 @@ if spec.get("scene") == "shade":
 @keyframes shd{from{transform:scaleX(.45);opacity:.1}to{transform:scaleX(1);opacity:.38}}
 .steam{stroke-dasharray:60;animation:st 2.6s ease-in-out infinite var(--o)}
 @keyframes st{0%{stroke-dashoffset:60;opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-10px)}}
-.sap{transform-box:fill-box;transform-origin:50% 100%;animation:sg 14s cubic-bezier(.3,.6,.2,1) both 1s}
+.sap{transform-box:fill-box;transform-origin:50% 100%;animation:sg 19s cubic-bezier(.3,.6,.2,1) both 1s}
 @keyframes sg{from{transform:scale(.55)}to{transform:scale(1.55)}}
 .sd{animation:sd var(--p) linear infinite var(--o)}
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}

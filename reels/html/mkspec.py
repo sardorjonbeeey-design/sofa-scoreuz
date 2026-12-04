@@ -4,7 +4,7 @@ from make_spec import load_alignment, audio_duration
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAL = {"ink":"#3B352C","muted":"#7A7265","faint":"#A79E90","highlight":"#F2D98B","gold":"#C9A227"}
 
-def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, end, hl_frac=0.62, arabic_size=44, extra=None):
+def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, end, hl_frac=0.62, arabic_size=44, extra=None, end_icons=False):
     d = f"{R}/assets/{vid}/"
     chars, st, en = load_alignment(d + "timestamps.json"); j = "".join(chars)
     dur = audio_duration(d + "voice.mp3")
@@ -16,14 +16,14 @@ def make(vid, scene, bg, header, phrases, verse_idx, scene_t_idx, scene_t_off, e
         c = {"start": round(st[a], 2), "end": round(en[min(b, len(en)) - 1], 2), "text": text}
         if hl: c["highlight"] = hl
         caps.append(c)
-    last = caps.pop()                      # final spoken line becomes the end card
+    last = caps[-1] if end_icons else caps.pop()   # final spoken line becomes the end card
     v = caps[verse_idx]
     header["highlight_at"] = round(v["start"] + (v["end"] - v["start"]) * hl_frac, 2)
     header.setdefault("arabic_size", arabic_size); header.setdefault("translation_size", 22); header.setdefault("y", 175)
     spec = {"id": vid, "scene": scene, "scene_t": round(caps[scene_t_idx]["start"] + scene_t_off, 2),
-            "duration": round(dur + 0.5, 2), "caption_y": 1046, "illustration_box": [110, 320, 610, 820],
+            "duration": round(dur + (2.8 if end_icons else 0.5), 2), "caption_y": 1046, "illustration_box": [110, 320, 610, 820],
             "palette": dict(PAL, bg=bg), "header": header, "captions": caps,
-            "end_card": {"start": round(last["start"] - 0.1, 2), "headline": end, "sub": "@18.sakinat"}}
+            "end_card": ({"start": round(last["end"] + 0.1, 2), "icons": True, "sub": "@18.sakinat"} if end_icons else {"start": round(last["start"] - 0.1, 2), "headline": end, "sub": "@18.sakinat"})}
     spec.update(extra or {})
     json.dump(spec, open(f"{R}/videos/{vid}.json", "w"), ensure_ascii=False, indent=2)
     print(vid, spec["duration"], spec["scene_t"], spec["header"]["highlight_at"]); [print(" ", c) for c in caps]
@@ -77,12 +77,12 @@ if __name__ == "__main__":
              {"arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "arabic_highlight": "ارْحَمْهُمَا",
               "translation": "«Alloh bizga shunday duo oʻrgatgan»", "reference": "Isro surasi · 17:24"},
              [("Onang uchun qachon\nduo qilgansan?", "Onang", "qilgansan?", ["duo"]),
-              ("Alloh bizga shunday\nduo oʻrgatgan:", "Alloh bizga", "oʻrgatgan:", None),
-              ("«Rabbim, ularni meni\nkichikligimda tarbiyalagandek,\nularga rahm qil.»", "«Rabbim", "qil.»", ["rahm"]),
-              ("Seni ular mehr bilan\nkatta qilishdi.", "Seni ular", "qilishdi.", None),
-              ("", "Onangga yuboring", "yuboring.", None)],
-             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="Onangga yuboring.", hl_frac=0.4,
-             extra={"variant": "sapling"})
+              ("Alloh taolo shunday\nbuyuradi:", "Alloh taolo", "buyuradi:", None),
+              ("«Ota-onangga rahm-shafqat\nbilan kamtarlik qanotini\npast tut,", "«Ota-onangga", "past tut,", None),
+              ("va ayt: Rabbim, ularni meni\nkichikligimda tarbiyalagandek,\nularga rahm qil.»", "va ayt", "qil.»", ["rahm"]),
+              ("Seni ular mehr bilan\nkatta qilishdi.", "Seni ular", "qilishdi.", None)],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45,
+             extra={"variant": "sapling"}, end_icons=True)
     else:
         make("11_rahmat_v2", "door", "#F1E7D8",
              {"arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ", "arabic_highlight": "رَحْمَةِ",
