@@ -322,7 +322,16 @@ arabic = hd["arabic"]; hw = hd.get("arabic_highlight", "")
 arabic_html = esc(arabic).replace(esc(hw), f'<span class="hl" style="--hd:{hd["highlight_at"]}s">{esc(hw)}</span>') if hw else esc(arabic)
 
 e = spec.get("end_card")
-endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="h">{esc(e["headline"])}</div><div class="s">{esc(e.get("sub",""))}</div></div>' if e else ""
+ICONS = [("M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.2 1 4.7 2.8 1.5-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.700-9 11.700z", "Like"),
+         ("M21.5 3.5L10 14M21.5 3.5l-6.500 17-4.500-7-7-4.500z", "Ulash"),
+         ("M21 11.500a8.500 8.500 0 01-12.500 7.500L3 20.500l1.500-5A8.500 8.500 0 1121 11.500z", "Comment")]
+if e and e.get("icons"):
+    cols = "".join(f'<div class="ic" style="--k:{i*0.25:.2f}s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="{pal["ink"]}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="{p}"/></svg><div class="il">{l}</div></div>' for i, (p, l) in enumerate(ICONS))
+    endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="ics">{cols}</div><div class="s">{esc(e.get("sub",""))}</div></div>'
+elif e:
+    endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="h">{esc(e["headline"])}</div><div class="s">{esc(e.get("sub",""))}</div></div>'
+else:
+    endcard = ""
 box = spec["illustration_box"]; sx, sy, sw, sh = 60, 310, 600, 640   # scene placed like the PNG pipeline
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}}
@@ -390,6 +399,10 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .end{{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}}
 @keyframes endin{{to{{opacity:1}}}}
 .end .h{{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}}
+.end .ics{{display:flex;gap:70px;margin-bottom:26px}}
+.ic{{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}}
+@keyframes icin{{from{{opacity:0;transform:translateY(18px) scale(.9)}}to{{opacity:1;transform:none}}}}
+.il{{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}}
 .end .s{{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}}
 </style></head><body><div id="page">
 <div class="glow"></div>

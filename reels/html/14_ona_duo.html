@@ -11,7 +11,7 @@ html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-fa
  background:radial-gradient(closest-side,rgba(242,217,139,.55),rgba(242,217,139,0));animation:glow 4.2s ease-in-out infinite alternate,fadein 2s ease both 1.4s}
 @keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
 @keyframes fadein{from{opacity:0}to{opacity:1}}
-#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 16.43s linear both}
+#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 16.4s linear both}
 @keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.075) translateY(-6px)}}
 .reveal{animation:rev 1.7s cubic-bezier(.4,0,.2,1) both}
 @keyframes rev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
@@ -25,7 +25,7 @@ html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-fa
 @keyframes br{from{opacity:.55}to{opacity:1}}
 .cl{fill:#6B6878;animation:cl var(--p) linear infinite var(--o)}
 @keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(760px)}}
-.par1{animation:p1 16.43s linear both} .par2{animation:p2 16.43s linear both}
+.par1{animation:p1 16.4s linear both} .par2{animation:p2 16.4s linear both}
 @keyframes p1{from{transform:translateX(0)}to{transform:translateX(-14px)}}
 @keyframes p2{from{transform:translateX(0)}to{transform:translateX(-32px)}}
 .wo{animation:wo .6s steps(1,end) forwards var(--off);opacity:var(--dim)}
@@ -81,6 +81,10 @@ html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-fa
 .end{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}
 @keyframes endin{to{opacity:1}}
 .end .h{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}
+.end .ics{display:flex;gap:70px;margin-bottom:26px}
+.ic{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}
+@keyframes icin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.il{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}
 .end .s{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}
 </style></head><body><div id="page">
 <div class="glow"></div>
@@ -117,5 +121,5 @@ html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-fa
  </g>
 </svg></div>
 <div id="caps"><div class="cap" style="--end:2.36s"><div class="ln"><span class="w" style="--d:0.00s;--m:0.35s">Onang</span> <span class="w" style="--d:0.07s;--m:0.42s">uchun</span> <span class="w" style="--d:0.14s;--m:0.49s">qachon</span></div><div class="ln"><span class="w mk" style="--d:0.21s;--m:0.56s">duo</span> <span class="w" style="--d:0.28s;--m:0.63s">qilgansan?</span></div></div><div class="cap" style="--end:5.24s"><div class="ln"><span class="w" style="--d:2.76s;--m:3.11s">Alloh</span> <span class="w" style="--d:2.83s;--m:3.18s">bizga</span> <span class="w" style="--d:2.90s;--m:3.25s">shunday</span></div><div class="ln"><span class="w" style="--d:2.97s;--m:3.32s">duo</span> <span class="w" style="--d:3.04s;--m:3.39s">oʻrgatgan:</span></div></div><div class="cap" style="--end:10.44s"><div class="ln"><span class="w" style="--d:5.56s;--m:5.91s">«Rabbim,</span> <span class="w" style="--d:5.63s;--m:5.98s">ularni</span> <span class="w" style="--d:5.70s;--m:6.05s">meni</span></div><div class="ln"><span class="w" style="--d:5.77s;--m:6.12s">kichikligimda</span> <span class="w" style="--d:5.84s;--m:6.19s">tarbiyalagandek,</span></div><div class="ln"><span class="w" style="--d:5.91s;--m:6.26s">ularga</span> <span class="w mk" style="--d:5.98s;--m:6.33s">rahm</span> <span class="w" style="--d:6.05s;--m:6.40s">qil.»</span></div></div><div class="cap" style="--end:13.56s"><div class="ln"><span class="w" style="--d:11.04s;--m:11.39s">Seni</span> <span class="w" style="--d:11.11s;--m:11.46s">ular</span> <span class="w" style="--d:11.18s;--m:11.53s">mehr</span> <span class="w" style="--d:11.25s;--m:11.60s">bilan</span></div><div class="ln"><span class="w" style="--d:11.32s;--m:11.67s">katta</span> <span class="w" style="--d:11.39s;--m:11.74s">qilishdi.</span></div></div></div>
-<div class="end" style="--es:13.42s"><div class="h">Hozir onang uchun duo qil.</div><div class="s">@18.sakinat</div></div>
+<div class="end" style="--es:13.5s"><div class="ics"><div class="ic" style="--k:0.00s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.2 1 4.7 2.8 1.5-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.700-9 11.700z"/></svg><div class="il">Like</div></div><div class="ic" style="--k:0.25s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L10 14M21.5 3.5l-6.500 17-4.500-7-7-4.500z"/></svg><div class="il">Ulash</div></div><div class="ic" style="--k:0.50s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 01-12.500 7.500L3 20.500l1.500-5A8.500 8.500 0 1121 11.500z"/></svg><div class="il">Comment</div></div></div><div class="s">@18.sakinat</div></div>
 </div></body></html>

@@ -2,7 +2,7 @@
   "id": "14_ona_duo",
   "scene": "shade",
   "scene_t": 5.56,
-  "duration": 16.43,
+  "duration": 16.4,
   "caption_y": 1046,
   "illustration_box": [
     110,
@@ -57,8 +57,8 @@
     }
   ],
   "end_card": {
-    "start": 13.82,
-    "headline": "Hozir onang uchun duo qil.",
+    "start": 13.9,
+    "icons": true,
     "sub": "@18.sakinat"
   },
   "variant": "sapling"
