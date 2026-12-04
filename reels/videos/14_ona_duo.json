@@ -2,7 +2,7 @@
   "id": "14_ona_duo",
   "scene": "shade",
   "scene_t": 5.56,
-  "duration": 15.49,
+  "duration": 16.43,
   "caption_y": 1046,
   "illustration_box": [
     110,
@@ -58,7 +58,7 @@
   ],
   "end_card": {
     "start": 13.82,
-    "headline": "Onangga yuboring.",
+    "headline": "Hozir onang uchun duo qil.",
     "sub": "@18.sakinat"
   },
   "variant": "sapling"

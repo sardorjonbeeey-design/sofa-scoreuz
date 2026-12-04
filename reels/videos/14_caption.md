@@ -5,8 +5,8 @@
 
 Alloh bizga ota-onamiz uchun shu duoni oʻrgatgan.
 
-Onangizga bugun qoʻngʻiroq qildingizmi?
-Videoni unga yuboring 🤍
+Onangizga oxirgi marta qachon qoʻngʻiroq qildingiz?
+Bugun qoʻngʻiroq qiling — va ular uchun shu duoni oʻqing 🤍
 
 📖 Isro surasi, 17:24
 
