@@ -1,0 +1,69 @@
+{
+  "id": "15_sabr_jamil",
+  "scene": "lantern",
+  "scene_t": 7.12,
+  "duration": 19.31,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EBE7F0"
+  },
+  "header": {
+    "arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ",
+    "arabic_highlight": "جَمِيلٌ",
+    "translation": "«Yaqub alayhissalom aytdi»",
+    "reference": "Yusuf surasi · 12:18",
+    "highlight_at": 9.96,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.76,
+      "text": "Eng yaqining aldadimi?",
+      "highlight": [
+        "aldadimi?"
+      ]
+    },
+    {
+      "start": 1.84,
+      "end": 5.68,
+      "text": "Yaqub alayhissalom ham\nyaqinlari tomonidan aldangan."
+    },
+    {
+      "start": 5.72,
+      "end": 6.48,
+      "text": "Shunday degan:"
+    },
+    {
+      "start": 7.12,
+      "end": 13.44,
+      "text": "«Goʻzal sabr qilaman.\nSizlar aytayotgan narsaga qarshi\nyordam beradigan zot — Allohdir.»",
+      "highlight": [
+        "sabr"
+      ]
+    },
+    {
+      "start": 14.08,
+      "end": 16.56,
+      "text": "Alloh yuragingdagi\nogʻriqni biladi."
+    }
+  ],
+  "end_card": {
+    "start": 16.66,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}

@@ -83,6 +83,16 @@ if __name__ == "__main__":
               ("Seni ular mehr bilan\nkatta qilishdi.", "Seni ular", "qilishdi.", None)],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45,
              extra={"variant": "sapling"}, end_icons=True)
+    elif which == "15":
+        make("15_sabr_jamil", "lantern", "#EBE7F0",
+             {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
+              "translation": "«Yaqub alayhissalom aytdi»", "reference": "Yusuf surasi · 12:18"},
+             [("Eng yaqining aldadimi?", "Eng yaqining", "aldadimi?", ["aldadimi?"]),
+              ("Yaqub alayhissalom ham\nyaqinlari tomonidan aldangan.", "Yaqub", "aldangan.", None),
+              ("Shunday degan:", "Shunday", "degan:", None),
+              ("«Goʻzal sabr qilaman.\nSizlar aytayotgan narsaga qarshi\nyordam beradigan zot — Allohdir.»", "«Goʻzal", "Allohdir.»", ["sabr"]),
+              ("Alloh yuragingdagi\nogʻriqni biladi.", "Alloh yuragingdagi", "biladi.", None)],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45, end_icons=True)
     else:
         make("11_rahmat_v2", "door", "#F1E7D8",
              {"arabic": "لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ", "arabic_highlight": "رَحْمَةِ",
