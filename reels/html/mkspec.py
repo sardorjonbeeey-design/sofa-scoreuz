@@ -94,6 +94,23 @@ if __name__ == "__main__":
               ("Alloh duosini\nijobat qildi.", "Alloh duosini", "qildi.", None),
               ("Zulmatda ham\nduo eshitiladi.", "Zulmatda", "eshitiladi.", None)],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45, end_icons=True)
+    elif which == "20":
+        make("20_eng_yaxshingiz", "line", "#121212",
+             {"arabic": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ", "arabic_highlight": "لِأَهْلِهِ",
+              "translation": "«Paygʻambarimiz alayhissalom aytdilar»", "reference": "Hadis · Tirmidhiy"},
+             [("Erkakning yaxshiligi\nnimada oʻlchanadi?", "Erkakning", "oʻlchanadi?", ["yaxshiligi"]),
+              ("Paygʻambarimiz aytdilar:", "Paygʻambarimiz", "aytdilar:", None),
+              ("«Eng yaxshingiz — oilasiga\neng yaxshi munosabatda\nboʻlganingizdir.", "«Eng yaxshingiz", "boʻlganingizdir.", ["oilasiga"]),
+              ("Men esa oilamga eng yaxshi\nmunosabatda boʻlaman.»", "Men esa", "boʻlaman.»", None),
+              ("Halol sevgi — yaxshi\nmuomaladan boshlanadi.", "Halol", "boshlanadi.", ["muomaladan"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.3, end_icons=True,
+             extra=None)
+        sp = json.load(open(f"{R}/videos/20_eng_yaxshingiz.json")); c = sp["captions"]
+        sp["palette"] = {"ink":"#EDE9E0","muted":"#A8A296","faint":"#7E786C","highlight":"#6B4A10","gold":"#F5A623","bg":"#121212"}
+        sp["cap_css"] = ".mk{color:#F5A623}.mk::before{display:none}"
+        sp["line_scenes"] = [{"obj":"table","start":0.0,"amber":c[2]["start"]},{"obj":"hearts","start":c[1]["start"]-0.1,"amber":c[1]["start"]+1.5},
+                             {"obj":"couple","start":c[2]["start"]-0.2,"amber":c[3]["start"]},{"obj":"house","start":c[4]["start"]-0.1,"amber":c[4]["start"]+1.2}]
+        json.dump(sp, open(f"{R}/videos/20_eng_yaxshingiz.json","w"), ensure_ascii=False, indent=2)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",

@@ -1,0 +1,89 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}
+@font-face{font-family:NN;font-weight:600;src:url("../fonts/NotoNaskh-SemiBold.ttf")}
+:root{--bg:#121212;--ink:#EDE9E0;--muted:#A8A296;--faint:#7E786C;--hl:#6B4A10}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#page{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg)}
+#page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;left:-60px;top:510px;width:840px;height:560px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(242,217,139,.55),rgba(242,217,139,0));animation:glow 4.2s ease-in-out infinite alternate,fadein 2s ease both 1.4s}
+@keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 19.65s linear both}
+@keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.075) translateY(-6px)}}
+.reveal{animation:rev 1.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes rev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.tw{animation:tw var(--p) ease-in-out infinite alternate var(--o)}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.moon{animation:mv 14s ease-in-out infinite alternate}
+@keyframes mv{from{transform:translate(-10px,6px)}to{transform:translate(14px,-8px)}}
+.breathe{animation:br 3.6s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.55}to{opacity:1}}
+.cl{fill:#6B6878;animation:cl var(--p) linear infinite var(--o)}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(760px)}}
+.par1{animation:p1 19.65s linear both} .par2{animation:p2 19.65s linear both}
+@keyframes p1{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+@keyframes p2{from{transform:translateX(0)}to{transform:translateX(-32px)}}
+.wo{animation:wo .6s steps(1,end) forwards var(--off);opacity:var(--dim)}
+@keyframes wo{0%{opacity:var(--dim)}30%{opacity:0}50%{opacity:var(--dim)}70%{opacity:0}100%{opacity:0}}
+.lone{animation:lone 1.2s ease-out both 2.4s}
+@keyframes lone{from{opacity:0}20%{opacity:.9}35%{opacity:.2}to{opacity:1}}
+.rn{stroke:#C9D2E4;stroke-width:1.3;animation:rn var(--p) linear infinite var(--o)}
+@keyframes rn{from{transform:translate(0,0)}to{transform:translate(-60px,640px)}}
+.sheen{animation:sh 9s ease-in-out infinite 3s}
+@keyframes sh{0%{transform:translateX(0) skewX(-14deg)}35%,100%{transform:translateX(760px) skewX(-14deg)}}
+.plant{transform-origin:0 0;animation:sw 5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:translate(120px,586px) rotate(-2.5deg)}to{transform:translate(120px,586px) rotate(3deg)}}
+/* header */
+#head{position:absolute;left:0;width:720px;top:123px;text-align:center}
+.ar{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:44px;line-height:1.5;direction:rtl;display:inline-block;
+ animation:wr 1.9s cubic-bezier(.5,0,.2,1) both .5s}
+@keyframes wr{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% 0 -20% -2%)}}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:34%;bottom:2%;border-radius:10px;background:var(--hl);
+ transform:scaleX(0);transform-origin:100% 50%;animation:hlw .55s cubic-bezier(.6,0,.2,1) forwards var(--hd)}
+@keyframes hlw{to{transform:scaleX(1)}}
+.tr{font-size:22px;color:var(--muted);margin-top:6px;animation:up .9s ease-out both 2.3s}
+.rf{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px;animation:up .9s ease-out both 2.7s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* captions */
+#caps{position:absolute;left:0;width:720px;top:986px}
+.cap{position:absolute;left:0;right:0;text-align:center;animation:out .28s ease-in both var(--end)}
+@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+.ln{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.005em}
+.w{display:inline-block;position:relative;z-index:0;opacity:0;animation:wi .55s cubic-bezier(.2,.7,.2,1) both var(--d)}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mk::before{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
+ transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}
+@keyframes mw{to{transform:scaleX(1)}}
+
+.glow{display:none}
+.lg{opacity:0;animation:lin .7s ease both var(--s),lout .5s ease forwards var(--e)}
+@keyframes lin{from{opacity:0}to{opacity:1}}
+@keyframes lout{to{opacity:0}}
+.ld{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.5s ease-out forwards calc(var(--s) + 0.35s + var(--i)*.18s)}
+.lg .ld{animation-delay:calc(var(--s) + .3s + var(--i)*.18s)}
+.am{fill:#F5A623;stroke:none;opacity:0;animation:amin 1.2s ease forwards var(--at)}
+@keyframes amin{to{opacity:.92}}
+.stm{animation:stm 3s ease-in-out infinite alternate}
+@keyframes stm{from{transform:translateY(0);opacity:.7}to{transform:translateY(-8px);opacity:1}}
+.mk{color:#F5A623}.mk::before{display:none}
+.end{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}
+@keyframes endin{to{opacity:1}}
+.end .h{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}
+.end .ics{display:flex;gap:70px;margin-bottom:26px}
+.ic{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}
+@keyframes icin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.il{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}
+.end .s{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}
+</style></head><body><div id="page">
+<div class="glow"></div>
+<div id="head"><div class="ar">خَيْرُكُمْ خَيْرُكُمْ <span class="hl" style="--hd:6.22s">لِأَهْلِهِ</span></div><div class="tr">«Paygʻambarimiz alayhissalom aytdilar»</div><div class="rf">Hadis · Tirmidhiy</div></div>
+<div id="stage"><svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="#EDE9E0" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><g class="lg" style="--s:0.0s;--e:2.64s"><path class="ld" d="M110,420 Q300,442 490,420" pathLength="1" style="--i:0" /><path class="ld" d="M130,436 Q300,458 470,436" pathLength="1" style="--i:1" /><path class="ld" d="M150,440 L142,560" pathLength="1" style="--i:2" /><path class="ld" d="M450,440 L458,560" pathLength="1" style="--i:2" /><path class="ld" d="M168,392 h64 q0,42 -32,42 q-32,0 -32,-42z" pathLength="1" style="--i:3" /><path class="ld" d="M368,392 h64 q0,42 -32,42 q-32,0 -32,-42z" pathLength="1" style="--i:3" /><path class="ld" d="M158,438 h84" pathLength="1" style="--i:4" /><path class="ld" d="M358,438 h84" pathLength="1" style="--i:4" /><path class="ld" d="M232,402 q22,-2 22,16 q0,14 -22,14" pathLength="1" style="--i:4" /><path class="ld" d="M432,402 q-22,-2 -22,16 q0,14 22,14" pathLength="1" style="--i:4" /><path class="ld" d="M250,404 q50,-52 100,0 q-10,22 -50,24 q-40,-2 -50,-24z" pathLength="1" style="--i:5" /><path class="am" d="M250,404 q50,-52 100,0 q-10,22 -50,24 q-40,-2 -50,-24z" style="--at:4.8s" /><path class="ld" d="M282,388 l8,12 M306,380 l8,14 M330,388 l8,12" pathLength="1" style="--i:6" /><g class="stm"><path class="ld" d="M200,372 q-12,-20 0,-40 q12,-20 0,-40" pathLength="1" style="--i:6" /><path class="ld" d="M400,372 q-12,-20 0,-40 q12,-20 0,-40" pathLength="1" style="--i:6" /></g></g><g class="lg" style="--s:2.94s;--e:4.3s"><path class="ld" d="M250,428 C70,332 142,212 250,284 C358,212 430,332 250,428z" pathLength="1" style="--i:0" /><path class="ld" d="M350,428 C170,332 242,212 350,284 C458,212 530,332 350,428z" pathLength="1" style="--i:1" /><path class="am" d="M300,371 C231,335 259,289 300,316 C341,289 369,335 300,371z" style="--at:4.54s" /><path class="ld" d="M300,436 q-10,30 0,50 q10,20 -6,40" pathLength="1" style="--i:3" /></g><g class="lg" style="--s:4.6s;--e:13.12s"><path class="ld" d="M70,548 Q300,500 530,548" pathLength="1" style="--i:0" /><path class="ld" d="M165,236 Q300,100 435,236" pathLength="1" style="--i:1" /><path class="am" d="M165,236 Q300,100 435,236 q-33,-22 -67,0 q-33,-22 -68,0 q-33,-22 -67,0 q-33,-22 -68,0z" style="--at:9.64s" /><path class="ld" d="M165,236 q33,22 67,0 q33,22 68,0 q33,22 67,0 q33,22 68,0" pathLength="1" style="--i:2" /><path class="ld" d="M300,102 v-22" pathLength="1" style="--i:2" /><path class="ld" d="M300,236 V420" pathLength="1" style="--i:3" /><path class="ld" d="M270,296 a16,16 0 1 0 0.1,0z" pathLength="1" style="--i:4" /><path class="ld" d="M254,334 Q270,324 286,334 L292,448 H248 Z" pathLength="1" style="--i:4" /><path class="ld" d="M262,448 V540 M278,448 V540" pathLength="1" style="--i:5" /><path class="ld" d="M338,296 a17,17 0 1 0 0.1,0z" pathLength="1" style="--i:4" /><path class="ld" d="M320,300 q-6,40 6,58 h24 q12,-18 6,-58" pathLength="1" style="--i:4" /><path class="ld" d="M326,358 L304,540 H372 L350,358" pathLength="1" style="--i:5" /><path class="ld" d="M286,340 L300,326 M322,340 L300,326" pathLength="1" style="--i:6" /></g><g class="lg" style="--s:13.42s;--e:999s"><path class="ld" d="M110,470 Q300,460 490,470" pathLength="1" style="--i:0" /><path class="ld" d="M200,470 V330 L300,244 L400,330 V470" pathLength="1" style="--i:1" /><path class="ld" d="M180,340 L300,236 L420,340" pathLength="1" style="--i:2" /><path class="ld" d="M270,370 h60 v56 h-60z M300,370 V426 M270,398 H330" pathLength="1" style="--i:3" /><path class="am" d="M270,370 h60 v56 h-60z" style="--at:14.719999999999999s" /><path class="ld" d="M250,470 V440 h20 V470" pathLength="1" style="--i:3" /><path class="ld" d="M440,470 V420" pathLength="1" style="--i:4" /><path class="ld" d="M440,420 a34,34 0 1 1 0.1,0z" pathLength="1" style="--i:5" /><g class="stm"><path class="ld" d="M360,262 q-12,-16 0,-32 q12,-16 0,-32" pathLength="1" style="--i:5" /></g></g></svg></div>
+<div id="caps"><div class="cap" style="--end:2.68s"><div class="ln"><span class="w" style="--d:0.00s;--m:0.35s">Erkakning</span> <span class="w mk" style="--d:0.07s;--m:0.42s">yaxshiligi</span></div><div class="ln"><span class="w" style="--d:0.14s;--m:0.49s">nimada</span> <span class="w" style="--d:0.21s;--m:0.56s">oʻlchanadi?</span></div></div><div class="cap" style="--end:4.44s"><div class="ln"><span class="w" style="--d:3.04s;--m:3.39s">Paygʻambarimiz</span> <span class="w" style="--d:3.11s;--m:3.46s">aytdilar:</span></div></div><div class="cap" style="--end:9.24s"><div class="ln"><span class="w" style="--d:4.80s;--m:5.15s">«Eng</span> <span class="w" style="--d:4.87s;--m:5.22s">yaxshingiz</span> <span class="w" style="--d:4.94s;--m:5.29s">—</span> <span class="w mk" style="--d:5.01s;--m:5.36s">oilasiga</span></div><div class="ln"><span class="w" style="--d:5.08s;--m:5.43s">eng</span> <span class="w" style="--d:5.15s;--m:5.50s">yaxshi</span> <span class="w" style="--d:5.22s;--m:5.57s">munosabatda</span></div><div class="ln"><span class="w" style="--d:5.29s;--m:5.64s">boʻlganingizdir.</span></div></div><div class="cap" style="--end:13.00s"><div class="ln"><span class="w" style="--d:9.64s;--m:9.99s">Men</span> <span class="w" style="--d:9.71s;--m:10.06s">esa</span> <span class="w" style="--d:9.78s;--m:10.13s">oilamga</span> <span class="w" style="--d:9.85s;--m:10.20s">eng</span> <span class="w" style="--d:9.92s;--m:10.27s">yaxshi</span></div><div class="ln"><span class="w" style="--d:9.99s;--m:10.34s">munosabatda</span> <span class="w" style="--d:10.06s;--m:10.41s">boʻlaman.»</span></div></div><div class="cap" style="--end:16.60s"><div class="ln"><span class="w" style="--d:13.52s;--m:13.87s">Halol</span> <span class="w" style="--d:13.59s;--m:13.94s">sevgi</span> <span class="w" style="--d:13.66s;--m:14.01s">—</span> <span class="w" style="--d:13.73s;--m:14.08s">yaxshi</span></div><div class="ln"><span class="w mk" style="--d:13.80s;--m:14.15s">muomaladan</span> <span class="w" style="--d:13.87s;--m:14.22s">boshlanadi.</span></div></div></div>
+<div class="end" style="--es:16.580000000000002s"><div class="ics"><div class="ic" style="--k:0.00s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#EDE9E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.2 1 4.7 2.8 1.5-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.700-9 11.700z"/></svg><div class="il">Like</div></div><div class="ic" style="--k:0.25s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#EDE9E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L10 14M21.5 3.5l-6.500 17-4.500-7-7-4.500z"/></svg><div class="il">Ulash</div></div><div class="ic" style="--k:0.50s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#EDE9E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 01-12.500 7.500L3 20.500l1.500-5A8.500 8.500 0 1121 11.500z"/></svg><div class="il">Comment</div></div></div><div class="s">@18.sakinat</div></div>
+</div></body></html>

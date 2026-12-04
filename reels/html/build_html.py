@@ -332,6 +332,58 @@ elif e:
     endcard = f'<div class="end" style="--es:{e["start"]-0.4}s"><div class="h">{esc(e["headline"])}</div><div class="s">{esc(e.get("sub",""))}</div></div>'
 else:
     endcard = ""
+if spec.get("scene") == "line":
+    INK = pal["ink"]; AMB = "#F5A623"
+    def heart(cx, cy, k):
+        return (f"M{cx},{cy+k*.9:.0f} C{cx-k*1.5:.0f},{cy+k*.1:.0f} {cx-k*.9:.0f},{cy-k*.9:.0f} {cx},{cy-k*.3:.0f} "
+                f"C{cx+k*.9:.0f},{cy-k*.9:.0f} {cx+k*1.5:.0f},{cy+k*.1:.0f} {cx},{cy+k*.9:.0f}z")
+    def P(d, i, extra=""):   # drawn stroke path
+        return f'<path class="ld" d="{d}" pathLength="1" style="--i:{i}" {extra}/>'
+    def A(d, at, extra=""):  # amber accent fill, fades in at `at`
+        return f'<path class="am" d="{d}" style="--at:{at}s" {extra}/>'
+    objs = {}
+    objs["table"] = lambda at: (
+        P("M110,420 Q300,442 490,420", 0) + P("M130,436 Q300,458 470,436", 1) + P("M150,440 L142,560", 2) + P("M450,440 L458,560", 2) +
+        P("M168,392 h64 q0,42 -32,42 q-32,0 -32,-42z", 3) + P("M368,392 h64 q0,42 -32,42 q-32,0 -32,-42z", 3) +
+        P("M158,438 h84", 4) + P("M358,438 h84", 4) + P("M232,402 q22,-2 22,16 q0,14 -22,14", 4) + P("M432,402 q-22,-2 -22,16 q0,14 22,14", 4) +
+        P("M250,404 q50,-52 100,0 q-10,22 -50,24 q-40,-2 -50,-24z", 5) + A("M250,404 q50,-52 100,0 q-10,22 -50,24 q-40,-2 -50,-24z", at) +
+        P("M282,388 l8,12 M306,380 l8,14 M330,388 l8,12", 6) +
+        '<g class="stm">' + P("M200,372 q-12,-20 0,-40 q12,-20 0,-40", 6) + P("M400,372 q-12,-20 0,-40 q12,-20 0,-40", 6) + '</g>')
+    objs["hearts"] = lambda at: (
+        P(heart(250, 320, 120), 0) + P(heart(350, 320, 120), 1) + A(heart(300, 330, 46), at) +
+        P("M300,436 q-10,30 0,50 q10,20 -6,40", 3))
+    objs["couple"] = lambda at: (
+        P("M70,548 Q300,500 530,548", 0) +
+        P("M165,236 Q300,100 435,236", 1) + A("M165,236 Q300,100 435,236 q-33,-22 -67,0 q-33,-22 -68,0 q-33,-22 -67,0 q-33,-22 -68,0z", at) +
+        P("M165,236 q33,22 67,0 q33,22 68,0 q33,22 67,0 q33,22 68,0", 2) + P("M300,102 v-22", 2) + P("M300,236 V420", 3) +
+        P("M270,296 a16,16 0 1 0 0.1,0z", 4) + P("M254,334 Q270,324 286,334 L292,448 H248 Z", 4) + P("M262,448 V540 M278,448 V540", 5) +
+        P("M338,296 a17,17 0 1 0 0.1,0z", 4) + P("M320,300 q-6,40 6,58 h24 q12,-18 6,-58", 4) + P("M326,358 L304,540 H372 L350,358", 5) +
+        P("M286,340 L300,326 M322,340 L300,326", 6))
+    objs["house"] = lambda at: (
+        P("M110,470 Q300,460 490,470", 0) + P("M200,470 V330 L300,244 L400,330 V470", 1) + P("M180,340 L300,236 L420,340", 2) +
+        P("M270,370 h60 v56 h-60z M300,370 V426 M270,398 H330", 3) + A("M270,370 h60 v56 h-60z", at) +
+        P("M250,470 V440 h20 V470", 3) +
+        P("M440,470 V420", 4) + P("M440,420 a34,34 0 1 1 0.1,0z", 5) +
+        '<g class="stm">' + P("M360,262 q-12,-16 0,-32 q12,-16 0,-32", 5) + '</g>')
+    groups = []
+    ls = spec["line_scenes"]
+    for k, sc in enumerate(ls):
+        end = ls[k + 1]["start"] if k + 1 < len(ls) else 999
+        groups.append(f'<g class="lg" style="--s:{sc["start"]}s;--e:{end-0.3 if end<999 else 999}s">{objs[sc["obj"]](sc.get("amber", sc["start"] + 2))}</g>')
+    scene = f'<svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="{INK}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">{"".join(groups)}</svg>'
+    EXTRA_CSS = f"""
+.glow{{display:none}}
+.lg{{opacity:0;animation:lin .7s ease both var(--s),lout .5s ease forwards var(--e)}}
+@keyframes lin{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes lout{{to{{opacity:0}}}}
+.ld{{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.5s ease-out forwards calc(var(--s) + 0.35s + var(--i)*.18s)}}
+.lg .ld{{animation-delay:calc(var(--s) + .3s + var(--i)*.18s)}}
+.am{{fill:{AMB};stroke:none;opacity:0;animation:amin 1.2s ease forwards var(--at)}}
+@keyframes amin{{to{{opacity:.92}}}}
+.stm{{animation:stm 3s ease-in-out infinite alternate}}
+@keyframes stm{{from{{transform:translateY(0);opacity:.7}}to{{transform:translateY(-8px);opacity:1}}}}
+"""
+
 if spec.get("scene") == "none": scene = ""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
