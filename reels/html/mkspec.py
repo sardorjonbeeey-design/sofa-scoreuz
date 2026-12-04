@@ -97,7 +97,7 @@ if __name__ == "__main__":
     elif which == "20":
         make("20_juft_duo", "line", "#121212",
              {"arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ", "arabic_highlight": "قُرَّةَ أَعْيُنٍ",
-              "translation": "«Qurʼondagi duo»", "reference": "Furqon surasi · 25:74"},
+              "translation": "«Qurʼondagi duo»", "reference": "Furqon surasi · 25:74", "arabic_size": 34},
              [("Bu duoni juftingizga\nyuboring.", "Bu duoni", "yuboring.", ["juftingizga"]),
               ("Qurʼonda shunday duo bor:", "Qurʼonda", "bor:", None),
               ("«Rabbimiz, bizga juftlarimizdan\nva zurriyotlarimizdan koʻz\nquvonchi ato et.»", "«Rabbimiz", "ato et.»", ["quvonchi"]),

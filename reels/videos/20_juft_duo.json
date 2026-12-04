@@ -1,0 +1,113 @@
+{
+  "id": "20_juft_duo",
+  "scene": "line",
+  "scene_t": 4.68,
+  "duration": 30.44,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#EDE9E0",
+    "muted": "#A8A296",
+    "faint": "#7E786C",
+    "highlight": "#6B4A10",
+    "gold": "#F5A623",
+    "bg": "#121212"
+  },
+  "header": {
+    "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+    "arabic_highlight": "قُرَّةَ أَعْيُنٍ",
+    "translation": "«Qurʼondagi duo»",
+    "reference": "Furqon surasi · 25:74",
+    "arabic_size": 34,
+    "highlight_at": 6.52,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.4,
+      "text": "Bu duoni juftingizga\nyuboring.",
+      "highlight": [
+        "juftingizga"
+      ]
+    },
+    {
+      "start": 2.44,
+      "end": 4.64,
+      "text": "Qurʼonda shunday duo bor:"
+    },
+    {
+      "start": 4.68,
+      "end": 10.83,
+      "text": "«Rabbimiz, bizga juftlarimizdan\nva zurriyotlarimizdan koʻz\nquvonchi ato et.»",
+      "highlight": [
+        "quvonchi"
+      ]
+    },
+    {
+      "start": 11.12,
+      "end": 15.52,
+      "text": "Ya Rabbim, oramizdagi\nmehrni pok va barakali qil.",
+      "highlight": [
+        "mehrni"
+      ]
+    },
+    {
+      "start": 15.6,
+      "end": 18.56,
+      "text": "Qalbidagi har bir tashvishni\nyengillashtir."
+    },
+    {
+      "start": 18.6,
+      "end": 24.16,
+      "text": "Kamchiliklarimizni sabr bilan\nyop, yaxshiliklarimizni\nshukr bilan koʻpaytir."
+    },
+    {
+      "start": 24.24,
+      "end": 26.96,
+      "text": "Bir-birimiz uchun duo\nqilishni nasib et.",
+      "highlight": [
+        "duo"
+      ]
+    },
+    {
+      "start": 27.04,
+      "end": 27.68,
+      "text": "Omin."
+    }
+  ],
+  "end_card": {
+    "start": 27.78,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "cap_css": ".mk{color:#F5A623}.mk::before{display:none}",
+  "line_scenes": [
+    {
+      "obj": "table",
+      "start": 0.0,
+      "amber": 2.44
+    },
+    {
+      "obj": "couple",
+      "start": 4.4799999999999995,
+      "amber": 9.33
+    },
+    {
+      "obj": "hearts",
+      "start": 11.02,
+      "amber": 12.62
+    },
+    {
+      "obj": "house",
+      "start": 24.139999999999997,
+      "amber": 25.439999999999998
+    }
+  ]
+}
