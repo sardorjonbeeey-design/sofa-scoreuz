@@ -147,3 +147,4 @@ Briefs (script, verse, palette, marker words) live in `reels/briefs/briefs.json`
 | 05 | Zikr | 2:152 | dusty rose | done |
 | 06 | Duo | 40:60 | lavender | done |
 | 07 | Umidsizlik | 39:53 | cream | done |
+| 15 | Xiyonatdan keyin | 12:86 | rose | done |

@@ -72,6 +72,17 @@ if __name__ == "__main__":
               ("Izohga yurak qoldir.", "Izohga", "qoldir.", None),
               ("", "Yoningizdagi insonga yuboring", "yuboring.", None)],
              verse_idx=4, scene_t_idx=4, scene_t_off=0.0, end="Yoningizdagi insonga yuboring.", hl_frac=0.3)
+    elif which == "15":
+        make("15_xiyonat", "lantern", "#F0E4E2",
+             {"arabic": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ", "arabic_highlight": "اللَّهِ",
+              "translation": "\u00abYaqub alayhissalom shunday degan\u00bb", "reference": "Yusuf surasi \u00b7 12:86"},
+             [("Ishongan insoning\nxiyonat qildimi?", "Ishongan", "qildimi?", ["xiyonat"]),
+              ("Yaqub alayhissalom ham\nyaqinlaridan ogʻriq koʻrgan.", "Yaqub", "koʻrgan.", None),
+              ("Va shunday degan:", "Va shunday", "degan:", None),
+              ("\u00abMen dardu hasratimni\nfaqat Allohga aytaman.\u00bb", "\u00abMen", "aytaman.\u00bb", ["Allohga"]),
+              ("Ogʻrigʻing haqiqiy.\nAlloh buni koʻrib turibdi.", "Ogʻrigʻing", "turibdi.", ["haqiqiy."]),
+              ("Yigʻlasang ham —\nU eshitadi.", "Yigʻlasang", "eshitadi.", ["eshitadi."])],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.5, end="", hl_frac=0.7, end_icons=True)
     elif which == "14":
         make("14_ona_duo", "shade", "#F3EBDD",
              {"arabic": "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا", "arabic_highlight": "ارْحَمْهُمَا",

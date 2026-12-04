@@ -1,0 +1,80 @@
+{
+  "id": "15_xiyonat",
+  "scene": "lantern",
+  "scene_t": 8.29,
+  "duration": 20.28,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F0E4E2"
+  },
+  "header": {
+    "arabic": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",
+    "arabic_highlight": "اللَّهِ",
+    "translation": "«Yaqub alayhissalom shunday degan»",
+    "reference": "Yusuf surasi · 12:86",
+    "highlight_at": 10.34,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.72,
+      "text": "Ishongan insoning\nxiyonat qildimi?",
+      "highlight": [
+        "xiyonat"
+      ]
+    },
+    {
+      "start": 2.76,
+      "end": 6.32,
+      "text": "Yaqub alayhissalom ham\nyaqinlaridan ogʻriq koʻrgan."
+    },
+    {
+      "start": 6.4,
+      "end": 7.68,
+      "text": "Va shunday degan:"
+    },
+    {
+      "start": 7.79,
+      "end": 11.44,
+      "text": "«Men dardu hasratimni\nfaqat Allohga aytaman.»",
+      "highlight": [
+        "Allohga"
+      ]
+    },
+    {
+      "start": 11.6,
+      "end": 15.28,
+      "text": "Ogʻrigʻing haqiqiy.\nAlloh buni koʻrib turibdi.",
+      "highlight": [
+        "haqiqiy."
+      ]
+    },
+    {
+      "start": 15.32,
+      "end": 17.52,
+      "text": "Yigʻlasang ham —\nU eshitadi.",
+      "highlight": [
+        "eshitadi."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 17.62,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
