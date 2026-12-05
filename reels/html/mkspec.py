@@ -113,6 +113,32 @@ if __name__ == "__main__":
         sp["line_scenes"] = [{"obj":"table","start":0.0,"amber":c[1]["start"]},{"obj":"couple","start":c[2]["start"]-0.2,"amber":c[2]["end"]-1.5},
                              {"obj":"hearts","start":c[3]["start"]-0.1,"amber":c[3]["start"]+1.5},{"obj":"house","start":c[6]["start"]-0.1,"amber":c[6]["start"]+1.2}]
         json.dump(sp, open(f"{R}/videos/20_juft_duo.json","w"), ensure_ascii=False, indent=2)
+    elif which in ("21", "22"):
+        EMPTY = {"arabic": "", "translation": "", "reference": ""}
+        if which == "21":
+            vid = "21_halol_missiya_1"
+            ph = [("Halol sevgi missiyasi.\n1-kun.", "Halol", "kun.", ["1-kun"]),
+                  ("Bugun sevgan insoningizga\nbitta gap ayting:", "Bugun", "ayting:", None),
+                  ("«Siz borligingiz uchun\nAllohga shukr qilaman.»", "«Siz", "qilaman.»", ["shukr"]),
+                  ("Ayting. Yozing. Yoki shu videoni\njuftingizga yuboring.", "Ayting.", "yuboring.", ["yuboring"]),
+                  ("Ertaga — 2-kun.", "Ertaga", "kun.", None)]
+            objs = ["hearts", "table", "couple", "house"]; idx = [0, 1, 2, 4]; nxt = "Ertaga: 2-kun"
+        else:
+            vid = "22_ramazon_missiya_1"
+            ph = [("Ramazonga tayyorlanish.\n1-kun.", "Ramazonga", "kun.", ["1-kun"]),
+                  ("Bu Ramazonda qiladigan\nbitta ishni tanlang.", "Bu Ramazonda", "tanlang.", ["bitta"]),
+                  ("Faqat bitta. Masalan:\nhar kuni oila bilan iftor.", "Faqat", "iftor.", ["bitta"]),
+                  ("Va shu videoni juftingiz yoki\ndoʻstingizga yuboring —\nbirga bajarish osonroq.", "Va shu", "osonroq.", ["yuboring"]),
+                  ("Ertaga — 2-kun.", "Ertaga", "kun.", None)]
+            objs = ["house", "table", "hearts", "couple"]; idx = [0, 1, 2, 3]; nxt = "Ertaga: 2-kun"
+        make(vid, "line", "#121212", dict(EMPTY), ph, verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", end_icons=True)
+        sp = json.load(open(f"{R}/videos/{vid}.json")); c = sp["captions"]
+        sp["no_header"] = True
+        sp["palette"] = {"ink":"#EDE9E0","muted":"#A8A296","faint":"#7E786C","highlight":"#6B4A10","gold":"#F5A623","bg":"#121212"}
+        sp["cap_css"] = ".mk{color:#F5A623}.mk::before{display:none}"
+        sp["line_scenes"] = [{"obj":o,"start":(0.0 if k == 0 else round(c[i]["start"]-0.15,2)),"amber":round((c[i]["start"] if k == 0 else c[i]["start"]+1.2),2)} for k,(o,i) in enumerate(zip(objs, idx))]
+        sp["end_card"]["sub"] = nxt + "  ·  @18.sakinat"
+        json.dump(sp, open(f"{R}/videos/{vid}.json","w"), ensure_ascii=False, indent=2)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",

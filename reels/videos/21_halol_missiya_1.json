@@ -1,0 +1,95 @@
+{
+  "id": "21_halol_missiya_1",
+  "scene": "line",
+  "scene_t": 6.84,
+  "duration": 19.96,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#EDE9E0",
+    "muted": "#A8A296",
+    "faint": "#7E786C",
+    "highlight": "#6B4A10",
+    "gold": "#F5A623",
+    "bg": "#121212"
+  },
+  "header": {
+    "arabic": "",
+    "translation": "",
+    "reference": "",
+    "highlight_at": 8.8,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.16,
+      "text": "Halol sevgi missiyasi.\n1-kun.",
+      "highlight": [
+        "1-kun"
+      ]
+    },
+    {
+      "start": 3.44,
+      "end": 6.8,
+      "text": "Bugun sevgan insoningizga\nbitta gap ayting:"
+    },
+    {
+      "start": 6.84,
+      "end": 10.0,
+      "text": "«Siz borligingiz uchun\nAllohga shukr qilaman.»",
+      "highlight": [
+        "shukr"
+      ]
+    },
+    {
+      "start": 10.32,
+      "end": 15.2,
+      "text": "Ayting. Yozing. Yoki shu videoni\njuftingizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    },
+    {
+      "start": 15.28,
+      "end": 17.2,
+      "text": "Ertaga — 2-kun."
+    }
+  ],
+  "end_card": {
+    "start": 17.3,
+    "icons": true,
+    "sub": "Ertaga: 2-kun  ·  @18.sakinat"
+  },
+  "no_header": true,
+  "cap_css": ".mk{color:#F5A623}.mk::before{display:none}",
+  "line_scenes": [
+    {
+      "obj": "hearts",
+      "start": 0.0,
+      "amber": 0.0
+    },
+    {
+      "obj": "table",
+      "start": 3.29,
+      "amber": 4.64
+    },
+    {
+      "obj": "couple",
+      "start": 6.69,
+      "amber": 8.04
+    },
+    {
+      "obj": "house",
+      "start": 15.13,
+      "amber": 16.48
+    }
+  ]
+}
