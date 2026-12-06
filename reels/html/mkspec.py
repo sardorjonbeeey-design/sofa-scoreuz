@@ -139,6 +139,16 @@ if __name__ == "__main__":
         sp["line_scenes"] = [{"obj":o,"start":(0.0 if k == 0 else round(c[i]["start"]-0.15,2)),"amber":round((c[i]["start"] if k == 0 else c[i]["start"]+1.2),2)} for k,(o,i) in enumerate(zip(objs, idx))]
         sp["end_card"]["sub"] = nxt + "  ·  @18.sakinat"
         json.dump(sp, open(f"{R}/videos/{vid}.json","w"), ensure_ascii=False, indent=2)
+    elif which == "23":
+        make("23_eng_yaxshingiz", "candles", "#F1E4DA",
+             {"arabic": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ", "arabic_highlight": "لِأَهْلِهِ",
+              "translation": "«Paygʻambarimiz alayhissalom aytdilar»", "reference": "Hadis · Tirmidhiy"},
+             [("Erkakning yaxshiligi\nnimada oʻlchanadi?", "Erkakning", "oʻlchanadi?", ["yaxshiligi"]),
+              ("Paygʻambarimiz aytdilar:", "Paygʻambarimiz", "aytdilar:", None),
+              ("«Eng yaxshingiz — oilasiga\neng yaxshi munosabatda\nboʻlganingizdir.", "«Eng yaxshingiz", "boʻlganingizdir.", ["oilasiga"]),
+              ("Men esa oilamga eng yaxshi\nmunosabatda boʻlaman.»", "Men esa", "boʻlaman.»", None),
+              ("Halol sevgi — yaxshi\nmuomaladan boshlanadi.", "Halol", "boshlanadi.", ["muomaladan"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.3, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",

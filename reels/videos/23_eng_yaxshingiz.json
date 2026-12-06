@@ -1,0 +1,72 @@
+{
+  "id": "23_eng_yaxshingiz",
+  "scene": "candles",
+  "scene_t": 4.88,
+  "duration": 19.73,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "arabic": "خَيْرُكُمْ خَيْرُكُمْ لِأَهْلِهِ",
+    "arabic_highlight": "لِأَهْلِهِ",
+    "translation": "«Paygʻambarimiz alayhissalom aytdilar»",
+    "reference": "Hadis · Tirmidhiy",
+    "highlight_at": 6.34,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.96,
+      "text": "Erkakning yaxshiligi\nnimada oʻlchanadi?",
+      "highlight": [
+        "yaxshiligi"
+      ]
+    },
+    {
+      "start": 3.04,
+      "end": 4.56,
+      "text": "Paygʻambarimiz aytdilar:"
+    },
+    {
+      "start": 4.88,
+      "end": 9.76,
+      "text": "«Eng yaxshingiz — oilasiga\neng yaxshi munosabatda\nboʻlganingizdir.",
+      "highlight": [
+        "oilasiga"
+      ]
+    },
+    {
+      "start": 9.88,
+      "end": 13.12,
+      "text": "Men esa oilamga eng yaxshi\nmunosabatda boʻlaman.»"
+    },
+    {
+      "start": 13.76,
+      "end": 16.96,
+      "text": "Halol sevgi — yaxshi\nmuomaladan boshlanadi.",
+      "highlight": [
+        "muomaladan"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 17.06,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
