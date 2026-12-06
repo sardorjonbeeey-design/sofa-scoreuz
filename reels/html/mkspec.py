@@ -113,7 +113,7 @@ if __name__ == "__main__":
         sp["line_scenes"] = [{"obj":"table","start":0.0,"amber":c[1]["start"]},{"obj":"couple","start":c[2]["start"]-0.2,"amber":c[2]["end"]-1.5},
                              {"obj":"hearts","start":c[3]["start"]-0.1,"amber":c[3]["start"]+1.5},{"obj":"house","start":c[6]["start"]-0.1,"amber":c[6]["start"]+1.2}]
         json.dump(sp, open(f"{R}/videos/20_juft_duo.json","w"), ensure_ascii=False, indent=2)
-    elif which in ("21", "22"):
+    elif which in ("21", "22", "24", "25"):
         EMPTY = {"arabic": "", "translation": "", "reference": ""}
         if which == "21":
             vid = "21_halol_missiya_1"
@@ -123,6 +123,24 @@ if __name__ == "__main__":
                   ("Ayting. Yozing. Yoki shu videoni\njuftingizga yuboring.", "Ayting.", "yuboring.", ["yuboring"]),
                   ("Ertaga — 2-kun.", "Ertaga", "kun.", None)]
             objs = ["hearts", "table", "couple", "house"]; idx = [0, 1, 2, 4]; nxt = "Ertaga: 2-kun"
+        elif which == "24":
+            vid = "24_halol_missiya_2"
+            ph = [("Halol sevgi missiyasi.\n2-kun.", "Halol", "kun.", ["2-kun"]),
+                  ("Bugun sevgan insoningiz uchun\nbitta duo qiling.", "Bugun", "qiling.", ["duo"]),
+                  ("Oʻzi bilmasa ham.", "Oʻzi", "ham.", None),
+                  ("«Ya Rabbim, sevganimni\nOʻz panohingda asra.»", "«Ya Rabbim", "asra.»", ["panohingda"]),
+                  ("Bilmasa ham, duo qilganingizni\nAlloh biladi. Videoni\njuftingizga yuboring.", "Bilmasa", "yuboring.", ["biladi"]),
+                  ("Ertaga — 3-kun.", "Ertaga", "missiya.", None)]
+            objs = ["hearts", "couple", "table", "house"]; idx = [0, 1, 3, 5]; nxt = "Ertaga: 3-kun"
+        elif which == "25":
+            vid = "25_halol_missiya_3"
+            ph = [("Halol sevgi missiyasi.\n3-kun.", "Halol", "kun.", ["3-kun"]),
+                  ("Bugun sevgan insoningiz qilgan\nbitta ishga rahmat ayting.", "Bugun", "ayting.", ["rahmat"]),
+                  ("Kichik boʻlsa ham.", "Kichik boʻlsa", "ham.", None),
+                  ("«Buni qilganingiz\nuchun rahmat.»", "«Buni", "rahmat.»", ["rahmat"]),
+                  ("Kichik rahmatlar katta mehrni\nsaqlaydi. Videoni\njuftingizga yuboring.", "Kichik rahmatlar", "yuboring.", ["mehrni"]),
+                  ("Ertaga — 4-kun.", "Ertaga", "kun.", None)]
+            objs = ["table", "hearts", "couple", "house"]; idx = [0, 1, 3, 5]; nxt = "Ertaga: 4-kun"
         else:
             vid = "22_ramazon_missiya_1"
             ph = [("Ramazonga tayyorlanish.\n1-kun.", "Ramazonga", "kun.", ["1-kun"]),
