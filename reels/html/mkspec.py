@@ -182,7 +182,7 @@ if __name__ == "__main__":
               ("", "Yoningizdagi insonga yuboring", "yuboring.", None)],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="Yoningizdagi insonga yuboring.", hl_frac=0.3)
     elif which == "26":
-        make("26_halol_sevgi_vada", "candles", "#F1E4DA",
+        make("26_halol_sevgi_vada", "boats", "#E6ECF0",
              {"arabic": "سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا", "arabic_highlight": "وُدًّا",
               "translation": "«Halol yoʻldagilarga Allohning vaʼdasi»", "reference": "Maryam surasi · 19:96"},
              [("Halol sevgi —\nAllohning vaʼdasi.", "Halol sevgi", "vaʼdasi.", ["vaʼdasi"]),

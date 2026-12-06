@@ -153,7 +153,7 @@ if spec.get("scene") == "shade":
 @keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
 """
 
-if spec.get("scene") in ("lantern", "door", "thread", "candles"):
+if spec.get("scene") in ("lantern", "door", "thread", "candles", "boats"):
     T = float(spec.get("scene_t", 8))
     r3 = random.Random(21)
     CREAM = "#F3E7C8"
@@ -267,6 +267,40 @@ if spec.get("scene") in ("lantern", "door", "thread", "candles"):
 @keyframes dd2{{0%{{offset-distance:0%;opacity:0}}12%{{opacity:1}}88%{{opacity:1}}100%{{offset-distance:100%;opacity:0}}}}
 .sp{{animation:spk var(--p) ease-out infinite var(--o)}}
 @keyframes spk{{from{{transform:translate(0,0);opacity:0}}20%{{opacity:.9}}to{{transform:translate(8px,-130px);opacity:0}}}}
+"""
+    elif spec["scene"] == "boats":
+        waves = "".join(f'<path class="wv" d="M{x},{y} q18,-7 36,0 t36,0" stroke="#6C7596" stroke-width="2" fill="none" opacity=".55" style="--p:{r3.uniform(3,6):.1f}s;--o:-{r3.uniform(0,5):.1f}s"/>' for x, y in [(r3.uniform(60,460), r3.uniform(470,590)) for _ in range(16)])
+        def boat(side):
+            return (f'<g class="bt{side}"><g class="bob"><path d="M-48,0 H48 L34,24 H-34 Z" fill="#E9DCC0" stroke="{CREAM}" stroke-width="3" stroke-linejoin="round"/>'
+                    f'<path d="M0,-2 V-80" stroke="{CREAM}" stroke-width="3" stroke-linecap="round"/>'
+                    f'<path d="M4,-76 L40,-8 H4 Z" fill="#F3E7C8" opacity=".92"/><path d="M-4,-62 L-30,-8 H-4 Z" fill="#F3E7C8" opacity=".75"/>'
+                    f'<circle cx="0" cy="-86" r="34" fill="url(#wg)" opacity=".8"/><circle cx="0" cy="-86" r="6" fill="#FFE9A8"/></g></g>')
+        scene = head + f"""
+   <circle cx="450" cy="130" r="60" fill="url(#wg)" opacity=".5"/><circle cx="450" cy="130" r="26" fill="#F3E7C8"/>
+   <rect x="40" y="440" width="520" height="170" fill="#14172A"/><rect x="40" y="436" width="520" height="6" fill="#2A2E40"/>
+   <g>{waves}</g>
+   <ellipse class="rp" cx="300" cy="452" rx="30" ry="6" fill="none" stroke="#9AA3C4" stroke-width="2"/>
+   <ellipse class="rp" cx="300" cy="452" rx="30" ry="6" fill="none" stroke="#9AA3C4" stroke-width="2" style="animation-delay:{T+1.4}s"/>
+   <circle class="mg" cx="300" cy="360" r="170" fill="url(#wg)"/>
+   {boat('A')}{boat('B')}
+   <g transform="translate(300 292)"><path class="ht" d="M0,20 C-34,-2 -24,-30 0,-16 C24,-30 34,-2 0,20z" fill="#F2B544"/></g>""" + tail
+        D = max(T - 1.2, 3.0)
+        extra = f"""
+.btA{{transform:translate(-130px,428px);animation:ba {D}s cubic-bezier(.25,.6,.3,1) both 1.2s}}
+@keyframes ba{{to{{transform:translate(256px,428px)}}}}
+.btB{{transform:translate(730px,428px) scale(-1,1);animation:bb {D}s cubic-bezier(.25,.6,.3,1) both 1.2s}}
+@keyframes bb{{to{{transform:translate(344px,428px) scale(-1,1)}}}}
+.bob{{animation:bob 2.4s ease-in-out infinite alternate}}
+@keyframes bob{{from{{transform:translateY(-4px) rotate(-1.5deg)}}to{{transform:translateY(4px) rotate(1.5deg)}}}}
+.wv{{animation:wvm var(--p) ease-in-out infinite alternate var(--o)}}
+@keyframes wvm{{from{{transform:translateX(-14px)}}to{{transform:translateX(14px)}}}}
+.mg{{opacity:0;animation:mgi 2.4s ease-out both {T}s}}
+@keyframes mgi{{to{{opacity:.8}}}}
+.ht{{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:hr 2.2s cubic-bezier(.2,.7,.2,1) both {T+0.3}s,hp 1.6s ease-in-out infinite alternate {T+2.6}s}}
+@keyframes hr{{from{{opacity:0;transform:translateY(46px) scale(.3)}}to{{opacity:1;transform:translateY(0) scale(1)}}}}
+@keyframes hp{{from{{transform:scale(1)}}to{{transform:scale(1.1)}}}}
+.rp{{transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:rpl 2.6s ease-out infinite {T}s}}
+@keyframes rpl{{0%{{opacity:.8;transform:scale(.4)}}100%{{opacity:0;transform:scale(4.4)}}}}
 """
     else:
         dust = "".join(f'<circle class="dm" cx="{r3.uniform(210,330):.0f}" cy="{r3.uniform(300,520):.0f}" r="{r3.uniform(1,2.4):.1f}" fill="#FFF3C4" style="--p:{r3.uniform(4,8):.1f}s;--o:-{r3.uniform(0,8):.1f}s"/>' for _ in range(26))

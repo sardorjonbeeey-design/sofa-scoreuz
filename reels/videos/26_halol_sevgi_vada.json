@@ -1,6 +1,6 @@
 {
   "id": "26_halol_sevgi_vada",
-  "scene": "candles",
+  "scene": "boats",
   "scene_t": 9.84,
   "duration": 18.11,
   "caption_y": 1046,
@@ -16,7 +16,7 @@
     "faint": "#A79E90",
     "highlight": "#F2D98B",
     "gold": "#C9A227",
-    "bg": "#F1E4DA"
+    "bg": "#E6ECF0"
   },
   "header": {
     "arabic": "سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا",
