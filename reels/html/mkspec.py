@@ -149,6 +149,20 @@ if __name__ == "__main__":
               ("Men esa oilamga eng yaxshi\nmunosabatda boʻlaman.»", "Men esa", "boʻlaman.»", None),
               ("Halol sevgi — yaxshi\nmuomaladan boshlanadi.", "Halol", "boshlanadi.", ["muomaladan"])],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.3, end_icons=True)
+    elif which == "24":
+        make("24_libos_duo", "candles", "#F1E4DA",
+             {"arabic": "هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ", "arabic_highlight": "لِبَاسٌ",
+              "translation": "«Juftingiz — sizning libosingiz»", "reference": "Baqara surasi · 2:187"},
+             [("Sevgining yana\nbir taʼrifi.", "Sevgining", "taʼrifi.", ["taʼrifi."]),
+              ("Qurʼonda shunday\ndeyilgan:", "Qurʼonda", "deyilgan:", None),
+              ("«Ular sizlar uchun libos,\nsizlar ham ular uchun\nlibossizlar.»", "«Ular", "libossizlar.»", ["libos,"]),
+              ("Libos — kamchiligingni yopadi,\nsovuqdan asraydi,\ndoim yoningda turadi.", "Libos", "turadi.", ["yopadi,"]),
+              ("Juftingiz —\nsizning libosingiz.", "Juftingiz", "libosingiz.", ["libosingiz."]),
+              ("Hozir oʻsha insonga ayt:", "Hozir", "ayt:", None),
+              ("«Sen mening\nlibosimsan.»", "«Sen", "libosimsan.»", ["libosimsan."]),
+              ("Izohga yurak qoldir.", "Izohga", "qoldir.", None),
+              ("", "Yoningizdagi insonga yuboring", "yuboring.", None)],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="Yoningizdagi insonga yuboring.", hl_frac=0.3)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
