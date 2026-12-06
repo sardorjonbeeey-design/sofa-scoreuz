@@ -181,6 +181,16 @@ if __name__ == "__main__":
               ("Izohga yurak qoldir.", "Izohga", "qoldir.", None),
               ("", "Yoningizdagi insonga yuboring", "yuboring.", None)],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="Yoningizdagi insonga yuboring.", hl_frac=0.3)
+    elif which == "26":
+        make("26_halol_sevgi_vada", "candles", "#F1E4DA",
+             {"arabic": "سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا", "arabic_highlight": "وُدًّا",
+              "translation": "«Halol yoʻldagilarga Allohning vaʼdasi»", "reference": "Maryam surasi · 19:96"},
+             [("Halol sevgi —\nAllohning vaʼdasi.", "Halol sevgi", "vaʼdasi.", ["vaʼdasi"]),
+              ("Qurʼonda shunday\ndeyilgan:", "Qurʼonda", "deyilgan:", None),
+              ("«Albatta, imon keltirib,\nyaxshi amallar qilganlar uchun", "«Albatta", "uchun", None),
+              ("Rahmon muhabbat\npaydo qiladi.»", "Rahmon", "qiladi.»", ["muhabbat"]),
+              ("Halol yoʻldagi sevgi —\nAllohdan.", "Halol yoʻldagi", "Allohdan.", ["Allohdan"])],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",

@@ -1,0 +1,72 @@
+{
+  "id": "26_halol_sevgi_vada",
+  "scene": "candles",
+  "scene_t": 9.84,
+  "duration": 18.11,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "arabic": "سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا",
+    "arabic_highlight": "وُدًّا",
+    "translation": "«Halol yoʻldagilarga Allohning vaʼdasi»",
+    "reference": "Maryam surasi · 19:96",
+    "highlight_at": 10.78,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.88,
+      "text": "Halol sevgi —\nAllohning vaʼdasi.",
+      "highlight": [
+        "vaʼdasi"
+      ]
+    },
+    {
+      "start": 3.52,
+      "end": 5.2,
+      "text": "Qurʼonda shunday\ndeyilgan:"
+    },
+    {
+      "start": 5.52,
+      "end": 9.44,
+      "text": "«Albatta, imon keltirib,\nyaxshi amallar qilganlar uchun"
+    },
+    {
+      "start": 9.84,
+      "end": 12.2,
+      "text": "Rahmon muhabbat\npaydo qiladi.»",
+      "highlight": [
+        "muhabbat"
+      ]
+    },
+    {
+      "start": 12.56,
+      "end": 15.36,
+      "text": "Halol yoʻldagi sevgi —\nAllohdan.",
+      "highlight": [
+        "Allohdan"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 15.46,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
