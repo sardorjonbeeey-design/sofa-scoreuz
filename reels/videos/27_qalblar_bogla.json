@@ -1,0 +1,77 @@
+{
+  "id": "27_qalblar_bogla",
+  "scene": "thread",
+  "scene_t": 11.34,
+  "duration": 22.52,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EFE8DC"
+  },
+  "header": {
+    "arabic": "وَلَٰكِنَّ اللَّهَ أَلَّفَ بَيْنَهُمْ",
+    "arabic_highlight": "أَلَّفَ",
+    "translation": "«Qalblarni birlashtiruvchi — Alloh»",
+    "reference": "Anfol surasi · 8:63",
+    "highlight_at": 12.45,
+    "arabic_size": 44,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.04,
+      "text": "Ikki qalbni kim\nbogʻlaydi?",
+      "highlight": [
+        "bogʻlaydi"
+      ]
+    },
+    {
+      "start": 2.4,
+      "end": 4.56,
+      "text": "Qurʼonda shunday\ndeyilgan:"
+    },
+    {
+      "start": 4.64,
+      "end": 10.96,
+      "text": "«Yer yuzidagi hamma narsani\nsarflasangiz ham, ularning\nqalblarini birlashtira olmas edingiz."
+    },
+    {
+      "start": 11.04,
+      "end": 14.56,
+      "text": "Lekin Alloh ularning oralarini\nbirlashtirdi.»",
+      "highlight": [
+        "Alloh"
+      ]
+    },
+    {
+      "start": 14.96,
+      "end": 17.04,
+      "text": "Hozir oʻsha insonga ayt:"
+    },
+    {
+      "start": 17.08,
+      "end": 19.76,
+      "text": "«Sen menga Allohning\nsovgʻasisan.»",
+      "highlight": [
+        "sovgʻasisan"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 19.86,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}

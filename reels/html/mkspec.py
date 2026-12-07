@@ -191,6 +191,17 @@ if __name__ == "__main__":
               ("Rahmon muhabbat\npaydo qiladi.»", "Rahmon", "qiladi.»", ["muhabbat"]),
               ("Halol yoʻldagi sevgi —\nAllohdan.", "Halol yoʻldagi", "Allohdan.", ["Allohdan"])],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
+    elif which == "27":
+        make("27_qalblar_bogla", "thread", "#EFE8DC",
+             {"arabic": "وَلَٰكِنَّ اللَّهَ أَلَّفَ بَيْنَهُمْ", "arabic_highlight": "أَلَّفَ",
+              "translation": "«Qalblarni birlashtiruvchi — Alloh»", "reference": "Anfol surasi · 8:63"},
+             [("Ikki qalbni kim\nbogʻlaydi?", "Ikki", "bogʻlaydi?", ["bogʻlaydi"]),
+              ("Qurʼonda shunday\ndeyilgan:", "Qurʼonda", "deyilgan:", None),
+              ("«Yer yuzidagi hamma narsani\nsarflasangiz ham, ularning\nqalblarini birlashtira olmas edingiz.", "«Yer", "edingiz.", None),
+              ("Lekin Alloh ularning oralarini\nbirlashtirdi.»", "Lekin", "birlashtirdi.»", ["Alloh"]),
+              ("Hozir oʻsha insonga ayt:", "Hozir", "ayt:", None),
+              ("«Sen menga Allohning\nsovgʻasisan.»", "«Sen", "sovgʻasisan.»", ["sovgʻasisan"])],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.3, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
