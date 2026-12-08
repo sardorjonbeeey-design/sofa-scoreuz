@@ -202,6 +202,17 @@ if __name__ == "__main__":
               ("Hozir oʻsha insonga ayt:", "Hozir", "ayt:", None),
               ("«Sen menga Allohning\nsovgʻasisan.»", "«Sen", "sovgʻasisan.»", ["sovgʻasisan"])],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.3, end="", hl_frac=0.4, end_icons=True)
+    elif which == "28":
+        make("28_yolgiz_yigi", "lantern", "#EBE7F0",
+             {"arabic": "فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ", "arabic_highlight": "قَرِيبٌ",
+              "translation": "«Alloh taolo aytadi»", "reference": "Baqara surasi · 2:186", "arabic_size": 38},
+             [("Kechasi yolgʻiz yigʻlaganingni\nkim eshitadi?", "Kechasi", "eshitadi?", ["eshitadi"]),
+              ("Alloh taolo aytadi:", "Alloh taolo", "aytadi:", None),
+              ("«Bandalarim Mendan soʻrasa —\nMen yaqinman.", "«Bandalarim", "yaqinman.", ["yaqinman"]),
+              ("Duo qilganda\njavob beraman.»", "Duo", "beraman.»", None),
+              ("Sen yolgʻiz emassan.", "Sen", "emassan.", ["yolgʻiz"]),
+              ("Kimdir hozir yigʻlayotgan\nboʻlishi mumkin. Oyatni\nshu insonga yuboring.", "Kimdir", "yuboring.", ["yuboring"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",

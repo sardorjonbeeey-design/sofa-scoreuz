@@ -1,0 +1,80 @@
+{
+  "id": "28_yolgiz_yigi",
+  "scene": "lantern",
+  "scene_t": 4.88,
+  "duration": 19.88,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#EBE7F0"
+  },
+  "header": {
+    "arabic": "فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ",
+    "arabic_highlight": "قَرِيبٌ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:186",
+    "arabic_size": 38,
+    "highlight_at": 6.19,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.04,
+      "text": "Kechasi yolgʻiz yigʻlaganingni\nkim eshitadi?",
+      "highlight": [
+        "eshitadi"
+      ]
+    },
+    {
+      "start": 3.12,
+      "end": 4.6,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 4.88,
+      "end": 8.16,
+      "text": "«Bandalarim Mendan soʻrasa —\nMen yaqinman.",
+      "highlight": [
+        "yaqinman"
+      ]
+    },
+    {
+      "start": 8.24,
+      "end": 10.45,
+      "text": "Duo qilganda\njavob beraman.»"
+    },
+    {
+      "start": 10.64,
+      "end": 12.32,
+      "text": "Sen yolgʻiz emassan.",
+      "highlight": [
+        "yolgʻiz"
+      ]
+    },
+    {
+      "start": 12.4,
+      "end": 17.12,
+      "text": "Kimdir hozir yigʻlayotgan\nboʻlishi mumkin. Oyatni\nshu insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 17.22,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
