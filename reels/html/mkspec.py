@@ -213,6 +213,17 @@ if __name__ == "__main__":
               ("Sen yolgʻiz emassan.", "Sen", "emassan.", ["yolgʻiz"]),
               ("Kimdir hozir yigʻlayotgan\nboʻlishi mumkin. Oyatni\nshu insonga yuboring.", "Kimdir", "yuboring.", ["yuboring"])],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
+    elif which == "29":
+        make("29_tark_etmadi", "window", "#F3EBDD",
+             {"arabic": "مَا وَدَّعَكَ رَبُّكَ وَمَا قَلَىٰ", "arabic_highlight": "رَبُّكَ",
+              "translation": "«Alloh taolo aytadi»", "reference": "Zuho surasi · 93:3"},
+             [("Hamma seni\ntashlab ketdimi?", "Hamma", "ketdimi?", ["tashlab"]),
+              ("Qurʼonda shunday\ndeyilgan:", "Qurʼonda", "deyilgan:", None),
+              ("«Rabbing seni tark etmadi", "«Rabbing", "etmadi", ["tark"]),
+              ("va yomon koʻrmadi.»", "va yomon", "koʻrmadi.»", None),
+              ("Hozir yolgʻiz qolgan\ndoʻstingizga yozing:", "Hozir", "yozing:", None),
+              ("«Men yoningdaman.»", "«Men", "yoningdaman.»", ["yoningdaman"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
