@@ -1,0 +1,72 @@
+{
+  "id": "30_yoqotgan",
+  "scene": "door",
+  "scene_t": 5.16,
+  "duration": 18.76,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E7D8"
+  },
+  "header": {
+    "arabic": "وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ",
+    "arabic_highlight": "خَيْرٌ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:216",
+    "arabic_size": 38,
+    "highlight_at": 7.03,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.12,
+      "text": "Yoʻqotgan narsangga\nhali ham yigʻlayapsanmi?",
+      "highlight": [
+        "yigʻlayapsanmi"
+      ]
+    },
+    {
+      "start": 3.2,
+      "end": 5.12,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 5.16,
+      "end": 9.84,
+      "text": "«Balki siz yoqtirmagan narsada\nsizlar uchun yaxshilik bordir.",
+      "highlight": [
+        "yaxshilik"
+      ]
+    },
+    {
+      "start": 9.92,
+      "end": 12.91,
+      "text": "Alloh biladi,\nsiz esa bilmaysiz.»"
+    },
+    {
+      "start": 13.12,
+      "end": 16.0,
+      "text": "Hozir kimnidir yoʻqotgan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 16.1,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
