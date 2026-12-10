@@ -224,6 +224,16 @@ if __name__ == "__main__":
               ("Hozir yolgʻiz qolgan\ndoʻstingizga yozing:", "Hozir", "yozing:", None),
               ("«Men yoningdaman.»", "«Men", "yoningdaman.»", ["yoningdaman"])],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
+    elif which == "30":
+        make("30_yoqotgan", "door", "#F1E7D8",
+             {"arabic": "وَعَسَىٰ أَن تَكْرَهُوا شَيْئًا وَهُوَ خَيْرٌ لَّكُمْ", "arabic_highlight": "خَيْرٌ",
+              "translation": "«Alloh taolo aytadi»", "reference": "Baqara surasi · 2:216", "arabic_size": 38},
+             [("Yoʻqotgan narsangga\nhali ham yigʻlayapsanmi?", "Yoʻqotgan", "yigʻlayapsanmi?", ["yigʻlayapsanmi"]),
+              ("Alloh taolo aytadi:", "Alloh taolo", "aytadi:", None),
+              ("«Balki siz yoqtirmagan narsada\nsizlar uchun yaxshilik bordir.", "«Balki", "bordir.", ["yaxshilik"]),
+              ("Alloh biladi,\nsiz esa bilmaysiz.»", "Alloh biladi", "bilmaysiz.»", None),
+              ("Hozir kimnidir yoʻqotgan\ninsonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
