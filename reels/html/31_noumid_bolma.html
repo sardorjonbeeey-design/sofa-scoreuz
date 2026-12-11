@@ -1,0 +1,127 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}
+@font-face{font-family:NN;font-weight:600;src:url("../fonts/NotoNaskh-SemiBold.ttf")}
+:root{--bg:#EEE6D9;--ink:#3B352C;--muted:#7A7265;--faint:#A79E90;--hl:#F2D98B}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#page{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg)}
+#page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;left:-60px;top:510px;width:840px;height:560px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(242,217,139,.55),rgba(242,217,139,0));animation:glow 4.2s ease-in-out infinite alternate,fadein 2s ease both 1.4s}
+@keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 15.73s linear both}
+@keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.075) translateY(-6px)}}
+.reveal{animation:rev 1.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes rev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.tw{animation:tw var(--p) ease-in-out infinite alternate var(--o)}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.moon{animation:mv 14s ease-in-out infinite alternate}
+@keyframes mv{from{transform:translate(-10px,6px)}to{transform:translate(14px,-8px)}}
+.breathe{animation:br 3.6s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.55}to{opacity:1}}
+.cl{fill:#6B6878;animation:cl var(--p) linear infinite var(--o)}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(760px)}}
+.par1{animation:p1 15.73s linear both} .par2{animation:p2 15.73s linear both}
+@keyframes p1{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+@keyframes p2{from{transform:translateX(0)}to{transform:translateX(-32px)}}
+.wo{animation:wo .6s steps(1,end) forwards var(--off);opacity:var(--dim)}
+@keyframes wo{0%{opacity:var(--dim)}30%{opacity:0}50%{opacity:var(--dim)}70%{opacity:0}100%{opacity:0}}
+.lone{animation:lone 1.2s ease-out both 2.4s}
+@keyframes lone{from{opacity:0}20%{opacity:.9}35%{opacity:.2}to{opacity:1}}
+.rn{stroke:#C9D2E4;stroke-width:1.3;animation:rn var(--p) linear infinite var(--o)}
+@keyframes rn{from{transform:translate(0,0)}to{transform:translate(-60px,640px)}}
+.sheen{animation:sh 9s ease-in-out infinite 3s}
+@keyframes sh{0%{transform:translateX(0) skewX(-14deg)}35%,100%{transform:translateX(760px) skewX(-14deg)}}
+.plant{transform-origin:0 0;animation:sw 5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:translate(120px,586px) rotate(-2.5deg)}to{transform:translate(120px,586px) rotate(3deg)}}
+/* header */
+#head{position:absolute;left:0;width:720px;top:123px;text-align:center}
+.ar{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:44px;line-height:1.5;direction:rtl;display:inline-block;
+ animation:wr 1.9s cubic-bezier(.5,0,.2,1) both .5s}
+@keyframes wr{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% 0 -20% -2%)}}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:34%;bottom:2%;border-radius:10px;background:var(--hl);
+ transform:scaleX(0);transform-origin:100% 50%;animation:hlw .55s cubic-bezier(.6,0,.2,1) forwards var(--hd)}
+@keyframes hlw{to{transform:scaleX(1)}}
+.tr{font-size:22px;color:var(--muted);margin-top:6px;animation:up .9s ease-out both 2.3s}
+.rf{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px;animation:up .9s ease-out both 2.7s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* captions */
+#caps{position:absolute;left:0;width:720px;top:986px}
+.cap{position:absolute;left:0;right:0;text-align:center;animation:out .28s ease-in both var(--end)}
+@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+.ln{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.005em}
+.w{display:inline-block;position:relative;z-index:0;opacity:0;animation:wi .55s cubic-bezier(.2,.7,.2,1) both var(--d)}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mk::before{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
+ transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}
+@keyframes mw{to{transform:scaleX(1)}}
+
+.rays{transform-origin:470px 130px;animation:spin 50s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bird{animation:fly var(--p) linear infinite var(--o);transform:translate(-60px,calc(70px + var(--y,0px)))}
+@keyframes fly{from{transform:translate(-60px,calc(70px + var(--y,0px)))}50%{transform:translate(300px,calc(50px + var(--y,0px)))}to{transform:translate(680px,calc(80px + var(--y,0px)))}}
+.canopy{transform-origin:250px 450px;animation:cs 4.5s ease-in-out infinite alternate}
+@keyframes cs{from{transform:rotate(-1.6deg)}to{transform:rotate(1.8deg)}}
+.lf{animation:lf 3.2s ease-in infinite var(--o)}
+@keyframes lf{0%{transform:translate(0,0);opacity:0}15%{opacity:1}100%{transform:translate(26px,170px) rotate(160deg);opacity:0}}
+.shadow{transform-box:fill-box;transform-origin:30% 50%;animation:shd 4s cubic-bezier(.4,0,.2,1) both 1.6s}
+@keyframes shd{from{transform:scaleX(.45);opacity:.1}to{transform:scaleX(1);opacity:.38}}
+.steam{stroke-dasharray:60;animation:st 2.6s ease-in-out infinite var(--o)}
+@keyframes st{0%{stroke-dashoffset:60;opacity:0;transform:translateY(8px)}35%{opacity:.9}100%{stroke-dashoffset:-60;opacity:0;transform:translateY(-10px)}}
+.sap{transform-box:fill-box;transform-origin:50% 100%;animation:sg 19s cubic-bezier(.3,.6,.2,1) both 1s}
+@keyframes sg{from{transform:scale(.55)}to{transform:scale(1.55)}}
+.sd{animation:sd var(--p) linear infinite var(--o)}
+@keyframes sd{from{transform:translate(0,0);opacity:0}10%{opacity:.8}90%{opacity:.8}to{transform:translate(640px,-26px);opacity:0}}
+
+.end{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}
+@keyframes endin{to{opacity:1}}
+.end .h{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}
+.end .ics{display:flex;gap:70px;margin-bottom:26px}
+.ic{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}
+@keyframes icin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.il{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}
+.end .s{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}
+</style></head><body><div id="page">
+<div class="glow"></div>
+<div id="head"><div class="ar">لَا تَقْنَطُوا مِن <span class="hl" style="--hd:6.51s">رَّحْمَةِ</span> اللَّهِ</div><div class="tr">«Alloh taolo aytadi»</div><div class="rf">Zumar surasi · 39:53</div></div>
+<div id="stage">
+<svg viewBox="0 0 600 640" width="600" height="640" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D487"/><stop offset="1" stop-color="#FAE8C3"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".9"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></radialGradient>
+  <clipPath id="card"><rect x="40" y="40" width="520" height="560" rx="30"/></clipPath>
+ </defs>
+ <g class="reveal">
+  <g clip-path="url(#card)">
+   <rect x="40" y="40" width="520" height="560" fill="url(#sk)"/>
+   <circle cx="470" cy="130" r="150" fill="url(#sg)" class="breathe"/>
+   <g class="rays"><line x1="548.0" y1="130.0" x2="574.0" y2="130.0" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="542.1" y1="159.8" x2="566.1" y2="169.8" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="525.2" y1="185.2" x2="543.5" y2="203.5" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="499.8" y1="202.1" x2="509.8" y2="226.1" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="470.0" y1="208.0" x2="470.0" y2="234.0" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="440.2" y1="202.1" x2="430.2" y2="226.1" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="414.8" y1="185.2" x2="396.5" y2="203.5" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="397.9" y1="159.8" x2="373.9" y2="169.8" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="392.0" y1="130.0" x2="366.0" y2="130.0" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="397.9" y1="100.2" x2="373.9" y2="90.2" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="414.8" y1="74.8" x2="396.5" y2="56.5" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="440.2" y1="57.9" x2="430.2" y2="33.9" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="470.0" y1="52.0" x2="470.0" y2="26.0" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="499.9" y1="57.9" x2="509.8" y2="33.9" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="525.2" y1="74.8" x2="543.5" y2="56.5" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/><line x1="542.1" y1="100.2" x2="566.1" y2="90.2" stroke="#E0A93A" stroke-width="5" stroke-linecap="round"/></g>
+   <circle cx="470" cy="130" r="58" fill="#F3B63F" stroke="#3B352C" stroke-width="4"/>
+   <g class="bird" style="--p:19s;--o:-4s"><path d="M0,0 q8,-9 16,0 q8,-9 16,0" stroke="#3B352C" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+   <g class="bird" style="--p:25s;--o:-15s;--y:34px"><path d="M0,0 q6,-7 12,0 q6,-7 12,0" stroke="#3B352C" stroke-width="2.2" fill="none" stroke-linecap="round"/></g>
+   <path d="M30,455 C140,418 260,430 360,448 C450,462 520,440 580,436 L580,610 L30,610 Z" fill="#EBCB8C"/>
+   <path d="M30,500 C150,478 300,490 420,505 C500,515 540,500 580,495" stroke="#D9B26A" stroke-width="3" fill="none"/>
+   <g transform="translate(-35.5 -113) scale(1.25)">
+   <ellipse class="shadow" cx="262" cy="458" rx="165" ry="22" fill="#A9803F" opacity=".38"/>
+   <path d="M222,452 C226,405 220,350 232,300 L260,300 C264,350 258,405 264,452 Z" fill="#9A7650" stroke="#3B352C" stroke-width="4" stroke-linejoin="round"/>
+   <g class="canopy"><circle cx="188" cy="272" r="62" fill="#3B352C"/><circle cx="250" cy="232" r="72" fill="#3B352C"/><circle cx="316" cy="270" r="64" fill="#3B352C"/><circle cx="228" cy="306" r="56" fill="#3B352C"/><circle cx="292" cy="308" r="52" fill="#3B352C"/><circle cx="262" cy="276" r="60" fill="#3B352C"/><circle cx="188" cy="272" r="58" fill="#86A06B"/><circle cx="250" cy="232" r="68" fill="#93AC78"/><circle cx="316" cy="270" r="60" fill="#86A06B"/><circle cx="228" cy="306" r="52" fill="#93AC78"/><circle cx="292" cy="308" r="48" fill="#86A06B"/><circle cx="262" cy="276" r="56" fill="#93AC78"/>
+     <circle class="lf" cx="214" cy="250" r="5" fill="#A9C28A" style="--o:-1s"/><circle class="lf" cx="290" cy="232" r="5" fill="#A9C28A" style="--o:-2.3s"/><circle class="lf" cx="262" cy="300" r="5" fill="#A9C28A" style="--o:-.4s"/></g>
+      <ellipse cx="262" cy="470" rx="74" ry="14" fill="#C97B5A" stroke="#3B352C" stroke-width="3"/>
+   <g class="tea"><path d="M226,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="#3B352C" stroke-width="3" stroke-linejoin="round"/>
+     <path d="M276,474 l3,-30 h20 l3,30 z" fill="#D18B3A" stroke="#3B352C" stroke-width="3" stroke-linejoin="round"/></g>
+   <path class="steam" d="M239,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-.6s"/>
+   <path class="steam" d="M289,438 q-7,-12 0,-22 q7,-10 0,-22" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" style="--o:-1.8s"/>
+   </g>
+   <circle class="sd" cx="-10" cy="507" r="2.1" fill="#D2A95E" style="--p:5.8s;--o:-5.7s"/><circle class="sd" cx="-10" cy="528" r="2.3" fill="#D2A95E" style="--p:3.3s;--o:-2.8s"/><circle class="sd" cx="-10" cy="565" r="2.0" fill="#D2A95E" style="--p:6.2s;--o:-0.7s"/><circle class="sd" cx="-10" cy="479" r="1.5" fill="#D2A95E" style="--p:5.0s;--o:-3.4s"/><circle class="sd" cx="-10" cy="397" r="1.5" fill="#D2A95E" style="--p:4.1s;--o:-5.5s"/><circle class="sd" cx="-10" cy="533" r="1.4" fill="#D2A95E" style="--p:5.8s;--o:-0.8s"/><circle class="sd" cx="-10" cy="506" r="1.4" fill="#D2A95E" style="--p:3.2s;--o:-5.2s"/><circle class="sd" cx="-10" cy="433" r="1.5" fill="#D2A95E" style="--p:6.4s;--o:-5.2s"/><circle class="sd" cx="-10" cy="447" r="2.4" fill="#D2A95E" style="--p:5.0s;--o:-4.1s"/><circle class="sd" cx="-10" cy="432" r="2.3" fill="#D2A95E" style="--p:5.5s;--o:-5.8s"/><circle class="sd" cx="-10" cy="556" r="1.6" fill="#D2A95E" style="--p:4.4s;--o:-1.0s"/><circle class="sd" cx="-10" cy="421" r="1.3" fill="#D2A95E" style="--p:4.2s;--o:-3.6s"/><circle class="sd" cx="-10" cy="396" r="2.0" fill="#D2A95E" style="--p:4.3s;--o:-1.9s"/><circle class="sd" cx="-10" cy="542" r="1.8" fill="#D2A95E" style="--p:4.2s;--o:-2.9s"/><circle class="sd" cx="-10" cy="522" r="1.3" fill="#D2A95E" style="--p:6.4s;--o:-0.1s"/><circle class="sd" cx="-10" cy="530" r="2.2" fill="#D2A95E" style="--p:3.3s;--o:-4.7s"/><circle class="sd" cx="-10" cy="461" r="1.9" fill="#D2A95E" style="--p:3.2s;--o:-0.3s"/><circle class="sd" cx="-10" cy="428" r="2.3" fill="#D2A95E" style="--p:3.8s;--o:-4.5s"/><circle class="sd" cx="-10" cy="562" r="2.3" fill="#D2A95E" style="--p:4.3s;--o:-2.1s"/><circle class="sd" cx="-10" cy="489" r="2.1" fill="#D2A95E" style="--p:3.6s;--o:-4.5s"/><circle class="sd" cx="-10" cy="539" r="2.2" fill="#D2A95E" style="--p:3.3s;--o:-5.7s"/><circle class="sd" cx="-10" cy="411" r="1.6" fill="#D2A95E" style="--p:5.2s;--o:-5.5s"/><circle class="sd" cx="-10" cy="456" r="2.3" fill="#D2A95E" style="--p:5.0s;--o:-1.9s"/><circle class="sd" cx="-10" cy="452" r="1.4" fill="#D2A95E" style="--p:3.5s;--o:-0.9s"/><circle class="sd" cx="-10" cy="519" r="2.4" fill="#D2A95E" style="--p:3.7s;--o:-0.3s"/><circle class="sd" cx="-10" cy="573" r="1.8" fill="#D2A95E" style="--p:4.5s;--o:-1.4s"/><circle class="sd" cx="-10" cy="502" r="2.2" fill="#D2A95E" style="--p:4.7s;--o:-2.5s"/><circle class="sd" cx="-10" cy="405" r="2.3" fill="#D2A95E" style="--p:3.3s;--o:-3.0s"/><circle class="sd" cx="-10" cy="546" r="1.4" fill="#D2A95E" style="--p:5.6s;--o:-5.7s"/><circle class="sd" cx="-10" cy="508" r="2.1" fill="#D2A95E" style="--p:3.6s;--o:-2.6s"/><circle class="sd" cx="-10" cy="422" r="2.2" fill="#D2A95E" style="--p:4.2s;--o:-2.7s"/><circle class="sd" cx="-10" cy="575" r="2.2" fill="#D2A95E" style="--p:6.4s;--o:-2.7s"/><circle class="sd" cx="-10" cy="483" r="2.1" fill="#D2A95E" style="--p:4.8s;--o:-1.7s"/><circle class="sd" cx="-10" cy="468" r="1.4" fill="#D2A95E" style="--p:4.4s;--o:-5.9s"/>
+  </g>
+  <rect class="draw" x="40" y="40" width="520" height="560" rx="30" fill="none" stroke="#3B352C" stroke-width="5" pathLength="1"/>
+ </g>
+</svg></div>
+<div id="caps"><div class="cap" style="--end:1.48s"><div class="ln"><span class="w" style="--d:0.00s;--m:0.35s">Allohdan</span> <span class="w mk" style="--d:0.07s;--m:0.42s">umidingni</span></div><div class="ln"><span class="w" style="--d:0.14s;--m:0.49s">uzdingmi?</span></div></div><div class="cap" style="--end:3.56s"><div class="ln"><span class="w" style="--d:2.32s;--m:2.67s">Alloh</span> <span class="w" style="--d:2.39s;--m:2.74s">taolo</span> <span class="w" style="--d:2.46s;--m:2.81s">aytadi:</span></div></div><div class="cap" style="--end:9.75s"><div class="ln"><span class="w" style="--d:4.16s;--m:4.51s">«Ey</span> <span class="w" style="--d:4.23s;--m:4.58s">oʻzlariga</span> <span class="w" style="--d:4.30s;--m:4.65s">zulm</span> <span class="w" style="--d:4.37s;--m:4.72s">qilgan</span></div><div class="ln"><span class="w" style="--d:4.44s;--m:4.79s">bandalarim!</span> <span class="w" style="--d:4.51s;--m:4.86s">Allohning</span> <span class="w" style="--d:4.58s;--m:4.93s">rahmatidan</span></div><div class="ln"><span class="w mk" style="--d:4.65s;--m:5.00s">noumid</span> <span class="w" style="--d:4.72s;--m:5.07s">boʻlmanglar.»</span></div></div><div class="cap" style="--end:12.68s"><div class="ln"><span class="w" style="--d:10.24s;--m:10.59s">Hozir</span> <span class="w" style="--d:10.31s;--m:10.66s">umidsiz</span> <span class="w" style="--d:10.38s;--m:10.73s">qolgan</span></div><div class="ln"><span class="w" style="--d:10.45s;--m:10.80s">insonga</span> <span class="w mk" style="--d:10.52s;--m:10.87s">yuboring.</span></div></div></div>
+<div class="end" style="--es:12.66s"><div class="ics"><div class="ic" style="--k:0.00s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.2 1 4.7 2.8 1.5-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.700-9 11.700z"/></svg><div class="il">Like</div></div><div class="ic" style="--k:0.25s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L10 14M21.5 3.5l-6.500 17-4.500-7-7-4.500z"/></svg><div class="il">Ulash</div></div><div class="ic" style="--k:0.50s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#3B352C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 01-12.500 7.500L3 20.500l1.500-5A8.500 8.500 0 1121 11.500z"/></svg><div class="il">Comment</div></div></div><div class="s">@18.sakinat</div></div>
+</div></body></html>
