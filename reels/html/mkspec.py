@@ -255,6 +255,20 @@ if __name__ == "__main__":
               ("Hozir umidsiz qolgan\ninsonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True,
              extra={"palette": dict(PAL, bg="#0B1030", ink="#F3EBDD", muted="#BDB8CF", faint="#948FA8", highlight="rgba(224,170,60,.5)", gold="#E0AA3C")})
+    elif which == "33":
+        make("33_sevgini_ayt", "night", "#0B1030",
+             {"arabic": "إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ", "arabic_highlight": "فَلْيُخْبِرْهُ",
+              "translation": "«Paygʻambarimiz ﷺ aytdilar»", "reference": "Hadis · Abu Dovud", "arabic_size": 38},
+             [("Sevgingni oxirgi marta\nqachon aytgansan?", "Sevgingni", "aytgansan?", ["aytgansan?"]),
+              ("Koʻp odam sevadi,\nlekin aytmaydi.", "Koʻp odam", "aytmaydi.", None),
+              ("Oʻylaydi: oʻzi baribir biladi.", "Oʻylaydi", "biladi.", ["baribir"]),
+              ("Paygʻambarimiz ﷺ aytdilar:", "Paygʻambarimiz", "aytdilar:", None),
+              ("«Qachon kishi birodarini sevsa,\noʻziga sevishini bildirsin.»", "«Qachon", "bildirsin.»", ["bildirsin"]),
+              ("Sevgi aytilganda\nmustahkam boʻladi.", "Sevgi aytilganda", "boʻladi.", ["mustahkam"]),
+              ("Hozir ayting:\n«Seni Alloh uchun sevaman.»", "Hozir ayting", "sevaman.»", ["sevaman"]),
+              ("Shu videoni sevgan\ninsoningizga yuboring.", "Shu videoni", "yuboring.", ["yuboring"])],
+             verse_idx=4, scene_t_idx=4, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True,
+             extra={"palette": dict(PAL, bg="#0B1030", ink="#F3EBDD", muted="#BDB8CF", faint="#948FA8", highlight="rgba(224,170,60,.5)", gold="#E0AA3C")})
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
