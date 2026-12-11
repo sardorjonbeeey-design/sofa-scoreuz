@@ -234,6 +234,15 @@ if __name__ == "__main__":
               ("Alloh biladi,\nsiz esa bilmaysiz.»", "Alloh biladi", "bilmaysiz.»", None),
               ("Hozir kimnidir yoʻqotgan\ninsonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
              verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
+    elif which == "31":
+        make("31_noumid_bolma", "shade", "#EEE6D9",
+             {"arabic": "لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ", "arabic_highlight": "رَّحْمَةِ",
+              "translation": "«Alloh taolo aytadi»", "reference": "Zumar surasi · 39:53", "arabic_size": 44},
+             [("Allohdan umidingni\nuzdingmi?", "Allohdan", "uzdingmi?", ["umidingni"]),
+              ("Alloh taolo aytadi:", "Alloh taolo", "aytadi:", None),
+              ("«Ey oʻzlariga zulm qilgan\nbandalarim! Allohning rahmatidan\nnoumid boʻlmanglar.»", "«Ey", "boʻlmanglar.»", ["noumid"]),
+              ("Hozir umidsiz qolgan\ninsonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True)
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
