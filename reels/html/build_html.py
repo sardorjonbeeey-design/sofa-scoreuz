@@ -419,6 +419,42 @@ if spec.get("scene") == "line":
 """
 
 if spec.get("scene") == "none": scene = ""
+full = ""
+if spec.get("scene") == "night":
+    scene = ""; T = spec["scene_t"]; rr = random.Random(11)
+    stars_n = "".join(f'<circle class="tw" cx="{rr.uniform(10,710):.0f}" cy="{rr.uniform(10,950):.0f}" r="{rr.choice([1.2,1.7,2.2,2.8])}" fill="#F7EBCB" style="--p:{rr.uniform(1.6,4.2):.2f}s;--o:-{rr.uniform(0,6):.2f}s"/>' for _ in range(95))
+    clouds = "".join(f'<g transform="translate(0,{y})"><g class="cl" style="--p:{p}s;--o:-{o}s"><ellipse cx="0" cy="0" rx="{w}" ry="{w*0.16:.0f}"/><ellipse cx="{w*0.4:.0f}" cy="{-w*0.08:.0f}" rx="{w*0.5:.0f}" ry="{w*0.14:.0f}"/></g></g>' for y,p,o,w in [(470,46,12,120),(830,60,30,160),(300,52,44,90)])
+    wins = "".join(f'<rect class="tw" x="{x}" y="{y}" width="9" height="13" rx="2" fill="#F2B84B" style="--p:{rr.uniform(2,5):.1f}s;--o:-{rr.uniform(0,4):.1f}s"/>' for x,y in [(120,1250),(160,1250),(200,1250),(240,1250),(480,1262),(520,1262),(640,1236),(668,1236),(640,1262),(668,1262),(20,1250),(36,1250)])
+    full = f"""<svg class="fb" viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#080C26"/><stop offset=".55" stop-color="#1A2150"/><stop offset=".9" stop-color="#4A3E6A"/><stop offset="1" stop-color="#6A4A6E"/></linearGradient>
+  <radialGradient id="mgl"><stop offset="0" stop-color="#F6D98A" stop-opacity=".55"/><stop offset="1" stop-color="#F6D98A" stop-opacity="0"/></radialGradient>
+  <mask id="cm"><rect width="720" height="1280" fill="#fff"/><circle cx="412" cy="572" r="106" fill="#000"/></mask>
+ </defs>
+ <rect width="720" height="1280" fill="url(#sk)"/>
+ {stars_n}
+ <g class="moon"><circle class="mg" cx="360" cy="610" r="330" fill="url(#mgl)"/>
+  <circle cx="360" cy="610" r="118" fill="#F6E7B4" mask="url(#cm)"/></g>
+ {clouds}
+ <g class="ss"><line x1="0" y1="0" x2="90" y2="-45" stroke="#FFF6DC" stroke-width="2.6" stroke-linecap="round"/><circle r="3" fill="#fff"/></g>
+ <g class="par1"><path d="M0,1280 V1212 Q60,1190 130,1208 T260,1204 T390,1214 T520,1198 T650,1210 T720,1200 V1280Z" fill="#12183A"/></g>
+ <g class="par2" fill="#070A18">
+  <rect x="86" y="1232" width="290" height="60"/><path d="M126,1232 A74,74 0 0 1 274,1232Z"/><rect x="199" y="1136" width="3" height="24"/><path d="M200,1128 a9,9 0 1 0 6,12 a7,7 0 1 1 -6,-12Z"/>
+  <rect x="330" y="1150" width="18" height="140"/><path d="M325,1150 L339,1112 L353,1150Z"/><rect x="338" y="1096" width="2.5" height="18"/>
+  <rect x="52" y="1176" width="15" height="116"/><path d="M48,1176 L59,1146 L70,1176Z"/>
+  <path d="M452,1244 A56,56 0 0 1 564,1244Z"/><rect x="440" y="1244" width="140" height="46"/>
+  <rect x="610" y="1226" width="110" height="64"/><rect x="0" y="1236" width="46" height="56"/>
+  {wins}
+ </g></svg>"""
+    EXTRA_CSS += f"""
+.glow{{display:none}}
+.cl{{fill:#2B3260;opacity:.75}}
+.fb{{transform-origin:50% 45%;animation:push {dur}s linear both}}
+.mg{{animation:mgi 1.8s ease both {T}s;opacity:.35}}
+@keyframes mgi{{from{{opacity:.35}}to{{opacity:1}}}}
+.ss{{animation:ssh 7s linear infinite 1.2s;opacity:0}}
+@keyframes ssh{{0%{{transform:translate(660px,150px);opacity:0}}3%{{opacity:1}}13%{{transform:translate(250px,355px);opacity:0}}100%{{transform:translate(250px,355px);opacity:0}}}}
+"""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""
@@ -514,6 +550,7 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .end .s{{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}}
 </style></head><body><div id="page">
 <div class="glow"></div>
+{full}
 {head_html}
 <div id="stage">{scene}</div>
 <div id="caps">{caps}</div>
