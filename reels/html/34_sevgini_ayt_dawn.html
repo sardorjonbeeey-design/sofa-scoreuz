@@ -1,0 +1,109 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}
+@font-face{font-family:NN;font-weight:600;src:url("../fonts/NotoNaskh-SemiBold.ttf")}
+:root{--bg:#2A1B4E;--ink:#FFF3E0;--muted:#F2D3C0;--faint:#D9B5A8;--hl:rgba(255,190,90,.45)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-family:Inter,sans-serif;color:var(--ink)}
+#page{position:relative;width:720px;height:1280px;overflow:hidden;background:var(--bg)}
+#page::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.10;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>")}
+.glow{position:absolute;left:-60px;top:510px;width:840px;height:560px;border-radius:50%;
+ background:radial-gradient(closest-side,rgba(242,217,139,.55),rgba(242,217,139,0));animation:glow 4.2s ease-in-out infinite alternate,fadein 2s ease both 1.4s}
+@keyframes glow{from{opacity:.55;transform:scale(.96)}to{opacity:1;transform:scale(1.04)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+#stage{position:absolute;left:60px;top:310px;width:600px;height:640px;transform-origin:50% 62%;animation:push 26.75s linear both}
+@keyframes push{from{transform:scale(1) translateY(0)}to{transform:scale(1.075) translateY(-6px)}}
+.reveal{animation:rev 1.7s cubic-bezier(.4,0,.2,1) both}
+@keyframes rev{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 -2% 0)}}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;animation:dr 1.4s ease-out forwards}
+@keyframes dr{to{stroke-dashoffset:0}}
+.tw{animation:tw var(--p) ease-in-out infinite alternate var(--o)}
+@keyframes tw{from{opacity:.15}to{opacity:1}}
+.moon{animation:mv 14s ease-in-out infinite alternate}
+@keyframes mv{from{transform:translate(-10px,6px)}to{transform:translate(14px,-8px)}}
+.breathe{animation:br 3.6s ease-in-out infinite alternate}
+@keyframes br{from{opacity:.55}to{opacity:1}}
+.cl{fill:#6B6878;animation:cl var(--p) linear infinite var(--o)}
+@keyframes cl{from{transform:translateX(-200px)}to{transform:translateX(760px)}}
+.par1{animation:p1 26.75s linear both} .par2{animation:p2 26.75s linear both}
+@keyframes p1{from{transform:translateX(0)}to{transform:translateX(-14px)}}
+@keyframes p2{from{transform:translateX(0)}to{transform:translateX(-32px)}}
+.wo{animation:wo .6s steps(1,end) forwards var(--off);opacity:var(--dim)}
+@keyframes wo{0%{opacity:var(--dim)}30%{opacity:0}50%{opacity:var(--dim)}70%{opacity:0}100%{opacity:0}}
+.lone{animation:lone 1.2s ease-out both 2.4s}
+@keyframes lone{from{opacity:0}20%{opacity:.9}35%{opacity:.2}to{opacity:1}}
+.rn{stroke:#C9D2E4;stroke-width:1.3;animation:rn var(--p) linear infinite var(--o)}
+@keyframes rn{from{transform:translate(0,0)}to{transform:translate(-60px,640px)}}
+.sheen{animation:sh 9s ease-in-out infinite 3s}
+@keyframes sh{0%{transform:translateX(0) skewX(-14deg)}35%,100%{transform:translateX(760px) skewX(-14deg)}}
+.plant{transform-origin:0 0;animation:sw 5s ease-in-out infinite alternate}
+@keyframes sw{from{transform:translate(120px,586px) rotate(-2.5deg)}to{transform:translate(120px,586px) rotate(3deg)}}
+/* header */
+#head{position:absolute;left:0;width:720px;top:123px;text-align:center}
+.ar{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:38px;line-height:1.5;direction:rtl;display:inline-block;
+ animation:wr 1.9s cubic-bezier(.5,0,.2,1) both .5s}
+@keyframes wr{from{clip-path:inset(-20% 0 -20% 100%)}to{clip-path:inset(-20% 0 -20% -2%)}}
+.hl{position:relative;display:inline-block;z-index:0}
+.hl::before{content:"";position:absolute;z-index:-1;left:-8px;right:-8px;top:34%;bottom:2%;border-radius:10px;background:var(--hl);
+ transform:scaleX(0);transform-origin:100% 50%;animation:hlw .55s cubic-bezier(.6,0,.2,1) forwards var(--hd)}
+@keyframes hlw{to{transform:scaleX(1)}}
+.tr{font-size:22px;color:var(--muted);margin-top:6px;animation:up .9s ease-out both 2.3s}
+.rf{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px;animation:up .9s ease-out both 2.7s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* captions */
+#caps{position:absolute;left:0;width:720px;top:986px}
+.cap{position:absolute;left:0;right:0;text-align:center;animation:out .28s ease-in both var(--end)}
+@keyframes out{to{opacity:0;transform:translateY(-6px)}}
+.ln{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.005em}
+.w{display:inline-block;position:relative;z-index:0;opacity:0;animation:wi .55s cubic-bezier(.2,.7,.2,1) both var(--d)}
+@keyframes wi{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.mk::before{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
+ transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}
+@keyframes mw{to{transform:scaleX(1)}}
+
+.glow{display:none}
+.fb{transform-origin:50% 70%;animation:push 26.75s linear both}
+.sun{animation:sunrise 26.75s ease-out both}
+@keyframes sunrise{from{transform:translateY(210px)}to{transform:translateY(-70px)}}
+.rays{transform-origin:360px 860px;animation:rot 80s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.rg{opacity:.1;animation:rgi 2s ease both 10.92s}
+@keyframes rgi{from{opacity:.1}to{opacity:.3}}
+.pt{opacity:0;animation:pt var(--p) linear infinite var(--o)}
+@keyframes pt{0%{transform:translateY(0) scale(var(--s));opacity:0}12%{opacity:.9}100%{transform:translateY(-640px) translateX(30px) scale(var(--s));opacity:0}}
+.bd{animation:bd var(--p) linear infinite var(--o)}
+@keyframes bd{from{transform:translateX(-80px)}to{transform:translateX(800px)}}
+
+.end{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}
+@keyframes endin{to{opacity:1}}
+.end .h{text-align:center;padding:0 60px;line-height:1.25;font-size:46px;font-weight:600;animation:up .8s ease-out both calc(var(--es) + .3s)}
+.end .ics{display:flex;gap:70px;margin-bottom:26px}
+.ic{text-align:center;opacity:0;animation:icin .7s cubic-bezier(.2,.8,.2,1) both calc(var(--es) + .3s + var(--k))}
+@keyframes icin{from{opacity:0;transform:translateY(18px) scale(.9)}to{opacity:1;transform:none}}
+.il{font-size:26px;font-weight:600;color:var(--ink);margin-top:14px}
+.end .s{font-size:26px;color:var(--muted);font-weight:500;animation:up .8s ease-out both calc(var(--es) + .7s)}
+</style></head><body><div id="page">
+<div class="glow"></div>
+<svg class="fb" viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B4E"/><stop offset=".33" stop-color="#7E3C6C"/><stop offset=".58" stop-color="#E0685B"/><stop offset=".74" stop-color="#F7A863"/><stop offset=".86" stop-color="#FFD58A"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC878" stop-opacity=".5"/><stop offset="1" stop-color="#FFC878" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="720" height="1280" fill="url(#dk)"/>
+ <g class="sun"><circle cx="360" cy="860" r="330" fill="url(#sg)"/><g class="rays"><g class="rg"><polygon points="360,860 338,120 382,120" transform="rotate(0 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(30 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(60 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(90 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(120 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(150 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(180 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(210 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(240 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(270 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(300 360 860)" fill="#FFE2A0"/><polygon points="360,860 338,120 382,120" transform="rotate(330 360 860)" fill="#FFE2A0"/></g></g><circle cx="360" cy="860" r="100" fill="#FFEBB8"/></g>
+ <g transform="translate(0,300)"><g class="bd" style="--p:26s;--o:-4s"><path d="M0,0 q9,-10 18,0 q9,-10 18,0" stroke="#3A1F44" stroke-width="3" fill="none" stroke-linecap="round"/></g></g><g transform="translate(0,380)"><g class="bd" style="--p:34s;--o:-18s"><path d="M0,0 q9,-10 18,0 q9,-10 18,0" stroke="#3A1F44" stroke-width="3" fill="none" stroke-linecap="round"/></g></g><g transform="translate(0,250)"><g class="bd" style="--p:40s;--o:-28s"><path d="M0,0 q9,-10 18,0 q9,-10 18,0" stroke="#3A1F44" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>
+ <g class="par1"><path d="M-40,1280 V985 Q120,925 260,972 T520,960 T780,968 V1280Z" fill="#A24A62"/></g>
+ <g class="par2"><path d="M-40,1280 V1050 Q160,985 330,1030 T640,1015 T780,1035 V1280Z" fill="#5A2A52"/></g>
+ <path d="M-40,1280 V1090 Q180,1010 360,1032 T780,1070 V1280Z" fill="#2B1537"/>
+ <g transform="translate(360 1031) scale(1.9) translate(-360 -1031)" fill="#150A20">
+  <circle cx="338" cy="952" r="13"/><path d="M319,972 Q338,960 357,972 L361,1031 L315,1031Z"/>
+  <circle cx="390" cy="958" r="12"/><path d="M372,1031 L360,1031 L371,974 Q390,962 409,974 L420,1031Z"/><path d="M376,946 Q390,938 404,950 L404,962 Q390,952 376,962Z"/>
+  <path d="M355,992 Q364,998 372,992" stroke="#150A20" stroke-width="4" fill="none"/>
+ </g>
+ <g transform="translate(70,1000)"><g class="pt" style="--p:12.7s;--o:-8.9s;--s:1.34"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(150,1000)"><g class="pt" style="--p:14.7s;--o:-8.9s;--s:1.44"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(230,1000)"><g class="pt" style="--p:9.2s;--o:-5.6s;--s:1.45"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(300,1000)"><g class="pt" style="--p:12.9s;--o:-10.8s;--s:0.79"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(420,1000)"><g class="pt" style="--p:11.8s;--o:-3.0s;--s:1.14"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(500,1000)"><g class="pt" style="--p:12.4s;--o:-0.2s;--s:0.87"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(580,1000)"><g class="pt" style="--p:10.7s;--o:-11.0s;--s:1.31"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(650,1000)"><g class="pt" style="--p:10.0s;--o:-9.6s;--s:0.81"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(110,1000)"><g class="pt" style="--p:12.7s;--o:-1.5s;--s:0.70"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g><g transform="translate(540,1000)"><g class="pt" style="--p:14.2s;--o:-2.5s;--s:0.87"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g>
+</svg>
+<div id="head"><div class="ar">إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ <span class="hl" style="--hd:12.58s">فَلْيُخْبِرْهُ</span> أَنَّهُ يُحِبُّهُ</div><div class="tr">«Paygʻambarimiz ﷺ aytdilar»</div><div class="rf">Hadis · Abu Dovud</div></div>
+<div id="stage"></div>
+<div id="caps"><div class="cap" style="--end:2.48s"><div class="ln"><span class="w" style="--d:0.00s;--m:0.35s">Sevgingni</span> <span class="w" style="--d:0.07s;--m:0.42s">oxirgi</span> <span class="w" style="--d:0.14s;--m:0.49s">marta</span></div><div class="ln"><span class="w" style="--d:0.21s;--m:0.56s">qachon</span> <span class="w" style="--d:0.28s;--m:0.63s">aytgansan?</span></div></div><div class="cap" style="--end:5.40s"><div class="ln"><span class="w" style="--d:3.04s;--m:3.39s">Koʻp</span> <span class="w" style="--d:3.11s;--m:3.46s">odam</span> <span class="w" style="--d:3.18s;--m:3.53s">sevadi,</span></div><div class="ln"><span class="w" style="--d:3.25s;--m:3.60s">lekin</span> <span class="w" style="--d:3.32s;--m:3.67s">aytmaydi.</span></div></div><div class="cap" style="--end:7.92s"><div class="ln"><span class="w" style="--d:5.92s;--m:6.27s">Oʻylaydi:</span> <span class="w" style="--d:5.99s;--m:6.34s">oʻzi</span> <span class="w mk" style="--d:6.06s;--m:6.41s">baribir</span> <span class="w" style="--d:6.13s;--m:6.48s">biladi.</span></div></div><div class="cap" style="--end:10.60s"><div class="ln"><span class="w" style="--d:8.48s;--m:8.83s">Paygʻambarimiz</span> <span class="w" style="--d:8.55s;--m:8.90s">ﷺ</span> <span class="w" style="--d:8.62s;--m:8.97s">aytdilar:</span></div></div><div class="cap" style="--end:14.79s"><div class="ln"><span class="w" style="--d:10.92s;--m:11.27s">«Qachon</span> <span class="w" style="--d:10.99s;--m:11.34s">kishi</span> <span class="w" style="--d:11.06s;--m:11.41s">birodarini</span> <span class="w" style="--d:11.13s;--m:11.48s">sevsa,</span></div><div class="ln"><span class="w" style="--d:11.20s;--m:11.55s">oʻziga</span> <span class="w" style="--d:11.27s;--m:11.62s">sevishini</span> <span class="w mk" style="--d:11.34s;--m:11.69s">bildirsin.»</span></div></div><div class="cap" style="--end:17.52s"><div class="ln"><span class="w" style="--d:15.28s;--m:15.63s">Sevgi</span> <span class="w" style="--d:15.35s;--m:15.70s">aytilganda</span></div><div class="ln"><span class="w mk" style="--d:15.42s;--m:15.77s">mustahkam</span> <span class="w" style="--d:15.49s;--m:15.84s">boʻladi.</span></div></div><div class="cap" style="--end:20.97s"><div class="ln"><span class="w" style="--d:18.08s;--m:18.43s">Hozir</span> <span class="w" style="--d:18.15s;--m:18.50s">ayting:</span></div><div class="ln"><span class="w" style="--d:18.22s;--m:18.57s">«Seni</span> <span class="w" style="--d:18.29s;--m:18.64s">Alloh</span> <span class="w" style="--d:18.36s;--m:18.71s">uchun</span> <span class="w mk" style="--d:18.43s;--m:18.78s">sevaman.»</span></div></div><div class="cap" style="--end:23.72s"><div class="ln"><span class="w" style="--d:21.44s;--m:21.79s">Shu</span> <span class="w" style="--d:21.51s;--m:21.86s">videoni</span> <span class="w" style="--d:21.58s;--m:21.93s">sevgan</span></div><div class="ln"><span class="w" style="--d:21.65s;--m:22.00s">insoningizga</span> <span class="w mk" style="--d:21.72s;--m:22.07s">yuboring.</span></div></div></div>
+<div class="end" style="--es:23.700000000000003s"><div class="ics"><div class="ic" style="--k:0.00s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#FFF3E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6.2 5 4.5 7.3 4.5c1.8 0 3.2 1 4.7 2.8 1.5-1.8 2.9-2.8 4.7-2.8C19 4.5 21 6.2 21 8.8c0 3.2-2 6.700-9 11.700z"/></svg><div class="il">Like</div></div><div class="ic" style="--k:0.25s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#FFF3E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 3.5L10 14M21.5 3.5l-6.500 17-4.500-7-7-4.500z"/></svg><div class="il">Ulash</div></div><div class="ic" style="--k:0.50s"><svg viewBox="0 0 24 24" width="104" height="104" fill="none" stroke="#FFF3E0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.500a8.500 8.500 0 01-12.500 7.500L3 20.500l1.500-5A8.500 8.500 0 1121 11.500z"/></svg><div class="il">Comment</div></div></div><div class="s">@18.sakinat</div></div>
+</div></body></html>

@@ -455,6 +455,43 @@ if spec.get("scene") == "night":
 .ss{{animation:ssh 7s linear infinite 1.2s;opacity:0}}
 @keyframes ssh{{0%{{transform:translate(660px,150px);opacity:0}}3%{{opacity:1}}13%{{transform:translate(250px,355px);opacity:0}}100%{{transform:translate(250px,355px);opacity:0}}}}
 """
+if spec.get("scene") == "dawn":
+    scene = ""; T = spec["scene_t"]; rr = random.Random(5)
+    rays = "".join(f'<polygon points="360,860 338,120 382,120" transform="rotate({k*30} 360 860)" fill="#FFE2A0"/>' for k in range(12))
+    hearts = "".join(f'<g transform="translate({x},1000)"><g class="pt" style="--p:{rr.uniform(9,15):.1f}s;--o:-{rr.uniform(0,12):.1f}s;--s:{rr.uniform(.7,1.5):.2f}"><path d="M0,0 c-6,-9 -19,2 0,15 c19,-13 6,-24 0,-15z" fill="#FFC9A8"/></g></g>' for x in [70,150,230,300,420,500,580,650,110,540])
+    birds = "".join(f'<g transform="translate(0,{y})"><g class="bd" style="--p:{p}s;--o:-{o}s"><path d="M0,0 q9,-10 18,0 q9,-10 18,0" stroke="#3A1F44" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>' for y,p,o in [(300,26,4),(380,34,18),(250,40,28)])
+    full = f"""<svg class="fb" viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1B4E"/><stop offset=".33" stop-color="#7E3C6C"/><stop offset=".58" stop-color="#E0685B"/><stop offset=".74" stop-color="#F7A863"/><stop offset=".86" stop-color="#FFD58A"/></linearGradient>
+  <radialGradient id="sg"><stop offset="0" stop-color="#FFE9B0" stop-opacity=".95"/><stop offset=".35" stop-color="#FFC878" stop-opacity=".5"/><stop offset="1" stop-color="#FFC878" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="720" height="1280" fill="url(#dk)"/>
+ <g class="sun"><circle cx="360" cy="860" r="330" fill="url(#sg)"/><g class="rays"><g class="rg">{rays}</g></g><circle cx="360" cy="860" r="100" fill="#FFEBB8"/></g>
+ {birds}
+ <g class="par1"><path d="M-40,1280 V985 Q120,925 260,972 T520,960 T780,968 V1280Z" fill="#A24A62"/></g>
+ <g class="par2"><path d="M-40,1280 V1050 Q160,985 330,1030 T640,1015 T780,1035 V1280Z" fill="#5A2A52"/></g>
+ <path d="M-40,1280 V1090 Q180,1010 360,1032 T780,1070 V1280Z" fill="#2B1537"/>
+ <g transform="translate(360 1031) scale(1.9) translate(-360 -1031)" fill="#150A20">
+  <circle cx="338" cy="952" r="13"/><path d="M319,972 Q338,960 357,972 L361,1031 L315,1031Z"/>
+  <circle cx="390" cy="958" r="12"/><path d="M372,1031 L360,1031 L371,974 Q390,962 409,974 L420,1031Z"/><path d="M376,946 Q390,938 404,950 L404,962 Q390,952 376,962Z"/>
+  <path d="M355,992 Q364,998 372,992" stroke="#150A20" stroke-width="4" fill="none"/>
+ </g>
+ {hearts}
+</svg>"""
+    EXTRA_CSS += f"""
+.glow{{display:none}}
+.fb{{transform-origin:50% 70%;animation:push {dur}s linear both}}
+.sun{{animation:sunrise {dur}s ease-out both}}
+@keyframes sunrise{{from{{transform:translateY(210px)}}to{{transform:translateY(-70px)}}}}
+.rays{{transform-origin:360px 860px;animation:rot 80s linear infinite}}
+@keyframes rot{{to{{transform:rotate(360deg)}}}}
+.rg{{opacity:.1;animation:rgi 2s ease both {T}s}}
+@keyframes rgi{{from{{opacity:.1}}to{{opacity:.3}}}}
+.pt{{opacity:0;animation:pt var(--p) linear infinite var(--o)}}
+@keyframes pt{{0%{{transform:translateY(0) scale(var(--s));opacity:0}}12%{{opacity:.9}}100%{{transform:translateY(-640px) translateX(30px) scale(var(--s));opacity:0}}}}
+.bd{{animation:bd var(--p) linear infinite var(--o)}}
+@keyframes bd{{from{{transform:translateX(-80px)}}to{{transform:translateX(800px)}}}}
+"""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""

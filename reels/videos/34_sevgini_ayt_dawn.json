@@ -1,0 +1,96 @@
+{
+  "id": "34_sevgini_ayt_dawn",
+  "scene": "dawn",
+  "scene_t": 10.92,
+  "duration": 26.75,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF3E0",
+    "muted": "#F2D3C0",
+    "faint": "#D9B5A8",
+    "highlight": "rgba(255,190,90,.45)",
+    "gold": "#FFC878",
+    "bg": "#2A1B4E"
+  },
+  "header": {
+    "arabic": "إِذَا أَحَبَّ الرَّجُلُ أَخَاهُ فَلْيُخْبِرْهُ أَنَّهُ يُحِبُّهُ",
+    "arabic_highlight": "فَلْيُخْبِرْهُ",
+    "translation": "«Paygʻambarimiz ﷺ aytdilar»",
+    "reference": "Hadis · Abu Dovud",
+    "arabic_size": 38,
+    "highlight_at": 12.58,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.76,
+      "text": "Sevgingni oxirgi marta\nqachon aytgansan?",
+      "highlight": [
+        "aytgansan?"
+      ]
+    },
+    {
+      "start": 3.04,
+      "end": 5.68,
+      "text": "Koʻp odam sevadi,\nlekin aytmaydi."
+    },
+    {
+      "start": 5.92,
+      "end": 8.2,
+      "text": "Oʻylaydi: oʻzi baribir biladi.",
+      "highlight": [
+        "baribir"
+      ]
+    },
+    {
+      "start": 8.48,
+      "end": 10.88,
+      "text": "Paygʻambarimiz ﷺ aytdilar:"
+    },
+    {
+      "start": 10.92,
+      "end": 15.07,
+      "text": "«Qachon kishi birodarini sevsa,\noʻziga sevishini bildirsin.»",
+      "highlight": [
+        "bildirsin"
+      ]
+    },
+    {
+      "start": 15.28,
+      "end": 17.8,
+      "text": "Sevgi aytilganda\nmustahkam boʻladi.",
+      "highlight": [
+        "mustahkam"
+      ]
+    },
+    {
+      "start": 18.08,
+      "end": 21.25,
+      "text": "Hozir ayting:\n«Seni Alloh uchun sevaman.»",
+      "highlight": [
+        "sevaman"
+      ]
+    },
+    {
+      "start": 21.44,
+      "end": 24.0,
+      "text": "Shu videoni sevgan\ninsoningizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 24.1,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
