@@ -492,6 +492,46 @@ if spec.get("scene") == "dawn":
 .bd{{animation:bd var(--p) linear infinite var(--o)}}
 @keyframes bd{{from{{transform:translateX(-80px)}}to{{transform:translateX(800px)}}}}
 """
+if spec.get("scene") == "lighthouse":
+    scene = ""; T = spec["scene_t"]; rr = random.Random(9)
+    rain = "".join(f'<line class="rn2" x1="{x}" y1="-60" x2="{x-14}" y2="-10" style="--p:{rr.uniform(.7,1.2):.2f}s;--o:-{rr.uniform(0,1.2):.2f}s"/>' for x in range(-20,760,16))
+    stars_l = "".join(f'<circle class="tw" cx="{rr.uniform(10,710):.0f}" cy="{rr.uniform(10,520):.0f}" r="{rr.choice([1.3,1.8,2.4])}" fill="#EAF6F2" style="--p:{rr.uniform(1.6,4):.2f}s;--o:-{rr.uniform(0,6):.2f}s"/>' for _ in range(60))
+    wave = lambda y, c, p, a: f'<g class="wv" style="--p:{p}s"><path d="M-200,{y} q60,-{a} 120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 t120,0 V1280 H-200Z" fill="{c}"/></g>'
+    full = f"""<svg class="fb" viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1420"/><stop offset=".5" stop-color="#17303A"/><stop offset=".8" stop-color="#1F4A52"/></linearGradient>
+  <linearGradient id="bm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFF1B8" stop-opacity=".85"/><stop offset="1" stop-color="#FFF1B8" stop-opacity="0"/></linearGradient>
+ </defs>
+ <rect width="720" height="1280" fill="url(#lg)"/>
+ <g class="clr">{stars_l}</g>
+ <g class="stc"><ellipse cx="180" cy="190" rx="260" ry="60" fill="#0B1620" opacity=".85"/><ellipse cx="560" cy="130" rx="280" ry="70" fill="#0B1620" opacity=".9"/><ellipse cx="400" cy="320" rx="240" ry="46" fill="#10202B" opacity=".8"/></g>
+ <g class="bmw"><polygon points="560,560 -400,360 -400,760" fill="url(#bm)" transform="translate(0,0)"/></g>
+ {wave(930,"#1B4650",9,22)}
+ <g><path d="M520,1000 L540,640 L600,640 L620,1000Z" fill="#E9E3D6"/><rect x="540" y="700" width="60" height="30" fill="#C8462F"/><rect x="540" y="780" width="60" height="30" fill="#C8462F"/><rect x="540" y="860" width="60" height="30" fill="#C8462F"/>
+  <rect x="534" y="612" width="72" height="30" fill="#2A3944"/><path d="M528,612 L570,570 L612,612Z" fill="#2A3944"/><circle cx="570" cy="590" r="10" fill="#FFF1B8"/>
+  <path d="M470,1020 Q570,960 680,1020 V1100 H470Z" fill="#0B1620"/></g>
+ {wave(1010,"#143842",7,26)}{wave(1100,"#0E2A33",5.5,30)}
+ <g class="rnw">{rain}</g>
+ <rect class="fl" width="720" height="1280" fill="#DCEBFF"/>
+</svg>"""
+    EXTRA_CSS += f"""
+.glow{{display:none}}
+.fb{{transform-origin:75% 55%;animation:push {dur}s linear both}}
+.bmw{{transform-origin:570px 590px;animation:swp 7s ease-in-out infinite alternate}}
+@keyframes swp{{from{{transform:rotate(-14deg)}}to{{transform:rotate(12deg)}}}}
+.rn2{{stroke:#BFD7E6;stroke-width:1.6;opacity:.55;animation:rnf var(--p) linear infinite var(--o)}}
+@keyframes rnf{{from{{transform:translate(0,0)}}to{{transform:translate(-120px,1340px)}}}}
+.rnw{{animation:rnx 1.6s ease both {T}s;opacity:1}}
+@keyframes rnx{{to{{opacity:0}}}}
+.stc{{animation:stx 2.4s ease both {T}s;opacity:1}}
+@keyframes stx{{to{{opacity:.15;transform:translateY(-60px)}}}}
+.clr{{opacity:.1;animation:cl2 2.4s ease both {T}s}}
+@keyframes cl2{{to{{opacity:1}}}}
+.wv{{animation:wvm var(--p) ease-in-out infinite alternate}}
+@keyframes wvm{{from{{transform:translateX(0)}}to{{transform:translateX(-120px)}}}}
+.fl{{opacity:0;animation:flash 11s linear infinite 3s}}
+@keyframes flash{{0%,100%{{opacity:0}}1%{{opacity:.5}}2%{{opacity:.05}}3%{{opacity:.38}}5%{{opacity:0}}}}
+"""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""

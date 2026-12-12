@@ -269,6 +269,18 @@ if __name__ == "__main__":
               ("Shu videoni sevgan\ninsoningizga yuboring.", "Shu videoni", "yuboring.", ["yuboring"])],
              verse_idx=4, scene_t_idx=4, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True,
              extra={"palette": dict(PAL, bg="#0B1030", ink="#F3EBDD", muted="#BDB8CF", faint="#948FA8", highlight="rgba(224,170,60,.5)", gold="#E0AA3C")})
+    elif which == "35":
+        make("35_tavakkul", "lighthouse", "#0A1420",
+             {"arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ", "arabic_highlight": "حَسْبُهُ",
+              "translation": "«Alloh taolo aytadi»", "reference": "Taloq surasi · 65:3", "arabic_size": 42},
+             [("Ertangi kundan\nqoʻrqyapsanmi?", "Ertangi", "qoʻrqyapsanmi?", ["qoʻrqyapsanmi"]),
+              ("Rizq, kelajak, yolgʻizlik.\nHammasi bir vaqtda ogʻir.", "Rizq", "ogʻir.", None),
+              ("Alloh taolo aytadi:", "Alloh taolo", "aytadi:", None),
+              ("«Kim Allohga tavakkul qilsa,\nAlloh oʻsha kishiga\nkifoya qiladi.»", "«Kim", "qiladi.»", ["kifoya"]),
+              ("Yuking ogʻir boʻlsa ham,\nyolgʻiz emassan.", "Yuking", "emassan.", ["yolgʻiz"]),
+              ("Hozir shu oyatni xavotirda\nyurgan insonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
+             verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45, end_icons=True,
+             extra={"palette": dict(PAL, bg="#0A1420", ink="#EEF4F2", muted="#B5C7C9", faint="#8FA6AA", highlight="rgba(255,214,120,.45)", gold="#FFD678")})
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
