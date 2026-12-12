@@ -1,0 +1,80 @@
+{
+  "id": "35_tavakkul",
+  "scene": "lighthouse",
+  "scene_t": 9.44,
+  "duration": 23.57,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#EEF4F2",
+    "muted": "#B5C7C9",
+    "faint": "#8FA6AA",
+    "highlight": "rgba(255,214,120,.45)",
+    "gold": "#FFD678",
+    "bg": "#0A1420"
+  },
+  "header": {
+    "arabic": "وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ",
+    "arabic_highlight": "حَسْبُهُ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Taloq surasi · 65:3",
+    "arabic_size": 42,
+    "highlight_at": 11.6,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.0,
+      "text": "Ertangi kundan\nqoʻrqyapsanmi?",
+      "highlight": [
+        "qoʻrqyapsanmi"
+      ]
+    },
+    {
+      "start": 2.32,
+      "end": 7.04,
+      "text": "Rizq, kelajak, yolgʻizlik.\nHammasi bir vaqtda ogʻir."
+    },
+    {
+      "start": 7.68,
+      "end": 9.36,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 9.44,
+      "end": 14.24,
+      "text": "«Kim Allohga tavakkul qilsa,\nAlloh oʻsha kishiga\nkifoya qiladi.»",
+      "highlight": [
+        "kifoya"
+      ]
+    },
+    {
+      "start": 14.28,
+      "end": 17.44,
+      "text": "Yuking ogʻir boʻlsa ham,\nyolgʻiz emassan.",
+      "highlight": [
+        "yolgʻiz"
+      ]
+    },
+    {
+      "start": 17.48,
+      "end": 20.8,
+      "text": "Hozir shu oyatni xavotirda\nyurgan insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.9,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
