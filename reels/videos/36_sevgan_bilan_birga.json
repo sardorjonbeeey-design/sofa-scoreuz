@@ -1,0 +1,83 @@
+{
+  "id": "36_sevgan_bilan_birga",
+  "scene": "skylanterns",
+  "scene_t": 6.88,
+  "duration": 23.31,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#F6EEFF",
+    "muted": "#C9BFE0",
+    "faint": "#9D93B8",
+    "highlight": "rgba(255,170,90,.45)",
+    "gold": "#FFB347",
+    "bg": "#0E0B2E"
+  },
+  "header": {
+    "arabic": "الْمَرْءُ مَعَ مَنْ أَحَبَّ",
+    "arabic_highlight": "مَنْ أَحَبَّ",
+    "translation": "«Paygʻambarimiz ﷺ aytdilar»",
+    "reference": "Hadis · Buxoriy, Muslim",
+    "arabic_size": 52,
+    "highlight_at": 8.1,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.4,
+      "text": "Sevgan insoningiz bilan\njannatda ham birga boʻlishni\nxohlaysizmi?",
+      "highlight": [
+        "jannatda"
+      ]
+    },
+    {
+      "start": 4.48,
+      "end": 6.8,
+      "text": "Paygʻambarimiz alayhissalom\naytdilar:"
+    },
+    {
+      "start": 6.88,
+      "end": 9.92,
+      "text": "«Inson sevgan kishisi\nbilan birga boʻladi.»",
+      "highlight": [
+        "birga"
+      ]
+    },
+    {
+      "start": 9.96,
+      "end": 12.72,
+      "text": "Sahobalar bu soʻzdan\njuda quvonishgan.",
+      "highlight": [
+        "quvonishgan"
+      ]
+    },
+    {
+      "start": 12.8,
+      "end": 18.48,
+      "text": "Sevgingiz Alloh uchun boʻlsin.\nHozir ayting:\n«Seni Alloh uchun sevaman.»",
+      "highlight": [
+        "sevaman"
+      ]
+    },
+    {
+      "start": 18.56,
+      "end": 20.56,
+      "text": "Videoni shu insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.66,
+    "icons": true,
+    "sub": "@18.sakinat"
+  }
+}
