@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec19",
+  "scene": "land",
+  "scene_t": 9.32,
+  "duration": 25.87,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#0D1626"
+  },
+  "header": {
+    "arabic": "إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ",
+    "arabic_highlight": "إِخْوَةٌ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Hujurot surasi · 49:10",
+    "arabic_size": 50,
+    "highlight_at": 10.57,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.12,
+      "text": "Qaysi doʻstingni oxirgi marta\nchin dildan eslading?",
+      "highlight": [
+        "eslading"
+      ]
+    },
+    {
+      "start": 3.76,
+      "end": 7.24,
+      "text": "Doʻst — Alloh bergan\nbir tinch burchak.",
+      "highlight": [
+        "Doʻst"
+      ]
+    },
+    {
+      "start": 7.52,
+      "end": 9.28,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 9.32,
+      "end": 12.44,
+      "text": "«Albatta, moʻminlar\nbirodarlardir.»",
+      "highlight": [
+        "birodarlardir"
+      ]
+    },
+    {
+      "start": 12.8,
+      "end": 15.6,
+      "text": "Yaxshi doʻst qiyinchilikda\nyoningda turadi.",
+      "highlight": [
+        "yoningda"
+      ]
+    },
+    {
+      "start": 15.92,
+      "end": 20.8,
+      "text": "Bugun bitta doʻstingizga yozing:\n«Sen borligingga shukr qilaman.»",
+      "highlight": [
+        "shukr"
+      ]
+    },
+    {
+      "start": 20.88,
+      "end": 23.12,
+      "text": "Videoni shu doʻstingizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.22,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "friends",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

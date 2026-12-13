@@ -1,0 +1,101 @@
+{
+  "id": "reel-dec20",
+  "scene": "land",
+  "scene_t": 4.32,
+  "duration": 23.57,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#2D2A5E"
+  },
+  "header": {
+    "arabic": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+    "arabic_highlight": "يُسْرًا",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Inshirah surasi · 94:5",
+    "arabic_size": 52,
+    "highlight_at": 5.76,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.16,
+      "text": "Qiyinchilik tugamaydigandek\ntuyuladimi?",
+      "highlight": [
+        "tugamaydigandek"
+      ]
+    },
+    {
+      "start": 2.64,
+      "end": 4.08,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 4.32,
+      "end": 7.92,
+      "text": "«Albatta, qiyinchilik bilan birga\nyengillik bor.»",
+      "highlight": [
+        "yengillik"
+      ]
+    },
+    {
+      "start": 8.08,
+      "end": 10.72,
+      "text": "Alloh buni ikki marta takrorlagan.",
+      "highlight": [
+        "ikki"
+      ]
+    },
+    {
+      "start": 10.8,
+      "end": 14.0,
+      "text": "Sabr qilganlar yengillikni\nkoʻrmay qolmaydi.",
+      "highlight": [
+        "yengillikni"
+      ]
+    },
+    {
+      "start": 14.08,
+      "end": 16.16,
+      "text": "Sening yengilliging ham yoʻlda.",
+      "highlight": [
+        "yoʻlda"
+      ]
+    },
+    {
+      "start": 16.24,
+      "end": 18.48,
+      "text": "Alloh seni tashlab qoʻymaydi.",
+      "highlight": [
+        "tashlab"
+      ]
+    },
+    {
+      "start": 18.56,
+      "end": 20.8,
+      "text": "Hozir charchagan insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.9,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "yengil",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

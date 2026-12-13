@@ -1,0 +1,77 @@
+{
+  "id": "reel-dec22",
+  "scene": "land",
+  "scene_t": 7.28,
+  "duration": 25.24,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#02030E"
+  },
+  "header": {
+    "arabic": "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",
+    "arabic_highlight": "حَسَنَةً",
+    "translation": "«Paygʻambarimiz koʻp qilgan duo»",
+    "reference": "Baqara surasi · 2:201",
+    "arabic_size": 32,
+    "highlight_at": 10.5,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.24,
+      "text": "Qaysi duo bilan dunyo ham,\noxirat ham yaxshi boʻladi?",
+      "highlight": [
+        "dunyo"
+      ]
+    },
+    {
+      "start": 4.72,
+      "end": 6.64,
+      "text": "Paygʻambarimiz koʻp qilgan duo:"
+    },
+    {
+      "start": 7.28,
+      "end": 15.32,
+      "text": "«Rabbimiz, bizga dunyoda ham yaxshilik,\noxiratda ham yaxshilik ato et va bizni\ndoʻzax azobidan saqla.»",
+      "highlight": [
+        "yaxshilik"
+      ]
+    },
+    {
+      "start": 15.68,
+      "end": 19.2,
+      "text": "Qisqa. Oson yodlanadi.\nHar kuni oʻqing.",
+      "highlight": [
+        "Qisqa"
+      ]
+    },
+    {
+      "start": 19.24,
+      "end": 22.48,
+      "text": "Hozir yaqiningizga yuboring —\nbirga duo qilinglar.",
+      "highlight": [
+        "duo"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.58,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "duo",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

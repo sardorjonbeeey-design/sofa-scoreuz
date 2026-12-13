@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec21",
+  "scene": "land",
+  "scene_t": 6.72,
+  "duration": 26.83,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#120B30"
+  },
+  "header": {
+    "arabic": "وَرَجُلَانِ تَحَابَّا فِي اللَّهِ اجْتَمَعَا عَلَيْهِ وَتَفَرَّقَا عَلَيْهِ",
+    "arabic_highlight": "تَحَابَّا",
+    "translation": "«Paygʻambarimiz ﷺ aytdilar»",
+    "reference": "Hadis · Buxoriy, Muslim",
+    "arabic_size": 34,
+    "highlight_at": 8.98,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.88,
+      "text": "Alloh uchun sevishgan ikki kishi\nqiyomatda qanday boʻladi?",
+      "highlight": [
+        "qiyomatda"
+      ]
+    },
+    {
+      "start": 4.16,
+      "end": 6.64,
+      "text": "Paygʻambarimiz alayhissalom aytdilar:"
+    },
+    {
+      "start": 6.72,
+      "end": 12.36,
+      "text": "«Alloh uchun bir-birini sevgan ikki kishini\nAlloh Oʻz soyasida soyalantiradi.»",
+      "highlight": [
+        "soyasida"
+      ]
+    },
+    {
+      "start": 12.56,
+      "end": 14.4,
+      "text": "Boshqa soya boʻlmagan kunda.",
+      "highlight": [
+        "soya"
+      ]
+    },
+    {
+      "start": 14.64,
+      "end": 18.92,
+      "text": "Bu oddiy sevgi emas.\nBu ikki qalbning savobli yoʻli.",
+      "highlight": [
+        "savobli"
+      ]
+    },
+    {
+      "start": 19.2,
+      "end": 21.44,
+      "text": "Sevgingiz Alloh uchun boʻlsin.",
+      "highlight": [
+        "Alloh"
+      ]
+    },
+    {
+      "start": 21.68,
+      "end": 24.08,
+      "text": "Videoni sevgan insoningizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 24.18,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "arsh",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}
