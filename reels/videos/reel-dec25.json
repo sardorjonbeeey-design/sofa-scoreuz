@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec25",
+  "scene": "land",
+  "scene_t": 4.04,
+  "duration": 25.47,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#04101C"
+  },
+  "header": {
+    "arabic": "وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ",
+    "arabic_highlight": "قَدَّمَتْ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Hashr surasi · 59:18",
+    "arabic_size": 46,
+    "highlight_at": 5.91,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.16,
+      "text": "Bu yildan senga nima qoldi?",
+      "highlight": [
+        "qoldi"
+      ]
+    },
+    {
+      "start": 2.24,
+      "end": 4.0,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 4.04,
+      "end": 8.72,
+      "text": "«Har bir kishi ertangi kun uchun\nnima tayyorlaganiga qarasin.»",
+      "highlight": [
+        "tayyorlaganiga"
+      ]
+    },
+    {
+      "start": 8.76,
+      "end": 12.56,
+      "text": "Yil tugayapti. Savob yigʻishga\nhali vaqting bor.",
+      "highlight": [
+        "vaqting"
+      ]
+    },
+    {
+      "start": 12.61,
+      "end": 16.0,
+      "text": "Kichik amal ham Allohning\nhuzurida kattadir.",
+      "highlight": [
+        "kattadir"
+      ]
+    },
+    {
+      "start": 16.08,
+      "end": 19.2,
+      "text": "Bugun bitta yaxshi amal tanla va qil.",
+      "highlight": [
+        "yaxshi"
+      ]
+    },
+    {
+      "start": 19.24,
+      "end": 22.72,
+      "text": "Yil oxirida eslatma kerak boʻlgan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.82,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "yearend",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

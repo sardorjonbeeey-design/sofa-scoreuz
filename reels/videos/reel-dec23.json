@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec23",
+  "scene": "land",
+  "scene_t": 7.12,
+  "duration": 25.55,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#1C2433"
+  },
+  "header": {
+    "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",
+    "arabic_highlight": "مُقِيمَ",
+    "translation": "«Ibrohim alayhissalom duosi»",
+    "reference": "Ibrohim surasi · 14:40",
+    "arabic_size": 42,
+    "highlight_at": 9.31,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.56,
+      "text": "Oxirgi marta namozni shoshmasdan\nqachon oʻqiding?",
+      "highlight": [
+        "shoshmasdan"
+      ]
+    },
+    {
+      "start": 4.0,
+      "end": 6.8,
+      "text": "Ibrohim alayhissalom shunday duo qilgan:"
+    },
+    {
+      "start": 7.12,
+      "end": 12.59,
+      "text": "«Rabbim, meni namozni toʻkis ado\netuvchi qil, zurriyotimni ham.»",
+      "highlight": [
+        "namozni"
+      ]
+    },
+    {
+      "start": 12.88,
+      "end": 15.72,
+      "text": "Namoz — Alloh bilan\ngaplashish payti.",
+      "highlight": [
+        "gaplashish"
+      ]
+    },
+    {
+      "start": 16.0,
+      "end": 18.96,
+      "text": "Alloh seni kuniga besh marta\nchaqiradi.",
+      "highlight": [
+        "chaqiradi"
+      ]
+    },
+    {
+      "start": 19.04,
+      "end": 21.44,
+      "text": "Bu duoni oilangiz uchun ham qiling.",
+      "highlight": [
+        "oilangiz"
+      ]
+    },
+    {
+      "start": 21.56,
+      "end": 22.8,
+      "text": "Oilangizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.9,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "rain",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}
