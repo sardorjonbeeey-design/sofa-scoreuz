@@ -93,3 +93,48 @@ if __name__ == "__main__":
         assert DAYS[d]["preset"] in land.PRESETS
     json.dump({d: tts_text(d) for d in DAYS}, open("/tmp/tts_dec.json", "w"), ensure_ascii=False, indent=1)
     for d in DAYS: print(d, len(tts_text(d).split()))
+
+# ---------------- stories: (morning quote), (question), (evening dua) ----------------
+STORIES = {
+14: dict(m=("إِنَّنِي مَعَكُمَا أَسْمَعُ وَأَرَى", "«Men sizlar bilan birgaman, eshitib turaman va koʻrib turaman.»", "Toha surasi · 20:46"),
+         q=("Bugun kimning yuragini\nquvontirding?", "Javobingizni yozing 🤍"),
+         e=("رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا", "«Rabbimiz, unutib yoki adashib qilgan gunohlarimiz uchun bizni jazolama.»", "Baqara surasi · 2:286")),
+15: dict(m=("لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا", "«Gʻamgin boʻlma, albatta, Alloh biz bilandir.»", "Tavba surasi · 9:40"),
+         q=("Hozir qaysi duoing ijobat\nboʻlishini istaysan?", "Ichingda ayt. Biz ham omin deymiz."),
+         e=("رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي", "«Rabbim, koʻksimni kengaytir va ishimni yengillashtir.»", "Toha surasi · 20:25–26")),
+16: dict(m=("إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوا وَالَّذِينَ هُم مُّحْسِنُونَ", "«Albatta, Alloh taqvo qilganlar va yaxshilik qiluvchilar bilandir.»", "Nahl surasi · 16:128"),
+         q=("Sevgan insoningga oxirgi marta\nqachon «rahmat» deding?", "Bugun ayt. Kichik gap — katta mehr."),
+         e=("أَنِّي مَسَّنِيَ الضُّرُّ وَأَنتَ أَرْحَمُ الرَّاحِمِينَ", "«Menga zarar yetdi, Sen esa rahm qiluvchilarning eng rahmlisisan.»", "Anbiyo surasi · 21:83")),
+17: dict(m=("فَاذْكُرُونِي أَذْكُرْكُمْ", "«Meni eslanglar, Men sizlarni eslayman.»", "Baqara surasi · 2:152"),
+         q=("Bugun qalbing nimaga tashna?", "Bir soʻz bilan yoz"),
+         e=("رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا", "«Rabbimiz, bizni hidoyat qilganingdan keyin qalblarimizni ogʻdirma.»", "Oli Imron surasi · 3:8")),
+18: dict(m=("لَئِن شَكَرْتُمْ لَأَزِيدَنَّكُمْ", "«Agar shukr qilsangiz, albatta, sizga (neʼmatni) ziyoda qilaman.»", "Ibrohim surasi · 14:7"),
+         q=("Hayotingdagi eng katta\nneʼmat nima?", "Bitta soʻz bilan yozing"),
+         e=("رَبِّ أَوْزِعْنِي أَنْ أَشْكُرَ نِعْمَتَكَ", "«Rabbim, neʼmatingga shukr qilishga menga ilhom ber.»", "Naml surasi · 27:19")),
+19: dict(m=("إِنَّ أَكْرَمَكُمْ عِندَ اللَّهِ أَتْقَاكُمْ", "«Albatta, Alloh nazdida eng hurmatlingiz — eng taqvolilaringizdir.»", "Hujurot surasi · 49:13"),
+         q=("Eng yaxshi doʻstingga\nshu storyni yubor 🤍", "Unga bugun «rahmat» de"),
+         e=("رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ", "«Rabbimiz, bizni va bizdan oldin imon keltirgan birodarlarimizni magʻfirat qil.»", "Hashr surasi · 59:10")),
+20: dict(m=("ادْعُونِي أَسْتَجِبْ لَكُمْ", "«Menga duo qilinglar, Men sizlarga ijobat qilaman.»", "Gʻofir surasi · 40:60"),
+         q=("Qaysi qiyinchilik oxiri\nyengillik boʻldi?", "Hikoyangizni yozing"),
+         e=("رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ", "«Rabbimiz, hisob kuni meni, ota-onamni va moʻminlarni magʻfirat qil.»", "Ibrohim surasi · 14:41")),
+21: dict(m=("وَالَّذِينَ آمَنُوا أَشَدُّ حُبًّا لِلَّهِ", "«Imon keltirganlar Allohni (hammadan) kuchliroq sevadilar.»", "Baqara surasi · 2:165"),
+         q=("Jannatda kim bilan birga\nboʻlishni istaysan?", "Ismini yozma — yuragingda ayt 🤍"),
+         e=("رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ", "«Rabbimiz, oʻzimizga zulm qildik. Agar bizni kechirmasang va rahm qilmasang, albatta, ziyon koʻrganlardan boʻlamiz.»", "Aʼrof surasi · 7:23")),
+22: dict(m=("أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ", "«Bilib qoʻyingki, Alloh doʻstlariga hech qanday qoʻrquv yoʻq va ular gʻamgin ham boʻlmaydilar.»", "Yunus surasi · 10:62"),
+         q=("Bu yil qaysi duoyingiz\nijobat boʻldi?", "Shukr bilan yozing"),
+         e=("رَّبِّ زِدْنِي عِلْمًا", "«Rabbim, ilmimni ziyoda qil.»", "Toha surasi · 20:114")),
+23: dict(m=("وَأَقِمِ الصَّلَاةَ لِذِكْرِي", "«Meni eslash uchun namozni ado et.»", "Toha surasi · 20:14"),
+         q=("Bugun namozni shoshmay\noʻqidingmi?", "Ochiq ayt: ha yoki yoʻq"),
+         e=("رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ", "«Rabbim, magʻfirat qil va rahm et. Sen rahm qiluvchilarning eng yaxshisisan.»", "Moʻminun surasi · 23:118")),
+24: dict(m=("وَإِذَا مَرِضْتُ فَهُوَ يَشْفِينِ", "«Kasal boʻlsam, Oʻzi menga shifo beradi.»", "Shuaro surasi · 26:80"),
+         q=("Juftingga bugun nima\nduo qilding?", "Duo qilishni unutma 🤍"),
+         e=("رَبِّ إِنِّي ظَلَمْتُ نَفْسِي فَاغْفِرْ لِي", "«Rabbim, men oʻzimga zulm qildim, meni kechir.»", "Qasas surasi · 28:16")),
+25: dict(m=("حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ", "«Alloh bizga yetarlidir, U naqadar yaxshi vakildir.»", "Oli Imron surasi · 3:173"),
+         q=("Yangi yilga qanday\nniyat qilding?", "Yaxshi niyat — yarim amal"),
+         e=("رَبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ", "«Rabbimiz, bizdan qabul qil. Albatta, Sen eshituvchi va biluvchisan.»", "Baqara surasi · 2:127")),
+}
+# story preset rotation: each day's 3 stories use 3 different looks
+ORDER = ["sabr","yuk","kindness","calm","shukr","friends","yengil","arsh","duo","rain","autumn","yearend"]
+def story_presets(d):
+    i = d - 14
+    return ORDER[(i + 4) % 12], ORDER[(i + 8) % 12], ORDER[(i + 1) % 12]

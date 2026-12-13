@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec16",
+  "scene": "land",
+  "scene_t": 7.64,
+  "duration": 27.41,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#6A3D6E"
+  },
+  "header": {
+    "arabic": "وَعَاشِرُوهُنَّ بِالْمَعْرُوفِ",
+    "arabic_highlight": "بِالْمَعْرُوفِ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Niso surasi · 4:19",
+    "arabic_size": 50,
+    "highlight_at": 8.94,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.68,
+      "text": "Sevgi — faqat gap emas.\nSevgi — muomala.",
+      "highlight": [
+        "muomala"
+      ]
+    },
+    {
+      "start": 4.96,
+      "end": 7.6,
+      "text": "Alloh taolo er-xotinlarga aytadi:"
+    },
+    {
+      "start": 7.64,
+      "end": 10.88,
+      "text": "«Xotinlaringiz bilan\nyaxshi muomalada boʻlinglar.»",
+      "highlight": [
+        "yaxshi"
+      ]
+    },
+    {
+      "start": 10.92,
+      "end": 16.48,
+      "text": "Qoʻpol soʻz sevgini sovutadi.\nMehribon soʻz sevgini qaytaradi.",
+      "highlight": [
+        "Mehribon"
+      ]
+    },
+    {
+      "start": 16.56,
+      "end": 19.2,
+      "text": "Oiladagi mehr — katta savob.",
+      "highlight": [
+        "savob"
+      ]
+    },
+    {
+      "start": 19.28,
+      "end": 22.4,
+      "text": "Bugun juftingizga yoqimli\nbitta gap ayting.",
+      "highlight": [
+        "ayting"
+      ]
+    },
+    {
+      "start": 22.48,
+      "end": 24.64,
+      "text": "Videoni oʻsha insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 24.74,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "kindness",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

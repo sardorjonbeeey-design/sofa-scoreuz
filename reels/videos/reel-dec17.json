@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec17",
+  "scene": "land",
+  "scene_t": 9.04,
+  "duration": 25.79,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#06101C"
+  },
+  "header": {
+    "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    "arabic_highlight": "تَطْمَئِنُّ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Raʼd surasi · 13:28",
+    "arabic_size": 44,
+    "highlight_at": 11.09,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.12,
+      "text": "Nega yuragingda tinchlik yoʻq?",
+      "highlight": [
+        "tinchlik"
+      ]
+    },
+    {
+      "start": 2.4,
+      "end": 6.64,
+      "text": "Pul, shuhrat, odamlar —\nhech biri qalbni toʻldirmaydi.",
+      "highlight": [
+        "qalbni"
+      ]
+    },
+    {
+      "start": 7.2,
+      "end": 8.72,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 9.04,
+      "end": 14.16,
+      "text": "«Bilib qoʻyinglar, qalblar faqat\nAllohni zikr qilish bilan tinchlanadi.»",
+      "highlight": [
+        "tinchlanadi"
+      ]
+    },
+    {
+      "start": 14.4,
+      "end": 16.84,
+      "text": "Telefonni qoʻy.\nQalbingni tingla.",
+      "highlight": [
+        "tingla"
+      ]
+    },
+    {
+      "start": 17.12,
+      "end": 20.56,
+      "text": "Bugun besh daqiqa Alloh bilan\nyolgʻiz qol.",
+      "highlight": [
+        "yolgʻiz"
+      ]
+    },
+    {
+      "start": 20.6,
+      "end": 23.04,
+      "text": "Tinchlik izlayotgan insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.14,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "calm",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec18",
+  "scene": "land",
+  "scene_t": 11.48,
+  "duration": 27.49,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#C9622E"
+  },
+  "header": {
+    "arabic": "فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ",
+    "arabic_highlight": "آلَاءِ",
+    "translation": "«Alloh taolo takror-takror aytadi»",
+    "reference": "Rahmon surasi · 55:13",
+    "arabic_size": 44,
+    "highlight_at": 12.89,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.68,
+      "text": "Bugun nechta neʼmat uchun\nshukr qilding?",
+      "highlight": [
+        "shukr"
+      ]
+    },
+    {
+      "start": 2.96,
+      "end": 8.16,
+      "text": "Koʻzlaring koʻryapti. Oyoqlaring yuryapti.\nYuraging urib turibdi.",
+      "highlight": [
+        "urib"
+      ]
+    },
+    {
+      "start": 8.48,
+      "end": 11.44,
+      "text": "Alloh taolo takror-takror aytadi:"
+    },
+    {
+      "start": 11.48,
+      "end": 15.01,
+      "text": "«Endi Rabbingizning qaysi\nneʼmatlarini inkor qilasiz?»",
+      "highlight": [
+        "neʼmatlarini"
+      ]
+    },
+    {
+      "start": 15.2,
+      "end": 18.28,
+      "text": "Neʼmatlar koʻp — faqat\nsanab koʻrmaymiz.",
+      "highlight": [
+        "sanab"
+      ]
+    },
+    {
+      "start": 18.56,
+      "end": 22.08,
+      "text": "Bugun bitta narsa uchun\nchin dildan shukr ayt.",
+      "highlight": [
+        "shukr"
+      ]
+    },
+    {
+      "start": 22.16,
+      "end": 24.72,
+      "text": "Shukrni esdan chiqargan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 24.82,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "shukr",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

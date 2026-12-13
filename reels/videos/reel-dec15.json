@@ -1,0 +1,85 @@
+{
+  "id": "reel-dec15",
+  "scene": "land",
+  "scene_t": 4.92,
+  "duration": 24.59,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#16243F"
+  },
+  "header": {
+    "arabic": "لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا",
+    "arabic_highlight": "وُسْعَهَا",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:286",
+    "arabic_size": 40,
+    "highlight_at": 6.52,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.56,
+      "text": "Yuking ogʻirmi?\nKuching yetmayapdimi?",
+      "highlight": [
+        "yetmayapdimi"
+      ]
+    },
+    {
+      "start": 3.2,
+      "end": 4.88,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 4.92,
+      "end": 8.93,
+      "text": "«Alloh hech kimga kuchi yetmaydigan\nnarsani yuklamaydi.»",
+      "highlight": [
+        "yuklamaydi"
+      ]
+    },
+    {
+      "start": 9.12,
+      "end": 13.76,
+      "text": "Demak, bu yukni koʻtara olasan.\nChunki buni Alloh biladi.",
+      "highlight": [
+        "koʻtara"
+      ]
+    },
+    {
+      "start": 13.84,
+      "end": 18.8,
+      "text": "Sen oʻylagandan kuchlisan.\nSabr qilgan har kuning yozilmoqda.",
+      "highlight": [
+        "kuchlisan"
+      ]
+    },
+    {
+      "start": 18.84,
+      "end": 21.84,
+      "text": "Hozir ogʻir damlarda yurgan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 21.94,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "yuk",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

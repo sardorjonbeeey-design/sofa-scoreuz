@@ -1,0 +1,93 @@
+{
+  "id": "reel-dec14",
+  "scene": "land",
+  "scene_t": 10.6,
+  "duration": 25.71,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#2A1744"
+  },
+  "header": {
+    "arabic": "إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+    "arabic_highlight": "الصَّابِرِينَ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:153",
+    "arabic_size": 46,
+    "highlight_at": 12.15,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.56,
+      "text": "Hamma narsa bir vaqtda\nogʻir boʻlib ketdimi?",
+      "highlight": [
+        "ogʻir"
+      ]
+    },
+    {
+      "start": 3.44,
+      "end": 8.72,
+      "text": "Sabr qilish — jim turish emas.\nBu Alloh bilan birga turishdir.",
+      "highlight": [
+        "birga"
+      ]
+    },
+    {
+      "start": 8.8,
+      "end": 10.56,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 10.6,
+      "end": 14.48,
+      "text": "«Albatta, Alloh sabr qiluvchilar\nbilan birgadir.»",
+      "highlight": [
+        "birgadir"
+      ]
+    },
+    {
+      "start": 14.8,
+      "end": 18.48,
+      "text": "Kutish ham ibodat.\nAlloh seni koʻrib turibdi.",
+      "highlight": [
+        "ibodat"
+      ]
+    },
+    {
+      "start": 18.56,
+      "end": 21.04,
+      "text": "Sen bu yoʻlda yolgʻiz emassan.",
+      "highlight": [
+        "yolgʻiz"
+      ]
+    },
+    {
+      "start": 21.12,
+      "end": 22.96,
+      "text": "Charchagan insonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.06,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "sabr",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}"
+}

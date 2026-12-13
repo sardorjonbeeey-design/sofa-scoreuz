@@ -10,7 +10,7 @@ def story_html(preset, layout, d):
     elif layout == "question":
         body = f'<div class="q">{esc(d["text"])}</div><div class="sub">{esc(d.get("sub",""))}</div>'
     else:
-        body = f'<div class="lab">{esc(d.get("label","Duo"))}</div><div class="big">{esc(d["text"])}</div><div class="ref">{esc(d.get("ref",""))}</div>'
+        body = f'<div class="lab">{esc(d.get("label","Duo"))}</div>{ar}<div class="big">{esc(d["text"])}</div><div class="ref">{esc(d.get("ref",""))}</div>'
     return f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}}
 @font-face{{font-family:NN;font-weight:600;src:url("../fonts/NotoNaskh-SemiBold.ttf")}}
