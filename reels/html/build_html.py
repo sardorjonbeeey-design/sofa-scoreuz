@@ -571,6 +571,11 @@ if spec.get("scene") == "skylanterns":
 .htw{{opacity:0;animation:hti 2s ease both {T+0.6}s}}
 @keyframes hti{{from{{opacity:0;transform:translateY(40px)}}to{{opacity:1;transform:none}}}}
 """
+if spec.get("scene") == "land":
+    import land as _land
+    scene = ""
+    full, _lcss = _land.build(spec["land"], dur, spec["scene_t"])
+    EXTRA_CSS += _lcss
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""
