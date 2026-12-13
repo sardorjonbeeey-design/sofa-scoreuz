@@ -532,6 +532,45 @@ if spec.get("scene") == "lighthouse":
 .fl{{opacity:0;animation:flash 11s linear infinite 3s}}
 @keyframes flash{{0%,100%{{opacity:0}}1%{{opacity:.5}}2%{{opacity:.05}}3%{{opacity:.38}}5%{{opacity:0}}}}
 """
+if spec.get("scene") == "skylanterns":
+    scene = ""; T = spec["scene_t"]; rr = random.Random(21)
+    stars_s = "".join(f'<circle class="tw" cx="{rr.uniform(10,710):.0f}" cy="{rr.uniform(10,640):.0f}" r="{rr.choice([1.2,1.7,2.3])}" fill="#EDEBFF" style="--p:{rr.uniform(1.6,4):.2f}s;--o:-{rr.uniform(0,6):.2f}s"/>' for _ in range(70))
+    def lant(x, y, sc, p, o, col="#FFB347", cls="lt"):
+        return (f'<g transform="translate({x},{y}) scale({sc})"><g class="{cls}" style="--p:{p}s;--o:-{o}s">'
+                f'<circle r="46" fill="url(#lgw)"/><path d="M-13,-17 L13,-17 L17,17 L-17,17Z" fill="{col}" stroke="#7A3B12" stroke-width="1.4"/>'
+                f'<rect x="-10" y="-22" width="20" height="5" fill="#7A3B12"/><ellipse cx="0" cy="22" rx="5" ry="7" fill="#FFF3C2" opacity=".9"/></g></g>')
+    many = "".join(lant(rr.randint(30,690), rr.randint(1180,1320), rr.uniform(.55,1.1), rr.uniform(16,28), rr.uniform(0,24)) for _ in range(14))
+    refl = "".join(f'<ellipse class="lt" cx="{rr.randint(40,680)}" cy="{rr.randint(1010,1240)}" rx="{rr.randint(10,28)}" ry="3" fill="#FFB347" opacity=".4" style="--p:{rr.uniform(4,8):.1f}s;--o:-{rr.uniform(0,6):.1f}s"/>' for _ in range(16))
+    full = f"""<svg class="fb" viewBox="0 0 720 1280" width="720" height="1280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;left:0;top:0">
+ <defs>
+  <linearGradient id="slg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0E0B2E"/><stop offset=".5" stop-color="#2A1F5C"/><stop offset=".78" stop-color="#6A3E7A"/><stop offset="1" stop-color="#1B1840"/></linearGradient>
+  <radialGradient id="lgw"><stop offset="0" stop-color="#FFC66B" stop-opacity=".75"/><stop offset="1" stop-color="#FFC66B" stop-opacity="0"/></radialGradient>
+  <radialGradient id="hg"><stop offset="0" stop-color="#FF9FB0" stop-opacity=".85"/><stop offset="1" stop-color="#FF9FB0" stop-opacity="0"/></radialGradient>
+ </defs>
+ <rect width="720" height="1280" fill="url(#slg)"/>
+ {stars_s}
+ <path d="M0,1010 V960 Q90,930 180,955 T360,950 T540,958 T720,945 V1010Z" fill="#150F33"/>
+ <rect y="1010" width="720" height="270" fill="#17143A"/>
+ {refl}
+ <g class="risew">{many}</g>
+ <g class="pair"><g transform="translate(260,0)" class="pA">{lant(0,620,1.6,6,0,"#FFA94D","lt2")}</g><g transform="translate(460,0)" class="pB">{lant(0,700,1.6,6.5,2,"#FF8FA0","lt2")}</g></g>
+ <g class="htw"><circle cx="360" cy="560" r="150" fill="url(#hg)"/><path d="M360,596 c-34,-30 -62,-6 -62,22 c0,28 34,52 62,72 c28,-20 62,-44 62,-72 c0,-28 -28,-52 -62,-22z" fill="#FF9FB0" opacity=".9" transform="translate(0,-60) scale(.9) translate(40,0)"/></g>
+</svg>"""
+    EXTRA_CSS += f"""
+.glow{{display:none}}
+.fb{{transform-origin:50% 55%;animation:push {dur}s linear both}}
+.lt{{animation:ltf var(--p) ease-in-out infinite alternate var(--o)}}
+@keyframes ltf{{from{{opacity:.7}}to{{opacity:1}}}}
+.lt2{{animation:ltf var(--p) ease-in-out infinite alternate var(--o)}}
+.risew{{animation:rs {dur}s linear both}}
+@keyframes rs{{from{{transform:translateY(0)}}to{{transform:translateY(-1050px)}}}}
+.pA{{animation:pa {dur}s ease-in-out both}}
+.pB{{animation:pb {dur}s ease-in-out both}}
+@keyframes pa{{0%{{transform:translate(260px,380px)}}{max(int(100*T/dur),1)}%{{transform:translate(260px,-40px)}}100%{{transform:translate(340px,-380px)}}}}
+@keyframes pb{{0%{{transform:translate(460px,420px)}}{max(int(100*T/dur),1)}%{{transform:translate(460px,-20px)}}100%{{transform:translate(380px,-380px)}}}}
+.htw{{opacity:0;animation:hti 2s ease both {T+0.6}s}}
+@keyframes hti{{from{{opacity:0;transform:translateY(40px)}}to{{opacity:1;transform:none}}}}
+"""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""

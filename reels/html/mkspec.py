@@ -281,6 +281,18 @@ if __name__ == "__main__":
               ("Hozir shu oyatni xavotirda\nyurgan insonga yuboring.", "Hozir", "yuboring.", ["yuboring"])],
              verse_idx=3, scene_t_idx=3, scene_t_off=0.0, end="", hl_frac=0.45, end_icons=True,
              extra={"palette": dict(PAL, bg="#0A1420", ink="#EEF4F2", muted="#B5C7C9", faint="#8FA6AA", highlight="rgba(255,214,120,.45)", gold="#FFD678")})
+    elif which == "36":
+        make("36_sevgan_bilan_birga", "skylanterns", "#0E0B2E",
+             {"arabic": "الْمَرْءُ مَعَ مَنْ أَحَبَّ", "arabic_highlight": "مَنْ أَحَبَّ",
+              "translation": "«Paygʻambarimiz ﷺ aytdilar»", "reference": "Hadis · Buxoriy, Muslim", "arabic_size": 52},
+             [("Sevgan insoningiz bilan\njannatda ham birga boʻlishni\nxohlaysizmi?", "Sevgan insoningiz", "xohlaysizmi?", ["jannatda"]),
+              ("Paygʻambarimiz alayhissalom\naytdilar:", "Paygʻambarimiz", "aytdilar:", None),
+              ("«Inson sevgan kishisi\nbilan birga boʻladi.»", "«Inson", "boʻladi.»", ["birga"]),
+              ("Sahobalar bu soʻzdan\njuda quvonishgan.", "Sahobalar", "quvonishgan.", ["quvonishgan"]),
+              ("Sevgingiz Alloh uchun boʻlsin.\nHozir ayting:\n«Seni Alloh uchun sevaman.»", "Sevgingiz", "sevaman.»", ["sevaman"]),
+              ("Videoni shu insonga yuboring.", "Videoni", "yuboring.", ["yuboring"])],
+             verse_idx=2, scene_t_idx=2, scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True,
+             extra={"palette": dict(PAL, bg="#0E0B2E", ink="#F6EEFF", muted="#C9BFE0", faint="#9D93B8", highlight="rgba(255,170,90,.45)", gold="#FFB347")})
     elif which == "15":
         make("15_sabr_jamil", "lantern", "#EBE7F0",
              {"arabic": "فَصَبْرٌ جَمِيلٌ ۖ وَاللَّهُ الْمُسْتَعَانُ", "arabic_highlight": "جَمِيلٌ",
