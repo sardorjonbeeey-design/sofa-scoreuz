@@ -1,0 +1,88 @@
+{
+  "id": "reel2-dec23",
+  "scene": "land",
+  "scene_t": 7.48,
+  "duration": 22.68,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#1C2433"
+  },
+  "header": {
+    "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",
+    "arabic_highlight": "مُقِيمَ",
+    "translation": "«Ibrohim alayhissalom duosi»",
+    "reference": "Ibrohim surasi · 14:40",
+    "arabic_size": 42,
+    "highlight_at": 9.5,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.68,
+      "text": "Alloh seni kuniga\nbesh marta\nchaqiradi.\nJavob berdingmi?",
+      "highlight": [
+        "chaqiradi"
+      ]
+    },
+    {
+      "start": 4.24,
+      "end": 7.44,
+      "text": "Ibrohim alayhissalom, shunday duo qilgan:"
+    },
+    {
+      "start": 7.48,
+      "end": 12.52,
+      "text": "«Rabbim, meni namozni toʻkis ado\netuvchi qil, zurriyotimni ham.»",
+      "highlight": [
+        "namozni"
+      ]
+    },
+    {
+      "start": 12.88,
+      "end": 15.76,
+      "text": "Namoz — Alloh bilan\ngaplashish payti.",
+      "highlight": [
+        "gaplashish"
+      ]
+    },
+    {
+      "start": 16.08,
+      "end": 18.48,
+      "text": "Bu duoni oilangiz uchun ham qiling.",
+      "highlight": [
+        "oilangiz"
+      ]
+    },
+    {
+      "start": 18.6,
+      "end": 19.92,
+      "text": "Oilangizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.02,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "rain",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}",
+  "hook_big": true,
+  "hook_size": 76,
+  "hook_y": 470
+}

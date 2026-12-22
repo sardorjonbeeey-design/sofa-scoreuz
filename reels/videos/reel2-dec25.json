@@ -1,0 +1,88 @@
+{
+  "id": "reel2-dec25",
+  "scene": "land",
+  "scene_t": 5.48,
+  "duration": 23.23,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#04101C"
+  },
+  "header": {
+    "arabic": "وَلْتَنظُرْ نَفْسٌ مَّا قَدَّمَتْ لِغَدٍ",
+    "arabic_highlight": "قَدَّمَتْ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Hashr surasi · 59:18",
+    "arabic_size": 46,
+    "highlight_at": 7.22,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.2,
+      "text": "Yana bir yil ketdi.\nOxirat uchun\nnima qilding?",
+      "highlight": [
+        "Oxirat"
+      ]
+    },
+    {
+      "start": 3.76,
+      "end": 5.44,
+      "text": "Alloh taolo aytadi:"
+    },
+    {
+      "start": 5.48,
+      "end": 9.84,
+      "text": "«Har bir kishi ertangi kun uchun\nnima tayyorlaganiga qarasin.»",
+      "highlight": [
+        "tayyorlaganiga"
+      ]
+    },
+    {
+      "start": 9.92,
+      "end": 14.0,
+      "text": "Yil tugayapti, lekin savob yigʻishga\nhali vaqting bor.",
+      "highlight": [
+        "vaqting"
+      ]
+    },
+    {
+      "start": 14.08,
+      "end": 16.96,
+      "text": "Bugun bitta yaxshi amal tanla va qil.",
+      "highlight": [
+        "yaxshi"
+      ]
+    },
+    {
+      "start": 17.04,
+      "end": 20.48,
+      "text": "Yil oxirida eslatma kerak boʻlgan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.58,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "yearend",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}",
+  "hook_big": true,
+  "hook_size": 66,
+  "hook_y": 470
+}

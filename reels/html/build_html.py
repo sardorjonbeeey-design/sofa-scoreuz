@@ -337,9 +337,9 @@ if spec.get("scene") in ("lantern", "door", "thread", "candles", "boats"):
 # ---------- text ----------
 def esc(s): return html.escape(s, quote=False)
 
-def caption_html(i, c):
+def caption_html(i, c, hook=False):
     lines = c["text"].split("\n"); hl = set(c.get("highlight", [])); out = []; k = 0
-    stagger = 0.07
+    stagger = 0.13 if hook else 0.07
     for ln in lines:
         ws = []
         for w in ln.split(" "):
@@ -348,9 +348,9 @@ def caption_html(i, c):
             mark = bare in hl
             ws.append(f'<span class="w{" mk" if mark else ""}" style="--d:{d:.2f}s;--m:{d+0.35:.2f}s">{esc(w)}</span>')
         out.append('<div class="ln">' + " ".join(ws) + "</div>")
-    return f'<div class="cap" style="--end:{max(c["end"]-0.28, c["start"]+.4):.2f}s">' + "".join(out) + "</div>"
+    return f'<div class="cap{" hk" if hook else ""}" style="--end:{max(c["end"]-0.28, c["start"]+.4):.2f}s">' + "".join(out) + "</div>"
 
-caps = "".join(caption_html(i, c) for i, c in enumerate(spec["captions"]))
+caps = "".join(caption_html(i, c, bool(spec.get("hook_big")) and i == 0) for i, c in enumerate(spec["captions"]))
 
 arabic = hd["arabic"]; hw = hd.get("arabic_highlight", "")
 arabic_html = esc(arabic).replace(esc(hw), f'<span class="hl" style="--hd:{hd["highlight_at"]}s">{esc(hw)}</span>') if hw else esc(arabic)
@@ -660,6 +660,14 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .mk::before{{content:"";position:absolute;z-index:-1;left:-6px;right:-6px;top:42%;bottom:4%;border-radius:8px;background:var(--hl);
  transform:scaleX(0);transform-origin:0 50%;animation:mw .45s cubic-bezier(.6,0,.2,1) forwards var(--m)}}
 @keyframes mw{{to{{transform:scaleX(1)}}}}
+/* big kinetic hook */
+.cap.hk{{top:{spec.get('hook_y',470) - (spec['caption_y']-60)}px;animation:hkout .35s ease-in both var(--end)}}
+.cap.hk::before{{content:"";position:absolute;left:-80px;right:-80px;top:-140px;bottom:-140px;z-index:-2;background:radial-gradient(ellipse at 50% 50%,rgba(6,4,18,.62),rgba(6,4,18,0) 68%)}}
+.hk .ln{{font-size:{spec.get('hook_size',78)}px;font-weight:800;line-height:1.1;letter-spacing:-.02em;text-shadow:0 4px 24px rgba(0,0,0,.75)}}
+.hk .w{{animation:hkw .62s cubic-bezier(.2,1.5,.3,1) both var(--d)}}
+@keyframes hkw{{from{{opacity:0;transform:translateY(60px) scale(.45);filter:blur(16px)}}to{{opacity:1;transform:none;filter:blur(0)}}}}
+@keyframes hkout{{to{{opacity:0;transform:scale(1.18);filter:blur(10px)}}}}
+.hk .mk::before{{top:30%;bottom:-2%}}
 {EXTRA_CSS}
 .end{{position:absolute;inset:0;background:var(--bg);opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;z-index:9;animation:endin .7s ease-out both var(--es)}}
 @keyframes endin{{to{{opacity:1}}}}

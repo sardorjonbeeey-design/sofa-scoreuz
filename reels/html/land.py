@@ -6,12 +6,12 @@ def ridge(rr, y, amp, n=7, jag=False):
     ys = [y + rr.uniform(-amp, amp) for _ in xs]
     if jag:
         pts = " L".join(f"{x:.0f},{yy:.0f}" for x, yy in zip(xs, ys))
-        return f"M-20,1290 L-20,{ys[0]:.0f} L{pts} L740,{ys[-1]:.0f} L740,1290Z"
-    d = f"M-20,1290 L-20,{ys[0]:.0f} "
+        return f"M-260,1290 L-260,{ys[0]:.0f} L{pts} L980,{ys[-1]:.0f} L980,1290Z"
+    d = f"M-260,1290 L-260,{ys[0]:.0f} L0,{ys[0]:.0f} "
     for i in range(1, len(xs)):
         cx = (xs[i - 1] + xs[i]) / 2
         d += f"Q{xs[i-1]:.0f},{ys[i-1]:.0f} {cx:.0f},{(ys[i-1]+ys[i])/2:.0f} "
-    d += f"T740,{ys[-1]:.0f} L740,1290Z"
+    d += f"T720,{ys[-1]:.0f} L980,{ys[-1]:.0f} L980,1290Z"
     return d
 
 def pine(x, base, h, col):
@@ -104,6 +104,11 @@ def build(name, dur, T, seed=1):
         if kind == "moon": s.append(f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{bc}"/><circle cx="{bx-br*0.3:.0f}" cy="{by-br*0.2:.0f}" r="{br*0.18:.0f}" fill="#E4D9B6" opacity=".6"/><circle cx="{bx+br*0.32:.0f}" cy="{by+br*0.28:.0f}" r="{br*0.12:.0f}" fill="#E4D9B6" opacity=".5"/>')
         else: s.append(f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{bc}"/>')
         s.append('</g>')
+    if kind != "none":
+        rays = "".join(f'<path d="M{bx},{by} L{bx+dx1},-200 L{bx+dx2},-200Z" fill="#FFF0C4" opacity=".13"/>' for dx1, dx2 in [(-700,-520),(-380,-250),(-90,60),(230,380),(520,720)])
+        s.append(f'<g class="rays" style="transform-origin:{bx}px {by}px">{rays}</g>')
+    for k, (cy, cw, ch, p, o, op) in enumerate([(210,260,46,34,0,.22),(340,340,56,46,-18,.16),(120,220,38,28,-9,.2),(470,300,50,58,-33,.12)]):
+        s.append(f'<g transform="translate(0,{cy})"><g class="cld" style="--p:{p}s;--o:{o}s"><ellipse cx="0" cy="0" rx="{cw/2}" ry="{ch/2}" fill="#fff" opacity="{op}"/><ellipse cx="{cw*0.22:.0f}" cy="-{ch*0.35:.0f}" rx="{cw*0.3:.0f}" ry="{ch*0.6:.0f}" fill="#fff" opacity="{op}"/><ellipse cx="-{cw*0.25:.0f}" cy="-{ch*0.2:.0f}" rx="{cw*0.26:.0f}" ry="{ch*0.5:.0f}" fill="#fff" opacity="{op}"/></g></g>')
     if P.get("birds"):
         for y, p, o in [(260,26,4),(340,34,18),(210,40,28)]:
             s.append(f'<g transform="translate(0,{y})"><g class="bd" style="--p:{p}s;--o:-{o}s"><path d="M0,0 q9,-10 18,0 q9,-10 18,0" stroke="#2A1530" stroke-width="3" fill="none" stroke-linecap="round"/></g></g>')
@@ -159,21 +164,35 @@ def build(name, dur, T, seed=1):
             x = rr.uniform(0, 720)
             o += f'<g transform="translate({x:.0f},0)"><g class="pa" style="--p:{rr.uniform(*dur):.1f}s;--o:-{rr.uniform(0,16):.1f}s;--dx:{rr.uniform(*drift):.0f}px">{shape(rr.uniform(*size))}</g></g>'
         return o
-    if pt == "snow": s.append(fall(70, lambda r: f'<circle r="{r:.1f}" fill="{pc}" opacity=".85"/>', (9,16), (-40,40), (1.6,4.2)))
-    elif pt == "petals": s.append(fall(34, lambda r: f'<ellipse rx="{r*3:.1f}" ry="{r*1.7:.1f}" fill="{pc}" opacity=".9"/>', (8,14), (60,160), (2.2,4)))
-    elif pt == "leaves": s.append(fall(30, lambda r: f'<path d="M0,0 q{r*3:.0f},-{r*2:.0f} {r*6:.0f},0 q-{r*3:.0f},{r*2:.0f} -{r*6:.0f},0z" fill="{rr.choice([pc,"#F2A33E","#B5391F"])}"/>', (8,15), (-120,120), (2,3.6)))
-    elif pt == "rain": s.append(f'<g>{"".join(f"""<line class="rn2" x1="{x}" y1="-60" x2="{x-14}" y2="-10" style="--p:{rr.uniform(.7,1.2):.2f}s;--o:-{rr.uniform(0,1.2):.2f}s"/>""" for x in range(-20,760,18))}</g>')
+    if pt == "snow": s.append(fall(130, lambda r: f'<circle r="{r:.1f}" fill="{pc}" opacity=".9"/>', (5,9), (-60,60), (2,5.5)))
+    elif pt == "petals": s.append(fall(60, lambda r: f'<ellipse rx="{r*3.4:.1f}" ry="{r*2:.1f}" fill="{pc}" opacity=".92"/>', (5,9), (90,220), (2.4,4.6)))
+    elif pt == "leaves": s.append(fall(56, lambda r: f'<path d="M0,0 q{r*3:.0f},-{r*2:.0f} {r*6:.0f},0 q-{r*3:.0f},{r*2:.0f} -{r*6:.0f},0z" fill="{rr.choice([pc,"#F2A33E","#B5391F"])}"/>', (5,9), (-180,180), (2.4,4.2)))
+    elif pt == "rain": s.append(f'<g>{"".join(f"""<line class="rn2" x1="{x}" y1="-60" x2="{x-14}" y2="-10" style="--p:{rr.uniform(.7,1.2):.2f}s;--o:-{rr.uniform(0,1.2):.2f}s"/>""" for x in range(-20,760,11))}</g>')
     elif pt == "starfall": pass
     elif pt in ("fireflies", "dust"):
-        for _ in range(26 if pt == "fireflies" else 40):
-            s.append(f'<circle class="ff" cx="{rr.uniform(20,700):.0f}" cy="{rr.uniform(700,1180):.0f}" r="{rr.uniform(2,4.2) if pt=="fireflies" else rr.uniform(1.2,2.4):.1f}" fill="{pc}" style="--p:{rr.uniform(5,10):.1f}s;--o:-{rr.uniform(0,10):.1f}s;--dy:{rr.uniform(-160,-60):.0f}px;--dx:{rr.uniform(-60,60):.0f}px"/>')
+        for _ in range(42 if pt == "fireflies" else 76):
+            s.append(f'<circle class="ff" cx="{rr.uniform(20,700):.0f}" cy="{rr.uniform(700,1180):.0f}" r="{rr.uniform(2,4.2) if pt=="fireflies" else rr.uniform(1.2,2.4):.1f}" fill="{pc}" style="--p:{rr.uniform(3.4,6.5):.1f}s;--o:-{rr.uniform(0,10):.1f}s;--dy:{rr.uniform(-260,-110):.0f}px;--dx:{rr.uniform(-90,90):.0f}px"/>')
     if pt == "starfall":
         for k in range(5):
             s.append(f'<g transform="translate(0,0)"><g class="ss2" style="--p:{rr.uniform(6,10):.1f}s;--o:-{rr.uniform(0,9):.1f}s;--x:{rr.randint(380,720)}px;--y:{rr.randint(60,340)}px"><line x1="0" y1="0" x2="110" y2="-48" stroke="#FFF6DC" stroke-width="2.6" stroke-linecap="round"/><circle r="3" fill="#fff"/></g></g>')
     s.append('</svg>')
+    s.insert(0, '<div class="cam2" style="position:absolute;left:0;top:0;width:720px;height:1280px">'); s.append('</div>')
+    k1 = max(min(1.5 / dur * 100, 40), 1)
     css = f"""
 .glow{{display:none}}
-.fb{{transform-origin:50% 60%;animation:push {dur}s linear both}}
+.fb{{transform-origin:50% 86%;animation:dolly {dur}s linear both}}
+@keyframes dolly{{0%{{transform:scale(1.55) translateY(30px)}}{k1:.2f}%{{transform:scale(1.08) translateY(0)}}100%{{transform:scale(1.2) translateY(-18px)}}}}
+.cam2{{animation:drift 6s ease-in-out infinite alternate}}
+@keyframes drift{{from{{transform:translateX(-18px) rotate(-.55deg)}}to{{transform:translateX(18px) rotate(.55deg)}}}}
+.rays{{animation:rayr 9s ease-in-out infinite alternate}}
+@keyframes rayr{{from{{transform:rotate(-5deg)}}to{{transform:rotate(7deg)}}}}
+.cld{{animation:cldm var(--p) linear infinite var(--o)}}
+@keyframes cldm{{from{{transform:translateX(-380px)}}to{{transform:translateX(1100px)}}}}
+.moon{{animation:rise {dur}s ease-out both}}
+@keyframes rise{{from{{transform:translateY(60px)}}to{{transform:translateY(-34px)}}}}
+.par1{{animation:p1 {dur}s ease-in-out both}} .par2{{animation:p2 {dur}s ease-in-out both}}
+@keyframes p1{{from{{transform:translateX(30px)}}to{{transform:translateX(-30px)}}}}
+@keyframes p2{{from{{transform:translateX(70px)}}to{{transform:translateX(-70px)}}}}
 .mg{{animation:mgi 1.8s ease both {T}s;opacity:.4}}
 @keyframes mgi{{from{{opacity:.4}}to{{opacity:1}}}}
 .pa{{opacity:0;animation:pfall var(--p) linear infinite var(--o)}}
@@ -181,7 +200,7 @@ def build(name, dur, T, seed=1):
 .ff{{opacity:0;animation:ffl var(--p) ease-in-out infinite var(--o)}}
 @keyframes ffl{{0%{{transform:translate(0,0);opacity:0}}30%{{opacity:.95}}70%{{opacity:.7}}100%{{transform:translate(var(--dx),var(--dy));opacity:0}}}}
 .sway{{animation:swy var(--p,4s) ease-in-out infinite alternate}}
-@keyframes swy{{from{{transform:rotate(-2.2deg)}}to{{transform:rotate(2.6deg)}}}}
+@keyframes swy{{from{{transform:rotate(-4.2deg)}}to{{transform:rotate(4.6deg)}}}}
 .au{{animation:aur var(--p) ease-in-out infinite alternate var(--o)}}
 @keyframes aur{{from{{opacity:.35;transform:translateX(-30px)}}to{{opacity:1;transform:translateX(34px)}}}}
 .wv{{animation:wvm var(--p) ease-in-out infinite alternate}}

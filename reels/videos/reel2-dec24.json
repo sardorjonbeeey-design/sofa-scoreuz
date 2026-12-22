@@ -1,0 +1,80 @@
+{
+  "id": "reel2-dec24",
+  "scene": "land",
+  "scene_t": 7.44,
+  "duration": 22.52,
+  "caption_y": 1046,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#FFF6EA",
+    "muted": "#EBDDE2",
+    "faint": "#CDBDCB",
+    "highlight": "rgba(255,196,96,.5)",
+    "gold": "#FFC878",
+    "bg": "#4A1E2E"
+  },
+  "header": {
+    "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
+    "arabic_highlight": "قُرَّةَ",
+    "translation": "«Alloh taolo bizga shunday duo oʻrgatgan»",
+    "reference": "Furqon surasi · 25:74",
+    "arabic_size": 36,
+    "highlight_at": 9.78,
+    "translation_size": 22,
+    "y": 175
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.76,
+      "text": "Sevgan insoning\nuchun oxirgi\nmarta qachon\nduo qilding?",
+      "highlight": [
+        "duo"
+      ]
+    },
+    {
+      "start": 4.24,
+      "end": 7.36,
+      "text": "Alloh taolo bizga shunday\nduo oʻrgatgan:"
+    },
+    {
+      "start": 7.44,
+      "end": 13.28,
+      "text": "«Rabbimiz, bizga juftlarimizdan\nva zurriyotlarimizdan\nkoʻz quvonchi ato et.»",
+      "highlight": [
+        "quvonchi"
+      ]
+    },
+    {
+      "start": 13.6,
+      "end": 17.04,
+      "text": "Bugun kechqurun, juftingiz uchun\nbitta duo qiling.",
+      "highlight": [
+        "duo"
+      ]
+    },
+    {
+      "start": 17.12,
+      "end": 19.76,
+      "text": "Videoni sevgan insoningizga yuboring.",
+      "highlight": [
+        "yuboring"
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 19.86,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "autumn",
+  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}",
+  "hook_big": true,
+  "hook_size": 80,
+  "hook_y": 470
+}
