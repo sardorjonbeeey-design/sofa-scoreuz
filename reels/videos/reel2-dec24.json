@@ -3,7 +3,7 @@
   "scene": "land",
   "scene_t": 7.44,
   "duration": 22.52,
-  "caption_y": 1046,
+  "caption_y": 860,
   "illustration_box": [
     110,
     320,
@@ -11,22 +11,22 @@
     820
   ],
   "palette": {
-    "ink": "#FFF6EA",
-    "muted": "#EBDDE2",
-    "faint": "#CDBDCB",
-    "highlight": "rgba(255,196,96,.5)",
-    "gold": "#FFC878",
-    "bg": "#4A1E2E"
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
   },
   "header": {
+    "y": 255,
     "arabic": "رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ",
     "arabic_highlight": "قُرَّةَ",
     "translation": "«Alloh taolo bizga shunday duo oʻrgatgan»",
     "reference": "Furqon surasi · 25:74",
     "arabic_size": 36,
     "highlight_at": 9.78,
-    "translation_size": 22,
-    "y": 175
+    "translation_size": 22
   },
   "captions": [
     {
@@ -40,12 +40,12 @@
     {
       "start": 4.24,
       "end": 7.36,
-      "text": "Alloh taolo bizga shunday\nduo oʻrgatgan:"
+      "text": "Alloh taolo bizga\nshunday duo oʻrgatgan:"
     },
     {
       "start": 7.44,
       "end": 13.28,
-      "text": "«Rabbimiz, bizga juftlarimizdan\nva zurriyotlarimizdan\nkoʻz quvonchi ato et.»",
+      "text": "«Rabbimiz, bizga\njuftlarimizdan va\nzurriyotlarimizdan koʻz\nquvonchi ato et.»",
       "highlight": [
         "quvonchi"
       ]
@@ -53,7 +53,7 @@
     {
       "start": 13.6,
       "end": 17.04,
-      "text": "Bugun kechqurun, juftingiz uchun\nbitta duo qiling.",
+      "text": "Bugun kechqurun, juftingiz\nuchun bitta duo qiling.",
       "highlight": [
         "duo"
       ]
@@ -61,7 +61,7 @@
     {
       "start": 17.12,
       "end": 19.76,
-      "text": "Videoni sevgan insoningizga yuboring.",
+      "text": "Videoni sevgan\ninsoningizga yuboring.",
       "highlight": [
         "yuboring"
       ]
@@ -72,9 +72,21 @@
     "icons": true,
     "sub": "@18.sakinat"
   },
-  "land": "autumn",
-  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}",
+  "land": "b_couple",
+  "cap_css": ".ln{font-size:34px}",
   "hook_big": true,
-  "hook_size": 80,
-  "hook_y": 470
+  "hook_size": 64,
+  "hook_y": 560,
+  "card": {
+    "x": 140,
+    "y": 340,
+    "w": 440,
+    "h": 440,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
 }

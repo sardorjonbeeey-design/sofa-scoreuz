@@ -55,6 +55,12 @@ def houses(col, wins="#F2B84B", rr=None):
     return s
 
 PRESETS = {
+ "b_mosque": dict(sky=[(0,"#0B1020"),(.45,"#1B2442"),(.8,"#33365B"),(.96,"#4B4769")], body=("moon",470,880,50,"#F6DFA6"),
+   hills=[(1070,16,"#242C4C",False),(1135,14,"#181E3A",False),(1195,10,"#10152B",False)], fg="mosque", fgcol="#0A0E1F", part="dust", partcol="#F6D58E", stars=150, starsy=1010),
+ "b_couple": dict(sky=[(0,"#0D1222"),(.5,"#212A49"),(.84,"#55485F"),(.97,"#A87F68")], body=("moon",520,830,44,"#F6DFA6"),
+   hills=[(1080,18,"#2A3050",False),(1140,14,"#1B2040",False),(1200,10,"#11152C",False)], fg="treepair", fgcol="#0A0E1F", part="fireflies", partcol="#FFD98A", stars=130, starsy=1010),
+ "b_houses": dict(sky=[(0,"#080D1B"),(.5,"#161F3B"),(.88,"#2B2E52")], body=("moon",250,800,38,"#F2E6C0"),
+   hills=[(1090,16,"#222A49",False),(1150,12,"#151A33",False)], fg="houses", fgcol="#0A0E1F", part="starfall", partcol="#FFF3D0", stars=190, starsy=1040, starrot=True),
  "sabr": dict(sky=[(0,"#2A1744"),(.45,"#A23D5A"),(.7,"#F08A4B"),(.88,"#FFC873")], body=("sun",360,880,95,"#FFE6A8"),
    hills=[(1010,22,"#8A3552",False),(1090,26,"#4C2250",False),(1170,20,"#24122E",False)], fg="palms", fgcol="#150A1C", part="dust", partcol="#FFD79A", birds=True),
  "yuk": dict(sky=[(0,"#16243F"),(.4,"#4C6C93"),(.7,"#C3D3E6"),(.9,"#FBE7D0")], body=("sun",470,700,70,"#FFF3DA"),
@@ -93,8 +99,10 @@ def build(name, dur, T, seed=1):
          '<linearGradient id="au" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5CFFB0" stop-opacity="0"/><stop offset=".5" stop-color="#5CFFB0" stop-opacity=".55"/><stop offset="1" stop-color="#7A6CFF" stop-opacity="0"/></linearGradient></defs>',
          '<rect width="720" height="1280" fill="url(#sk)"/>']
     nstar = P.get("stars", 0)
+    if P.get("starrot"): s.append(f'<g class="srot" style="transform-origin:640px 1120px">')
     for _ in range(nstar):
-        s.append(f'<circle class="tw" cx="{rr.uniform(8,712):.0f}" cy="{rr.uniform(8,820):.0f}" r="{rr.choice([1.1,1.6,2.2])}" fill="#F7F1DC" style="--p:{rr.uniform(1.6,4):.2f}s;--o:-{rr.uniform(0,6):.2f}s"/>')
+        s.append(f'<circle class="tw" cx="{rr.uniform(-60,780):.0f}" cy="{rr.uniform(8,P.get("starsy",820)):.0f}" r="{rr.choice([1.1,1.6,2.2])}" fill="#F7F1DC" style="--p:{rr.uniform(1.6,4):.2f}s;--o:-{rr.uniform(0,6):.2f}s"/>')
+    if P.get("starrot"): s.append('</g>')
     if P.get("aurora"):
         for k, (x, w) in enumerate([(60, 300), (260, 380), (150, 260)]):
             s.append(f'<g class="au" style="--p:{9+k*3}s;--o:-{k*2}s"><path d="M{x},120 Q{x+w*0.4:.0f},260 {x+w},120 L{x+w},720 Q{x+w*0.5:.0f},640 {x},720Z" fill="url(#au)"/></g>')
@@ -105,7 +113,7 @@ def build(name, dur, T, seed=1):
         else: s.append(f'<circle cx="{bx}" cy="{by}" r="{br}" fill="{bc}"/>')
         s.append('</g>')
     if kind != "none":
-        rays = "".join(f'<path d="M{bx},{by} L{bx+dx1},-200 L{bx+dx2},-200Z" fill="#FFF0C4" opacity=".13"/>' for dx1, dx2 in [(-700,-520),(-380,-250),(-90,60),(230,380),(520,720)])
+        rays = "".join(f'<path d="M{bx},{by} L{bx+dx1},-200 L{bx+dx2},-200Z" fill="#FFF0C4" opacity=".08"/>' for dx1, dx2 in [(-700,-520),(-380,-250),(-90,60),(230,380),(520,720)])
         s.append(f'<g class="rays" style="transform-origin:{bx}px {by}px">{rays}</g>')
     for k, (cy, cw, ch, p, o, op) in enumerate([(210,260,46,34,0,.22),(340,340,56,46,-18,.16),(120,220,38,28,-9,.2),(470,300,50,58,-33,.12)]):
         s.append(f'<g transform="translate(0,{cy})"><g class="cld" style="--p:{p}s;--o:{o}s"><ellipse cx="0" cy="0" rx="{cw/2}" ry="{ch/2}" fill="#fff" opacity="{op}"/><ellipse cx="{cw*0.22:.0f}" cy="-{ch*0.35:.0f}" rx="{cw*0.3:.0f}" ry="{ch*0.6:.0f}" fill="#fff" opacity="{op}"/><ellipse cx="-{cw*0.25:.0f}" cy="-{ch*0.2:.0f}" rx="{cw*0.26:.0f}" ry="{ch*0.5:.0f}" fill="#fff" opacity="{op}"/></g></g>')
@@ -181,9 +189,11 @@ def build(name, dur, T, seed=1):
     css = f"""
 .glow{{display:none}}
 .fb{{transform-origin:50% 86%;animation:dolly {dur}s linear both}}
-@keyframes dolly{{0%{{transform:scale(1.55) translateY(30px)}}{k1:.2f}%{{transform:scale(1.08) translateY(0)}}100%{{transform:scale(1.2) translateY(-18px)}}}}
+@keyframes dolly{{0%{{transform:scale(1.32) translateY(22px)}}{k1:.2f}%{{transform:scale(1.04) translateY(0)}}100%{{transform:scale(1.13) translateY(-12px)}}}}
+.srot{{animation:srt {dur}s linear both}}
+@keyframes srt{{from{{transform:rotate(0deg)}}to{{transform:rotate(-22deg)}}}}
 .cam2{{animation:drift 6s ease-in-out infinite alternate}}
-@keyframes drift{{from{{transform:translateX(-18px) rotate(-.55deg)}}to{{transform:translateX(18px) rotate(.55deg)}}}}
+@keyframes drift{{from{{transform:translateX(-9px) rotate(-.3deg)}}to{{transform:translateX(9px) rotate(.3deg)}}}}
 .rays{{animation:rayr 9s ease-in-out infinite alternate}}
 @keyframes rayr{{from{{transform:rotate(-5deg)}}to{{transform:rotate(7deg)}}}}
 .cld{{animation:cldm var(--p) linear infinite var(--o)}}

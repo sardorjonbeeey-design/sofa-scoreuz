@@ -350,6 +350,7 @@ def caption_html(i, c, hook=False):
         out.append('<div class="ln">' + " ".join(ws) + "</div>")
     return f'<div class="cap{" hk" if hook else ""}" style="--end:{max(c["end"]-0.28, c["start"]+.4):.2f}s">' + "".join(out) + "</div>"
 
+SAFE_L, SAFE_W = (spec["safe"]["left"], spec["safe"]["width"]) if spec.get("safe") else (0, 720)
 caps = "".join(caption_html(i, c, bool(spec.get("hook_big")) and i == 0) for i, c in enumerate(spec["captions"]))
 
 arabic = hd["arabic"]; hw = hd.get("arabic_highlight", "")
@@ -576,6 +577,19 @@ if spec.get("scene") == "land":
     scene = ""
     full, _lcss = _land.build(spec["land"], dur, spec["scene_t"])
     EXTRA_CSS += _lcss
+    if spec.get("card"):
+        cd = spec["card"]; cw, ch, cx, cy = cd["w"], cd["h"], cd["x"], cd["y"]; s0 = cd.get("s0", 1.36)
+        sc = max(cw / 720, ch / 1280); offx = (720 * sc - cw) / 2; offy = (1280 * sc - ch) * cd.get("fy", 1.0)
+        T0 = spec["captions"][0]["end"] if spec.get("hook_big") else 0
+        full = (f'<div id="card" style="left:{cx}px;top:{cy}px;width:{cw}px;height:{ch}px"><div id="cardin" style="transform:translate(-{offx:.1f}px,-{offy:.1f}px) scale({sc:.4f})">{full}</div></div>')
+        EXTRA_CSS += f"""
+#card{{position:absolute;overflow:hidden;border-radius:34px;border:3px solid #2A2E44;box-shadow:0 0 110px rgba(240,196,110,.30),0 18px 40px rgba(60,40,20,.22);transform-origin:50% 50%;transform:scale({s0});animation:cshr 1.0s cubic-bezier(.55,0,.2,1) both {max(T0-0.35,0.2):.2f}s;z-index:1}}
+#cardin{{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0}}
+@keyframes cshr{{from{{transform:scale({s0})}}to{{transform:scale(1)}}}}
+#head,#caps{{z-index:3}}
+.ar{{animation-delay:{T0+0.1:.2f}s!important}} .tr{{animation-delay:{T0+0.8:.2f}s!important}} .rf{{animation-delay:{T0+1.1:.2f}s!important}}
+.hk .ln{{color:#FFF6EA}} .hk .mk{{color:#1B2036}}
+"""
 EXTRA_CSS += spec.get("cap_css", "")
 if spec.get("no_header"):
     head_html = ""
@@ -639,7 +653,7 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .plant{{transform-origin:0 0;animation:sw 5s ease-in-out infinite alternate}}
 @keyframes sw{{from{{transform:translate(120px,{GY1+14}px) rotate(-2.5deg)}}to{{transform:translate(120px,{GY1+14}px) rotate(3deg)}}}}
 /* header */
-#head{{position:absolute;left:0;width:720px;top:{hd['y']-52}px;text-align:center}}
+#head{{position:absolute;left:{SAFE_L}px;width:{SAFE_W}px;top:{hd['y']-52}px;text-align:center}}
 .ar{{font-family:NN,'Noto Naskh Arabic',serif;font-weight:600;font-size:{hd.get('arabic_size',50)}px;line-height:1.5;direction:rtl;display:inline-block;
  animation:wr 1.9s cubic-bezier(.5,0,.2,1) both .5s}}
 @keyframes wr{{from{{clip-path:inset(-20% 0 -20% 100%)}}to{{clip-path:inset(-20% 0 -20% -2%)}}}}
@@ -651,7 +665,7 @@ html,body{{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-f
 .rf{{font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-top:12px;animation:up .9s ease-out both 2.7s}}
 @keyframes up{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:none}}}}
 /* captions */
-#caps{{position:absolute;left:0;width:720px;top:{spec['caption_y']-60}px}}
+#caps{{position:absolute;left:{SAFE_L}px;width:{SAFE_W}px;top:{spec['caption_y']-60}px}}
 .cap{{position:absolute;left:0;right:0;text-align:center;animation:out .28s ease-in both var(--end)}}
 @keyframes out{{to{{opacity:0;transform:translateY(-6px)}}}}
 .ln{{font-size:38px;font-weight:600;line-height:1.28;letter-spacing:-.005em}}

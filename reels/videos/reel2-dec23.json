@@ -3,7 +3,7 @@
   "scene": "land",
   "scene_t": 7.48,
   "duration": 22.68,
-  "caption_y": 1046,
+  "caption_y": 860,
   "illustration_box": [
     110,
     320,
@@ -11,28 +11,28 @@
     820
   ],
   "palette": {
-    "ink": "#FFF6EA",
-    "muted": "#EBDDE2",
-    "faint": "#CDBDCB",
-    "highlight": "rgba(255,196,96,.5)",
-    "gold": "#FFC878",
-    "bg": "#1C2433"
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
   },
   "header": {
+    "y": 255,
     "arabic": "رَبِّ اجْعَلْنِي مُقِيمَ الصَّلَاةِ وَمِن ذُرِّيَّتِي",
     "arabic_highlight": "مُقِيمَ",
     "translation": "«Ibrohim alayhissalom duosi»",
     "reference": "Ibrohim surasi · 14:40",
-    "arabic_size": 42,
+    "arabic_size": 34,
     "highlight_at": 9.5,
-    "translation_size": 22,
-    "y": 175
+    "translation_size": 22
   },
   "captions": [
     {
       "start": 0.0,
       "end": 3.68,
-      "text": "Alloh seni kuniga\nbesh marta\nchaqiradi.\nJavob berdingmi?",
+      "text": "Alloh seni\nkuniga besh\nmarta chaqiradi.\nJavob berdingmi?",
       "highlight": [
         "chaqiradi"
       ]
@@ -40,12 +40,12 @@
     {
       "start": 4.24,
       "end": 7.44,
-      "text": "Ibrohim alayhissalom, shunday duo qilgan:"
+      "text": "Ibrohim alayhissalom,\nshunday duo qilgan:"
     },
     {
       "start": 7.48,
       "end": 12.52,
-      "text": "«Rabbim, meni namozni toʻkis ado\netuvchi qil, zurriyotimni ham.»",
+      "text": "«Rabbim, meni namozni\ntoʻkis ado etuvchi qil,\nzurriyotimni ham.»",
       "highlight": [
         "namozni"
       ]
@@ -61,7 +61,7 @@
     {
       "start": 16.08,
       "end": 18.48,
-      "text": "Bu duoni oilangiz uchun ham qiling.",
+      "text": "Bu duoni oilangiz\nuchun ham qiling.",
       "highlight": [
         "oilangiz"
       ]
@@ -80,9 +80,21 @@
     "icons": true,
     "sub": "@18.sakinat"
   },
-  "land": "rain",
-  "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}",
+  "land": "b_mosque",
+  "cap_css": ".ln{font-size:34px}",
   "hook_big": true,
-  "hook_size": 76,
-  "hook_y": 470
+  "hook_size": 60,
+  "hook_y": 560,
+  "card": {
+    "x": 140,
+    "y": 340,
+    "w": 440,
+    "h": 440,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
 }

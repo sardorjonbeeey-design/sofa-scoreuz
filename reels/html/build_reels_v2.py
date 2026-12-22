@@ -12,14 +12,19 @@ for src, dst in ((f"{tid}.mp3", "voice.mp3"), ("timestamps.json", "timestamps.js
     if not os.path.exists(f"{ad}/{dst}") or os.path.getsize(f"{ad}/{dst}") < 100:
         subprocess.run(["curl", "-sf", "-o", f"{ad}/{dst}", f"{B}/{src}"], check=True)
 import land
-bg = land.PRESETS[D["preset"]]["sky"][0][1]
+bg = "#F1E4DA"
+import textwrap, math
+def rewrap(t, n=27):
+    f = " ".join(t.split()); k = max(1, math.ceil(len(f) / n)); w = math.ceil(len(f) / k) + 3
+    return "\n".join(textwrap.wrap(f, width=w, break_long_words=False))
 phr = []
-for t, hl in D["ph"]:
+for i, (t, hl) in enumerate(D["ph"]):
     f = " ".join(t.split())
+    if i > 0: t = rewrap(t)
     phr.append((t, f[:14], f[-14:], hl))
-hdr = {"arabic": D["ar"], "arabic_highlight": D["arhl"], "translation": D["tr"], "reference": D["ref"], "arabic_size": D["sz"]}
+hdr = {"y": 255, "arabic": D["ar"], "arabic_highlight": D["arhl"], "translation": D["tr"], "reference": D["ref"], "arabic_size": D["sz"]}
 make(vid, "land", bg, hdr, phr, verse_idx=D["vi"], scene_t_idx=D["vi"], scene_t_off=0.0, end="", hl_frac=0.4, end_icons=True,
-     extra={"land": D["preset"], "palette": dict(PAL, bg=bg, **b.PALS["light"]), "cap_css": ".ln{text-shadow:0 2px 14px rgba(0,0,0,.6)}", "hook_big": True, "hook_size": D.get("hs", 70), "hook_y": 470})
+     extra={"land": D["preset"], "cap_css": ".ln{font-size:34px}", "hook_big": True, "hook_size": D.get("hs", 70), "hook_y": 560, "caption_y": 860, "card": {"x": 140, "y": 340, "w": 440, "h": 440, "s0": 1.36, "fy": 1.0}, "safe": {"left": 65, "width": 520}})
 spec = json.load(open(f"{R}/videos/{vid}.json")); T = spec["duration"]
 subprocess.run(["python3", "build_html.py", vid], check=True, stdout=subprocess.DEVNULL, cwd=os.path.dirname(__file__))
 out = f"{R}/out/{vid}_1080.mp4"
