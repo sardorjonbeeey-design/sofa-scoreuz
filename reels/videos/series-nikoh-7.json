@@ -1,0 +1,117 @@
+{
+  "id": "series-nikoh-7",
+  "scene": "land",
+  "scene_t": 4.51,
+  "duration": 26.39,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 7/7",
+    "arabic": "وَالصُّلْحُ خَيْرٌ",
+    "arabic_highlight": "الصُّلْحُ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Niso surasi · 4:128",
+    "arabic_size": 46,
+    "highlight_at": 5.08,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.62,
+      "text": "Janjaldan keyin\nkim birinchi\nyarashadi?",
+      "highlight": [
+        "yarashadi?"
+      ]
+    },
+    {
+      "start": 2.69,
+      "end": 4.44,
+      "text": "Qurʼonda shunday deyilgan:"
+    },
+    {
+      "start": 4.51,
+      "end": 5.94,
+      "text": "«Sulh yaxshidir.»",
+      "highlight": [
+        "Sulh"
+      ]
+    },
+    {
+      "start": 6.11,
+      "end": 8.65,
+      "text": "Alloh er-xotinga\nyarashishni oʻrgatgan.",
+      "highlight": [
+        "yarashishni"
+      ]
+    },
+    {
+      "start": 8.73,
+      "end": 11.93,
+      "text": "Gʻurur emas — yarashuv\nqalbni tinchlantiradi.",
+      "highlight": [
+        "yarashuv"
+      ]
+    },
+    {
+      "start": 12.0,
+      "end": 14.62,
+      "text": "Kechirim — kuchli\ninsonning ishidir.",
+      "highlight": [
+        "Kechirim"
+      ]
+    },
+    {
+      "start": 14.76,
+      "end": 19.71,
+      "text": "Yaxshi er-xotin — janjal\nqilmaydiganlar emas, tez\nyarashadiganlardir.",
+      "highlight": [
+        "yarashadiganlardir."
+      ]
+    },
+    {
+      "start": 19.78,
+      "end": 23.56,
+      "text": "Birinchi boʻlib salom\nbering. Videoni\njuftingizga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.66,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_pines",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 58,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

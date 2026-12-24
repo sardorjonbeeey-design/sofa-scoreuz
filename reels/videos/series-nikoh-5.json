@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-5",
+  "scene": "land",
+  "scene_t": 5.13,
+  "duration": 26.88,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 5/7",
+    "arabic": "الدُّنْيَا مَتَاعٌ وَخَيْرُ مَتَاعِ الدُّنْيَا الْمَرْأَةُ الصَّالِحَةُ",
+    "arabic_highlight": "الصَّالِحَةُ",
+    "translation": "«Paygʻambarimiz alayhissalom aytdilar»",
+    "reference": "Hadis · Muslim",
+    "arabic_size": 31,
+    "highlight_at": 7.31,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.25,
+      "text": "Dunyodagi eng\nyaxshi boylik\nnima?",
+      "highlight": [
+        "boylik"
+      ]
+    },
+    {
+      "start": 2.84,
+      "end": 5.09,
+      "text": "Paygʻambarimiz\nalayhissalom aytdilar:"
+    },
+    {
+      "start": 5.13,
+      "end": 10.59,
+      "text": "«Dunyo — bir foyda. Dunyo\nfoydalarining eng yaxshisi\n— solih ayoldir.»",
+      "highlight": [
+        "solih"
+      ]
+    },
+    {
+      "start": 10.84,
+      "end": 14.36,
+      "text": "Pul ketadi. Mansab\nketadi. Tinch uy qoladi.",
+      "highlight": [
+        "qoladi."
+      ]
+    },
+    {
+      "start": 14.69,
+      "end": 16.95,
+      "text": "Solih juftingiz\nborligini unutmang.",
+      "highlight": [
+        "unutmang."
+      ]
+    },
+    {
+      "start": 17.09,
+      "end": 20.29,
+      "text": "Eng boy odam — yonida\ntinch qalb borlardir.",
+      "highlight": [
+        "tinch"
+      ]
+    },
+    {
+      "start": 20.33,
+      "end": 24.07,
+      "text": "Shu insonga yuboring:\n«Sen mening eng katta\nboylikimsan.»",
+      "highlight": [
+        "boylikimsan."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 24.17,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_reeds",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 58,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-2",
+  "scene": "land",
+  "scene_t": 6.17,
+  "duration": 24.85,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 2/7",
+    "arabic": "وَأَخَذْنَ مِنكُم مِّيثَاقًا غَلِيظًا",
+    "arabic_highlight": "مِّيثَاقًا",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Niso surasi · 4:21",
+    "arabic_size": 48,
+    "highlight_at": 7.73,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.31,
+      "text": "Nikoh kuni Alloh\noldida nima vaʼda\nberdingiz?",
+      "highlight": [
+        "vaʼda"
+      ]
+    },
+    {
+      "start": 3.62,
+      "end": 5.86,
+      "text": "Qurʼon nikohni\nshunday atagan:"
+    },
+    {
+      "start": 6.17,
+      "end": 10.07,
+      "text": "«Va juftlaringiz sizlardan\nmustahkam ahd olishgan.»",
+      "highlight": [
+        "mustahkam"
+      ]
+    },
+    {
+      "start": 10.25,
+      "end": 13.64,
+      "text": "Mustahkam ahd. Bu oddiy\nshartnoma emas.",
+      "highlight": [
+        "oddiy"
+      ]
+    },
+    {
+      "start": 13.88,
+      "end": 16.19,
+      "text": "Bu — Alloh guvoh\nboʻlgan vaʼda.",
+      "highlight": [
+        "guvoh"
+      ]
+    },
+    {
+      "start": 16.65,
+      "end": 19.12,
+      "text": "Qiyin kunda ham shu\nvaʼdani eslang.",
+      "highlight": [
+        "eslang."
+      ]
+    },
+    {
+      "start": 19.2,
+      "end": 22.05,
+      "text": "Ahdingizni eslatish uchun\njuftingizga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.15,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_sea",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 58,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-6",
+  "scene": "land",
+  "scene_t": 6.04,
+  "duration": 26.65,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 6/7",
+    "arabic": "لَا يَفْرَكْ مُؤْمِنٌ مُؤْمِنَةً إِنْ كَرِهَ مِنْهَا خُلُقًا رَضِيَ مِنْهَا آخَرَ",
+    "arabic_highlight": "خُلُقًا",
+    "translation": "«Paygʻambarimiz alayhissalom aytdilar»",
+    "reference": "Hadis · Muslim",
+    "arabic_size": 27,
+    "highlight_at": 8.78,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.49,
+      "text": "Juftingizning bitta\nkamchiligi uchun yomon\nkoʻrib qoldingizmi?",
+      "highlight": [
+        "kamchiligi"
+      ]
+    },
+    {
+      "start": 3.78,
+      "end": 5.78,
+      "text": "Paygʻambarimiz\nalayhissalom aytdilar:"
+    },
+    {
+      "start": 6.04,
+      "end": 12.9,
+      "text": "«Moʻmin erkak moʻmina ayolni\nyomon koʻrmasin. Agar bir\nxulqini yoqtirmasa, boshqa\nxulqini yoqtiradi.»",
+      "highlight": [
+        "xulqini"
+      ]
+    },
+    {
+      "start": 13.09,
+      "end": 16.44,
+      "text": "Mukammal inson yoʻq. Yaxshi\ntomonlariga qarang.",
+      "highlight": [
+        "Yaxshi"
+      ]
+    },
+    {
+      "start": 16.51,
+      "end": 19.27,
+      "text": "Kamchiligini emas,\nyaxshiligini eslang.",
+      "highlight": [
+        "yaxshiligini"
+      ]
+    },
+    {
+      "start": 19.35,
+      "end": 22.18,
+      "text": "Yaxshi tomonlari koʻp\nboʻladi, sabr qiling.",
+      "highlight": [
+        "sabr"
+      ]
+    },
+    {
+      "start": 22.22,
+      "end": 23.85,
+      "text": "Buni juftingizga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.95,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_wheat",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 54,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

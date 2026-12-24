@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-1",
+  "scene": "land",
+  "scene_t": 4.91,
+  "duration": 24.9,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 1/7",
+    "arabic": "هُنَّ لِبَاسٌ لَّكُمْ وَأَنتُمْ لِبَاسٌ لَّهُنَّ",
+    "arabic_highlight": "لِبَاسٌ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:187",
+    "arabic_size": 42,
+    "highlight_at": 7.06,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.09,
+      "text": "Juftingiz sizning\nlibosingiz ekanini\nbilarmidingiz?",
+      "highlight": [
+        "libosingiz"
+      ]
+    },
+    {
+      "start": 3.35,
+      "end": 4.87,
+      "text": "Qurʼonda shunday deyilgan:"
+    },
+    {
+      "start": 4.91,
+      "end": 10.28,
+      "text": "«Juftlaringiz sizlar uchun\nlibos, sizlar ham juftlaringiz\nuchun libosdirsizlar.»",
+      "highlight": [
+        "libos,"
+      ]
+    },
+    {
+      "start": 10.47,
+      "end": 14.36,
+      "text": "Libos himoya qiladi, ayblarni\nyopadi, issiq saqlaydi.",
+      "highlight": [
+        "himoya"
+      ]
+    },
+    {
+      "start": 14.62,
+      "end": 16.65,
+      "text": "Nikoh — shunday yaqinlik.",
+      "highlight": [
+        "yaqinlik."
+      ]
+    },
+    {
+      "start": 16.73,
+      "end": 20.36,
+      "text": "Bugun juftingizga rahmat\nayting. Sizni asragani uchun.",
+      "highlight": [
+        "rahmat"
+      ]
+    },
+    {
+      "start": 20.44,
+      "end": 22.11,
+      "text": "Buni juftingizga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.21,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_blossom",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 60,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

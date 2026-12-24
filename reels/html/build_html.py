@@ -610,7 +610,9 @@ elif spec.get("headers"):
                        f'<div class="ar2">{esc(h["arabic"])}</div><div class="tr2">{esc(h["translation"])}</div><div class="rf2">{esc(h["reference"])}</div></div>')
     head_html = "".join(parts_h)
 else:
-    head_html = f'<div id="head"><div class="ar">{arabic_html}</div><div class="tr">{esc(hd["translation"])}</div><div class="rf">{esc(hd["reference"])}</div></div>'
+    EXTRA_CSS += ".sr{display:table;margin-left:auto;margin-right:auto;font-size:15px;font-weight:700;letter-spacing:.16em;color:#8A6A12;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.45);padding:6px 15px;border-radius:30px;margin-bottom:10px;opacity:0;animation:srin .6s ease both .2s}@keyframes srin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}\n"
+    _sr = f'<div class="sr">{esc(hd["series"])}</div>' if hd.get("series") else ""
+    head_html = f'<div id="head">{_sr}<div class="ar">{arabic_html}</div><div class="tr">{esc(hd["translation"])}</div><div class="rf">{esc(hd["reference"])}</div></div>'
 box = spec["illustration_box"]; sx, sy, sw, sh = 60, 310, 600, 640   # scene placed like the PNG pipeline
 doc = f'''<!doctype html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:NN;src:url("../fonts/NotoNaskh-Regular.ttf")}}

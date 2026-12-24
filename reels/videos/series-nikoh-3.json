@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-3",
+  "scene": "land",
+  "scene_t": 6.91,
+  "duration": 24.85,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 3/7",
+    "arabic": "رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ",
+    "arabic_highlight": "بَيْتًا",
+    "translation": "«Osiya (Firavnning xotini) duosi»",
+    "reference": "Tahrim surasi · 66:11",
+    "arabic_size": 44,
+    "highlight_at": 8.7,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.38,
+      "text": "Zolim erining\nyonida ham jannat\nsoʻragan ayol kim?",
+      "highlight": [
+        "jannat"
+      ]
+    },
+    {
+      "start": 3.67,
+      "end": 6.83,
+      "text": "Firavnning xotini Osiya\nshunday duo qilgan:"
+    },
+    {
+      "start": 6.91,
+      "end": 11.39,
+      "text": "«Rabbim, Oʻz\nhuzuringda, jannatda\nmen uchun bir uy qur.»",
+      "highlight": [
+        "jannatda"
+      ]
+    },
+    {
+      "start": 11.61,
+      "end": 15.58,
+      "text": "Eri zolim edi. Lekin yuragi\nAllohga bogʻliq edi.",
+      "highlight": [
+        "yuragi"
+      ]
+    },
+    {
+      "start": 15.65,
+      "end": 17.19,
+      "text": "Sen yolgʻiz emassan.",
+      "highlight": [
+        "yolgʻiz"
+      ]
+    },
+    {
+      "start": 17.27,
+      "end": 19.62,
+      "text": "Alloh yuragingdagi\nogʻriqni biladi.",
+      "highlight": [
+        "ogʻriqni"
+      ]
+    },
+    {
+      "start": 19.69,
+      "end": 22.04,
+      "text": "Bu duoni charchagan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.14,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_palms",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 56,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "id": "series-nikoh-4",
+  "scene": "land",
+  "scene_t": 4.02,
+  "duration": 24.85,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "series": "NIKOH OYATLARI · 4/7",
+    "arabic": "وَلَهُنَّ مِثْلُ الَّذِي عَلَيْهِنَّ بِالْمَعْرُوفِ",
+    "arabic_highlight": "مِثْلُ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Baqara surasi · 2:228",
+    "arabic_size": 40,
+    "highlight_at": 6.32,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 1.56,
+      "text": "Er-xotinning\nhaqlari tengmi?",
+      "highlight": [
+        "tengmi?"
+      ]
+    },
+    {
+      "start": 2.1,
+      "end": 3.97,
+      "text": "Qurʼonda shunday deyilgan:"
+    },
+    {
+      "start": 4.02,
+      "end": 9.78,
+      "text": "«Ayollarning ham maʼruf\nbilan haqlari bor —\nerkaklarning haqlari\nqancha boʻlsa, shuncha.»",
+      "highlight": [
+        "haqlari"
+      ]
+    },
+    {
+      "start": 10.05,
+      "end": 12.15,
+      "text": "Haq faqat bir tomonga emas.",
+      "highlight": [
+        "bir"
+      ]
+    },
+    {
+      "start": 12.38,
+      "end": 15.03,
+      "text": "Mehr bilan berilgan\nhaq — savobdir.",
+      "highlight": [
+        "savobdir."
+      ]
+    },
+    {
+      "start": 15.27,
+      "end": 19.16,
+      "text": "Ikkingiz ham bir-biringizga\nqarzdorsiz — mehr bilan.",
+      "highlight": [
+        "mehr"
+      ]
+    },
+    {
+      "start": 19.24,
+      "end": 22.04,
+      "text": "Erkingizga yoki\nxotiningizga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.14,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_bench",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 58,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
