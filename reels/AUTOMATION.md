@@ -1,13 +1,11 @@
 # Sakinat (@18.sakinat) — daily automation runbook
 
-FIVE scheduled tasks (Asia/Tashkent):
-- "Sakinat story 1/2/3": 13:23, 14:53, 16:23. Each posts ONE of today's stories at 13:30, 15:00, 16:30 (1.5 h gap):
-  upload `story-<mon><dd>-<n>.jpg` (repo or Drive) with `instagram_upload_image`, then `instagram_create_story`.
-- "Sakinat daily" (reel poster): 20:17. NO analytics, NO building. Pull the branch, wait until 20:30, post today's prebuilt reel
-  (`reel-<mon><dd>.mp4` + `caption-reel-<mon><dd>.txt`) with `instagram_upload_video` + `instagram_create_video_post`.
-  Skip if today's reel is already on Instagram. If the file is missing, report it.
-- "Sakinat night": 23:43. Calls Windsor ONCE (Step 1), then builds what is missing so Drive/repo hold tomorrow + 3 days ahead
-  (reel + 3 stories each), uploads to Drive, commits and pushes (Steps 2 and 4).
+FOUR scheduled tasks (Asia/Tashkent):
+- "Sakinat story 1/2/3": run 12:53, 14:23, 15:53. Each posts ONE of today's stories at 13:00, 14:30, 16:00 (1.5 h gap):
+  upload `story-<mon><dd>-<n>.jpg` (repo or Drive) with `instagram_upload_image`, then `instagram_create_story`. NO Windsor analytics.
+- "Sakinat reel": runs 19:47. Calls Windsor ONCE (Step 1) for analytics, builds today's reel + caption (Step 2), builds TOMORROW's
+  3 stories (no analytics needed), posts the reel at 20:30 (Step 3), uploads to Drive, commits and pushes (Step 4).
+  If Poyo credits < 12 or the build fails, post the prebuilt reel for today's date from the stock instead.
 
 Drive folder `Sakinat Dec 14-25 posts` (id `1tkVAFTA7S-CF7OeLtXzqUyrnsGQAD0_X`). Naming: `reel-<mon><dd>.mp4`,
 `story-<mon><dd>-<1..3>.jpg`, `caption-reel-<mon><dd>.txt`. Branch: `claude/uzbek-islamic-reels-s0wfuq` (never another branch,
@@ -47,8 +45,8 @@ posting time (and say so in the report). Do not repeat a verse posted in the las
 - Check a couple of frames (hook at 0s, header not overlapped, text inside safe area) before uploading.
 
 ## Step 3 — post the reel at 20:30 Tashkent
-Never post if today's reel is already on Instagram (check Windsor `media_caption` for today's hook; Muse AI may also be posting from Drive).
-Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel and each story:
+Never post if today's reel is already on Instagram (check Windsor `media_caption`; Muse AI may also be posting from Drive).
+Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel (stories are posted by the story tasks):
 1. `mcp__Windsor_ai_for_Social_Media__instagram_upload_video` (account id above) returns a curl command with a one-use upload link;
    run it with `curl -F 'file=@<path>' '<link>'` (needs host `mcp.windsor.ai`; stories use `instagram_upload_image`). Read the returned public URL.
 2. Reel: `instagram_create_video_post` (account id, `video_url`, `caption` = caption file text, `share_to_feed` true). Not a trial.
