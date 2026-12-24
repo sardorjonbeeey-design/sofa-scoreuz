@@ -1,0 +1,105 @@
+{
+  "id": "daily-dec24-jannat",
+  "scene": "land",
+  "scene_t": 5.67,
+  "duration": 26.6,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "جَنَّاتُ عَدْنٍ يَدْخُلُونَهَا وَمَن صَلَحَ مِنْ آبَائِهِمْ وَأَزْوَاجِهِمْ وَذُرِّيَّاتِهِمْ",
+    "arabic_highlight": "وَأَزْوَاجِهِمْ",
+    "translation": "«Alloh taolo vaʼda qilgan»",
+    "reference": "Raʼd surasi · 13:23",
+    "arabic_size": 33,
+    "highlight_at": 8.38,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.78,
+      "text": "Bu dunyodagi sevgi\njannatgacha davom\netishi mumkinmi?",
+      "highlight": [
+        "jannatgacha"
+      ]
+    },
+    {
+      "start": 3.85,
+      "end": 5.6,
+      "text": "Alloh taolo vaʼda qilgan:"
+    },
+    {
+      "start": 5.67,
+      "end": 12.44,
+      "text": "«Adn jannatlariga kiradilar.\nOta-bobolaridan, juftlaridan\nva zurriyotlaridan solih\nboʻlganlar ham.»",
+      "highlight": [
+        "juftlaridan"
+      ]
+    },
+    {
+      "start": 12.73,
+      "end": 17.31,
+      "text": "Solih amal bilan sevgi bu\ndunyoda ham, jannatda ham\ndavom etadi.",
+      "highlight": [
+        "sevgi"
+      ]
+    },
+    {
+      "start": 17.38,
+      "end": 18.98,
+      "text": "Bugun juftingizga ayting:"
+    },
+    {
+      "start": 19.02,
+      "end": 21.79,
+      "text": "«Sen bilan jannatda ham birga\nboʻlishni xohlayman.»",
+      "highlight": [
+        "jannatda"
+      ]
+    },
+    {
+      "start": 21.96,
+      "end": 23.78,
+      "text": "Videoni\njuftingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.88,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_bench",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 56,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
