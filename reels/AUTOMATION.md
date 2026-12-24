@@ -1,41 +1,60 @@
-# Sakinat (@18.sakinat) — daily reel automation runbook
+# Sakinat (@18.sakinat) — daily automation runbook
 
-Goal: keep Google Drive folder `Sakinat Dec 14-25 posts` (id `1tkVAFTA7S-CF7OeLtXzqUyrnsGQAD0_X`) stocked with finished posts for at
-least the next 3 days. Muse AI posts from that folder. Nothing is sent in chat unless the user asks.
-Branch: `claude/uzbek-islamic-reels-s0wfuq` (commit + push everything, never another branch, never a PR).
-Commit messages end with:
+ONE scheduled task ("Sakinat daily") runs every day at 20:17 Asia/Tashkent. Each run does, in order:
+1. Read analytics ONCE (Windsor).
+2. Make sure today's reel + 3 stories exist (build if missing) and the Drive folder holds the next 3 days.
+3. Post today's reel and 3 stories to Instagram at 20:30 Tashkent (15:30 UTC).
+4. Upload new files to Drive, commit and push.
+
+Drive folder `Sakinat Dec 14-25 posts` (id `1tkVAFTA7S-CF7OeLtXzqUyrnsGQAD0_X`). Naming: `reel-<mon><dd>.mp4`,
+`story-<mon><dd>-<1..3>.jpg`, `caption-reel-<mon><dd>.txt`. Branch: `claude/uzbek-islamic-reels-s0wfuq` (never another branch,
+never a PR). Commits end with:
 `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` and `Claude-Session: https://claude.ai/code/session_017oAb5Hx4CNq1e6L77RR7Lz`
 
 ## Private context (never put in content)
-The page goal is follower growth; the store/goal is private. Never ask for follows, never write "follow", "obuna bo'ling",
-missions or challenges. Growth comes from shares: every reel ends with a specific "send this to <person>" line.
+Goal is follower growth; the store/goal is private. Never ask for follows ("follow", "obuna bo'ling"), no missions/challenges.
+Growth comes from shares: every reel ends with a specific "send this to <person>" line.
 
-## Daily steps
-1. `git fetch origin claude/uzbek-islamic-reels-s0wfuq && git checkout` it; `git pull`. Check `ffmpeg`, `node`, Playwright exist
-   (if not, tell the user and stop).
-2. List the Drive folder (`search_files` with `parentId = '<folder id>'`). Find reels named `reel-<mon><dd>.mp4`.
-   Today's UTC date + the next 3 days must all have a reel. Build only what is missing (usually one day).
-   Already stocked: Dec 14-25 (reel-decNN), series "Nikoh oyatlari" Dec 26 - Jan 1 (reel-dec26..reel-jan01).
-3. Analytics (Windsor `Windsor_ai_for_Social_Media`, connector `instagram`, account `18.sakinat`, `date_preset: last_30d`;
-   fields: date, timestamp, media_product_type, media_caption, media_views, media_reach, media_like_count, media_comments_count,
-   media_shares, media_saved, media_reel_skip_rate, media_reel_avg_watch_time. Do NOT request `media_reposts`).
-   Read what worked in the last 7 days (low skip rate, shares per 1000 views). Use it to choose today's topic.
-4. Topic rules: love / spouse / family / friends / parents content that people send to someone (shares per 1000 views was best:
-   jannat+love 58, spouse duʼo 57, friend duʼo 56). Plain-verse posts do worst. Hook = a strong emotional question in the first
-   spoken line. Last line = "send to <specific person>". Do not repeat a verse posted in the last 30 days
-   (check captions in the Windsor data). Verses/hadith only from sources you are sure of; flag memory-based wording to the user.
-5. TTS: Poyo `elevenlabs-v4-tts`, voice `Matilda`, stability 0.45, similarity_boost 0.85, language_code `uz`, timestamps true.
-   Uzbek apostrophes: ʻ (U+02BB) in oʻ/gʻ, ʼ (U+02BC) in vaʼda/Qurʼon. Avoid word-initial "U"/"x" words (uni, unga, ular, uning, xotin..)
-   because pronunciation was wrong; "uchun" is fine. 40-46 words total (voice about 20-22s). Check `poyo_account` credits first;
-   each voice costs about 5 credits. If credits < 12, stop and tell the user.
-6. Write a spec JSON (see `reels/html/build_daily.py` docstring; copy `reels/html/batch_series.py` entries as examples), then:
-   `cd reels/html && python3 build_daily.py spec.json` after downloading nothing by hand (the script downloads the voice by job id).
-   Scenes: land.py presets `b_mosque b_couple b_houses b_blossom b_sea b_palms b_bench b_reeds b_wheat b_pines`; rotate to the
-   one used longest ago (record it in `reels/html/used_presets.json`). Output: `reels/schedule/daily/reel-<mon><dd>.mp4` + caption.
-7. Check a few frames (hook at 0s, header not overlapped by card, text inside the iPhone safe zone, end card) before uploading.
-8. Upload to Drive: `create_file` with `base64Content: "sha256:<hex>:<abs path>"`, `contentMimeType: video/mp4`,
-   `disableConversionToGoogleType: true`, `parentId: <folder>`. Max about 7 MB (the build re-encodes to about 2-4 MB).
-   Caption: `textContent`, mime `text/plain`, file name `caption-reel-<mon><dd>.txt`. Name the reel `reel-<mon><dd>.mp4`.
-   Never replace a file in place (update_file changes metadata only): rename old ones to `old-...` instead.
-9. Commit + push. Reply to the user only in the strict format: Status / Branch / Commit / Changes / Verification.
-   Always say: voice not heard, verse wording and Arabic from memory must be checked against a trusted translation and a mushaf.
+## Already stocked
+Reels Dec 14-25 (reel-decNN) and series "Nikoh oyatlari" Dec 26 - Jan 1 (reel-dec26..reel-jan01 + 3 stories/day).
+Prebuilt files are in the repo: Dec 14-22 `reels/schedule/reel-decNN.mp4` (+ `caption-reel-decNN.txt`, `story-decNN-n.jpg`),
+Dec 23-25 `reels/schedule/v2/reel-decNN.mp4` (captions `reels/schedule/v2-caption-reel-decNN.txt`), series `reels/schedule/series/`
+and `reels/schedule/series-stories/`. Daily builds go to `reels/schedule/daily/` and `reels/schedule/daily-stories/`.
+
+## Step 1 — analytics (once per run)
+Windsor `Windsor_ai_for_Social_Media`, connector `instagram`, account `18.sakinat` (id 17841409449482060), `date_preset: last_30d`.
+Fields: date, timestamp, media_product_type, media_caption, media_views, media_reach, media_like_count, media_comments_count,
+media_shares, media_saved, media_reel_skip_rate, media_reel_avg_watch_time (never `media_reposts`). Use it to (a) pick topic/format
+(love/spouse/family/friends content sent to someone does best; framed cream look has lower skip rate than full-screen) and (b) check the
+posting hour: best known slot is 20:00-21:00 Tashkent; if data from >=2 weeks of fixed-time posts clearly favours another hour, move the
+posting time (and say so in the report). Do not repeat a verse posted in the last 30 days.
+
+## Step 2 — build what's missing (today + next 3 days)
+- Reel: write a spec JSON (see `reels/html/build_daily.py` docstring, examples in `reels/html/batch_series.py`). TTS = Poyo
+  `elevenlabs-v4-tts`, voice `Matilda`, stability 0.45, similarity_boost 0.85, language_code `uz`, timestamps true; submit with
+  `poyo_submit_job`, wait, then `python3 build_daily.py spec.json` (it downloads audio by job id, rebuilds, renders, re-encodes < 5 MB).
+  Check `poyo_account` first: if credits < 12 do NOT build, reuse the stock and report it. Each voice costs about 5 credits.
+  Uzbek apostrophes: oʻ/gʻ use ʻ (U+02BB), vaʼda/Qurʼon use ʼ (U+02BC). Avoid word-initial "u"/"x" words (uni, unga, ular, uning, xotin);
+  "uchun" is fine. 40-46 words, hook = strong emotional question (on screen at 0s), last line = "send to <specific person>".
+  Scenes: rotate `land.py` presets `b_mosque b_couple b_houses b_blossom b_sea b_palms b_bench b_reeds b_wheat b_pines`;
+  never repeat the previous day's preset. Look: cream background + rounded night card (brand), safe for iPhone 16 Instagram UI.
+- Stories (3 per day): `reels/html/story.py` + `story_shot.js` (see how the series stories were made: layouts `quote`, `question`, `duo`
+  with a brand preset each, rendered 1080x1920 jpg). Morning verse, engagement question, evening duʼo.
+- Caption: caption text + 5 hashtags, same style as `reels/schedule/series/caption-reel-*.txt`.
+- Check a couple of frames (hook at 0s, header not overlapped, text inside safe area) before uploading.
+
+## Step 3 — post at 20:30 Tashkent
+Never post if today's reel is already on Instagram (check Windsor `media_caption` for today's hook; Muse AI may also be posting from Drive).
+Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel and each story:
+1. `mcp__Windsor_ai_for_Social_Media__instagram_upload_video` (account id above) returns a curl command with a one-use upload link;
+   run it with `curl -F 'file=@<path>' '<link>'` (needs host `mcp.windsor.ai`; stories use `instagram_upload_image`). Read the returned public URL.
+2. Reel: `instagram_create_video_post` (account id, `video_url`, `caption` = caption file text, `share_to_feed` true). Not a trial.
+3. Stories: `instagram_create_story` with the image URLs, one by one.
+Instagram publishes immediately; the API cannot schedule. If posting fails (host blocked, rate limit), say so in the report; the files are in Drive for Muse AI.
+
+## Step 4 — Drive + git
+Upload new files to Drive: `create_file` with `base64Content: "sha256:<hex>:<abs path>"` (compute the hash with sha256sum and copy it EXACTLY,
+never type it from memory), `contentMimeType`, `disableConversionToGoogleType: true`, `parentId: <folder>`; files under about 7 MB.
+Captions as `textContent`, mime `text/plain`. Never replace in place (update_file only renames): rename the old one to `old-...` instead.
+Commit + push. Reply ONLY in the user's strict format: Status / Branch / Commit / Changes / Verification, and always say the voice was
+not heard and verse/hadith wording and Arabic are from memory and must be checked.
