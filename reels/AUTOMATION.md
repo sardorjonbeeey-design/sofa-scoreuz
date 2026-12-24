@@ -1,9 +1,12 @@
 # Sakinat (@18.sakinat) — daily automation runbook
 
-ONE scheduled task ("Sakinat daily") runs every day at 20:17 Asia/Tashkent. Each run does, in order:
+THREE-PART schedule (Asia/Tashkent):
+- Three tasks "Sakinat story 1/2/3" run at 13:23, 14:53 and 16:23. Each posts ONE of today's stories at 13:30, 15:00 and 16:30 (1.5 h gap):
+  upload `story-<mon><dd>-<n>.jpg` (repo or Drive) with `instagram_upload_image`, then `instagram_create_story`. If the file is missing, build it with story.py first.
+- "Sakinat daily" runs at 20:17. Each run does, in order:
 1. Read analytics ONCE (Windsor).
 2. Make sure today's reel + 3 stories exist (build if missing) and the Drive folder holds the next 3 days.
-3. Post today's reel and 3 stories to Instagram at 20:30 Tashkent (15:30 UTC).
+3. Post today's reel to Instagram at 20:30 Tashkent (15:30 UTC). Also build TOMORROW's reel + 3 stories so the story tasks always find them.
 4. Upload new files to Drive, commit and push.
 
 Drive folder `Sakinat Dec 14-25 posts` (id `1tkVAFTA7S-CF7OeLtXzqUyrnsGQAD0_X`). Naming: `reel-<mon><dd>.mp4`,
@@ -43,13 +46,13 @@ posting time (and say so in the report). Do not repeat a verse posted in the las
 - Caption: caption text + 5 hashtags, same style as `reels/schedule/series/caption-reel-*.txt`.
 - Check a couple of frames (hook at 0s, header not overlapped, text inside safe area) before uploading.
 
-## Step 3 — post at 20:30 Tashkent
+## Step 3 — post the reel at 20:30 Tashkent
 Never post if today's reel is already on Instagram (check Windsor `media_caption` for today's hook; Muse AI may also be posting from Drive).
 Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel and each story:
 1. `mcp__Windsor_ai_for_Social_Media__instagram_upload_video` (account id above) returns a curl command with a one-use upload link;
    run it with `curl -F 'file=@<path>' '<link>'` (needs host `mcp.windsor.ai`; stories use `instagram_upload_image`). Read the returned public URL.
 2. Reel: `instagram_create_video_post` (account id, `video_url`, `caption` = caption file text, `share_to_feed` true). Not a trial.
-3. Stories: `instagram_create_story`, one by one, spaced out: story 1 at 20:35, story 2 at 21:00, story 3 at 21:25 Tashkent (sleep between them).
+3. Stories are posted by the three separate story tasks above (not here).
 Instagram publishes immediately; the API cannot schedule. If posting fails (host blocked, rate limit), say so in the report; the files are in Drive for Muse AI.
 
 ## Step 4 — Drive + git
