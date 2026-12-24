@@ -49,7 +49,7 @@ Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel and each 
 1. `mcp__Windsor_ai_for_Social_Media__instagram_upload_video` (account id above) returns a curl command with a one-use upload link;
    run it with `curl -F 'file=@<path>' '<link>'` (needs host `mcp.windsor.ai`; stories use `instagram_upload_image`). Read the returned public URL.
 2. Reel: `instagram_create_video_post` (account id, `video_url`, `caption` = caption file text, `share_to_feed` true). Not a trial.
-3. Stories: `instagram_create_story` with the image URLs, one by one.
+3. Stories: `instagram_create_story`, one by one, spaced out: story 1 at 20:35, story 2 at 21:00, story 3 at 21:25 Tashkent (sleep between them).
 Instagram publishes immediately; the API cannot schedule. If posting fails (host blocked, rate limit), say so in the report; the files are in Drive for Muse AI.
 
 ## Step 4 — Drive + git
