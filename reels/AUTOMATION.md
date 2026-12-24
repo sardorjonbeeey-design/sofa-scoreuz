@@ -1,13 +1,13 @@
 # Sakinat (@18.sakinat) — daily automation runbook
 
-THREE-PART schedule (Asia/Tashkent):
-- Three tasks "Sakinat story 1/2/3" run at 13:23, 14:53 and 16:23. Each posts ONE of today's stories at 13:30, 15:00 and 16:30 (1.5 h gap):
-  upload `story-<mon><dd>-<n>.jpg` (repo or Drive) with `instagram_upload_image`, then `instagram_create_story`. If the file is missing, build it with story.py first.
-- "Sakinat daily" runs at 20:17. Each run does, in order:
-1. Read analytics ONCE (Windsor).
-2. Make sure today's reel + 3 stories exist (build if missing) and the Drive folder holds the next 3 days.
-3. Post today's reel to Instagram at 20:30 Tashkent (15:30 UTC). Also build TOMORROW's reel + 3 stories so the story tasks always find them.
-4. Upload new files to Drive, commit and push.
+FIVE scheduled tasks (Asia/Tashkent):
+- "Sakinat story 1/2/3": 13:23, 14:53, 16:23. Each posts ONE of today's stories at 13:30, 15:00, 16:30 (1.5 h gap):
+  upload `story-<mon><dd>-<n>.jpg` (repo or Drive) with `instagram_upload_image`, then `instagram_create_story`.
+- "Sakinat daily" (reel poster): 20:17. NO analytics, NO building. Pull the branch, wait until 20:30, post today's prebuilt reel
+  (`reel-<mon><dd>.mp4` + `caption-reel-<mon><dd>.txt`) with `instagram_upload_video` + `instagram_create_video_post`.
+  Skip if today's reel is already on Instagram. If the file is missing, report it.
+- "Sakinat night": 23:43. Calls Windsor ONCE (Step 1), then builds what is missing so Drive/repo hold tomorrow + 3 days ahead
+  (reel + 3 stories each), uploads to Drive, commits and pushes (Steps 2 and 4).
 
 Drive folder `Sakinat Dec 14-25 posts` (id `1tkVAFTA7S-CF7OeLtXzqUyrnsGQAD0_X`). Naming: `reel-<mon><dd>.mp4`,
 `story-<mon><dd>-<1..3>.jpg`, `caption-reel-<mon><dd>.txt`. Branch: `claude/uzbek-islamic-reels-s0wfuq` (never another branch,
