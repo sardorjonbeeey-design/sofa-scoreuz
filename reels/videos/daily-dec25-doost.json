@@ -1,0 +1,97 @@
+{
+  "id": "daily-dec25-doost",
+  "scene": "land",
+  "scene_t": 6.67,
+  "duration": 23.57,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "arabic_highlight": "لِأَخِيهِ",
+    "translation": "«Paygʻambarimiz alayhissalom aytdilar»",
+    "reference": "Hadis · Buxoriy, Muslim",
+    "arabic_size": 40,
+    "highlight_at": 9.54,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.16,
+      "text": "Doʻstingizga ham oʻzingiz\nuchun yoqtirgan narsani\nyoqtirasizmi?",
+      "highlight": [
+        "yoqtirasizmi?"
+      ]
+    },
+    {
+      "start": 4.24,
+      "end": 6.64,
+      "text": "Paygʻambarimiz\nalayhissalom aytdilar:"
+    },
+    {
+      "start": 6.67,
+      "end": 13.84,
+      "text": "«Sizlardan biringiz oʻziga\nyoqqan narsani birodariga\nham yoqtirmaguncha, imon\nkeltirgan boʻlmaydi.»",
+      "highlight": [
+        "birodariga"
+      ]
+    },
+    {
+      "start": 13.88,
+      "end": 15.76,
+      "text": "Hozir doʻstingizga yozing:"
+    },
+    {
+      "start": 15.84,
+      "end": 18.45,
+      "text": "«Sen yaxshi boʻlsang,\nmen xursandman.»",
+      "highlight": [
+        "xursandman."
+      ]
+    },
+    {
+      "start": 18.64,
+      "end": 20.8,
+      "text": "Videoni shu\ndoʻstingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 20.9,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_sea",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 54,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
