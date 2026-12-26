@@ -66,3 +66,19 @@ not heard and verse/hadith wording and Arabic are from memory and must be checke
 - Hook must read as a clear, grammatical question a native speaker would say. Re-read every spoken line aloud-in-mind before TTS.
 - Hadith/ayah wording follows standard published Uzbek translations as closely as remembered; mark anything uncertain to the user.
 - Example of the standard form: "Sizlardan biringiz oʻzi uchun yaxshi koʻrgan narsani birodari uchun ham yaxshi koʻrmaguncha, iymon keltirgan boʻlmaydi."
+
+## WORDING CHECK (mandatory, every day, BEFORE building or posting a reel; user rule from Dec 26: "Words are very important")
+1. Take every spoken/on-screen line: hook, verse/hadith translation, closing line, caption. For each verse/hadith, look up the standard Uzbek translation with
+   `firecrawl_search` (sources ["web"], lane "instant"; plain queries without quote marks work best, e.g. "Niso surasi 21-oyat o'zbekcha tarjima").
+   Good sources: quran.com/<surah>/<ayah>/translations/uz, islom.uz, quronvasunnat.uz, muslim.uz, hadeethenc.com. Cross-check hadith numbers (Buxoriy/Muslim).
+2. Our wording must match the standard translation in meaning. Do not turn "similar/corresponding" into "equal", do not add claims the text does not make, keep
+   "yaxshi koʻrmoq/xohlamoq/rozi boʻlmoq" (never "yoqtirmoq"), do not mix "sen"/"siz".
+3. If prebuilt stock fails the check, fix the text and REBUILD the voice (Poyo has plenty of credits) before posting. Never post unchecked wording.
+4. In the final report list what you checked and the source.
+Known fixes for the stock series (checked Dec 26, apply when that day comes):
+- Part 2 (Niso 4:21, dec27): standard = "…ular sizdan mustahkam ahdu paymon olganlar-ku" (rhetorical, about not taking back the mahr). Use that; drop "Alloh guvoh boʻlgan vaʼda".
+- Part 4 (Baqara 2:228, dec29): standard = "Ularning burchlari muqobilida maʼruf ila haqlari ham bordir. Erkaklarga ulardan ustun daraja bordir." Hook must NOT say "tengmi"
+  (use e.g. "Ayolning ham erda haqqi bormi?"); verse: "Ularning burchlari muqobilida maʼruf ila haqlari ham bordir."
+- Part 6 (Muslim 1469, dec31): standard = "Moʻmin erkak moʻmina ayolni yomon koʻrmasin. Agar uning bir xulqini yoqtirmasa, boshqa bir xulqidan rozi boʻladi."
+  Our stock says "boshqa xulqini yoqtiradi" - wrong, change to "boshqa bir xulqidan rozi boʻladi".
+- Part 3 (Tahrim 66:11) and part 5 (Muslim 1467 "Dunyo bir matohdir. Dunyo matohining eng yaxshisi soliha ayoldir") match sources; keep "soliha ayol".
