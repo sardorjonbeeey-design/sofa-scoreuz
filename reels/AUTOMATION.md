@@ -59,3 +59,10 @@ never type it from memory), `contentMimeType`, `disableConversionToGoogleType: t
 Captions as `textContent`, mime `text/plain`. Never replace in place (update_file only renames): rename the old one to `old-...` instead.
 Commit + push. Reply ONLY in the user's strict format: Status / Branch / Commit / Changes / Verification, and always say the voice was
 not heard and verse/hadith wording and Arabic are from memory and must be checked.
+
+## Uzbek wording quality (very important - the user deletes posts with clumsy wording)
+- Write natural, idiomatic Uzbek, never a word-for-word translation. Use "yaxshi koʻrmoq" (not "yoqtirmoq") for love/like, use matching forms
+  ("sen ... -ing", "siz ... -ingiz"; never mix them), "uchun" constructions as in standard Uzbek translations of Qurʼon/hadith.
+- Hook must read as a clear, grammatical question a native speaker would say. Re-read every spoken line aloud-in-mind before TTS.
+- Hadith/ayah wording follows standard published Uzbek translations as closely as remembered; mark anything uncertain to the user.
+- Example of the standard form: "Sizlardan biringiz oʻzi uchun yaxshi koʻrgan narsani birodari uchun ham yaxshi koʻrmaguncha, iymon keltirgan boʻlmaydi."

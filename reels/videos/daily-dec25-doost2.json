@@ -1,0 +1,97 @@
+{
+  "id": "daily-dec25-doost2",
+  "scene": "land",
+  "scene_t": 6.99,
+  "duration": 24.85,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ",
+    "arabic_highlight": "لِأَخِيهِ",
+    "translation": "«Paygʻambarimiz alayhissalom aytdilar»",
+    "reference": "Hadis · Buxoriy, Muslim",
+    "arabic_size": 40,
+    "highlight_at": 10.22,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 4.26,
+      "text": "Oʻzingiz uchun yaxshi\nkoʻrgan narsani doʻstingiz\nuchun ham yaxshi koʻrasizmi?",
+      "highlight": [
+        "yaxshi"
+      ]
+    },
+    {
+      "start": 4.53,
+      "end": 6.72,
+      "text": "Paygʻambarimiz\nalayhissalom aytdilar:"
+    },
+    {
+      "start": 6.99,
+      "end": 15.06,
+      "text": "«Sizlardan biringiz oʻzi\nuchun yaxshi koʻrgan narsani\nbirodari uchun ham yaxshi\nkoʻrmaguncha, iymon\nkeltirgan boʻlmaydi.»",
+      "highlight": [
+        "birodari"
+      ]
+    },
+    {
+      "start": 15.1,
+      "end": 16.44,
+      "text": "Hozir doʻstingizga yozing:"
+    },
+    {
+      "start": 16.9,
+      "end": 19.82,
+      "text": "«Sening xursandchiliging —\nmening xursandchiligim.»",
+      "highlight": [
+        "xursandchiligim."
+      ]
+    },
+    {
+      "start": 19.9,
+      "end": 22.05,
+      "text": "Videoni shu\ndoʻstingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 22.15,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_sea",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 52,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
