@@ -82,3 +82,11 @@ Known fixes for the stock series (checked Dec 26, apply when that day comes):
 - Part 6 (Muslim 1469, dec31): standard = "Moʻmin erkak moʻmina ayolni yomon koʻrmasin. Agar uning bir xulqini yoqtirmasa, boshqa bir xulqidan rozi boʻladi."
   Our stock says "boshqa xulqini yoqtiradi" - wrong, change to "boshqa bir xulqidan rozi boʻladi".
 - Part 3 (Tahrim 66:11) and part 5 (Muslim 1467 "Dunyo bir matohdir. Dunyo matohining eng yaxshisi soliha ayoldir") match sources; keep "soliha ayol".
+
+## STOP-SHIP RULES (legal safety: wrong or misleading religious wording can cause real problems for the page owner)
+- If a verse/hadith cannot be verified against a standard Uzbek translation (search fails, sources disagree, wording unclear), DO NOT POST that reel. Report it,
+  and post nothing rather than unchecked text. Optionally swap in a reel whose wording was already verified.
+- Only state what the text itself says. No invented rulings, no "this means you must/will…", no added claims in the hook or caption beyond the verse/hadith
+  (a personal application like "send this to your partner" is fine; claims about what Islam obliges or promises are not).
+- Always give a precise source in the caption (surah:ayah, or hadith collection + number when verified). Never attribute a hadith to a narrator/collection unless verified.
+- Stories follow the same rules.
