@@ -45,7 +45,7 @@ posting time (and say so in the report). Do not repeat a verse posted in the las
 - Check a couple of frames (hook at 0s, header not overlapped, text inside safe area) before uploading.
 
 ## Step 3 — post the reel at 20:30 Tashkent
-Never post if today's reel is already on Instagram (check Windsor `media_caption`; Muse AI may also be posting from Drive).
+Always post the scheduled reel at 20:30 Tashkent, even if another reel went out earlier that day (user decision, Dec 26: "To each task as scheduled"). Only skip if THIS same reel (same caption) is already on Instagram (check Windsor `media_caption`).
 Wait (sleep in <=5 min chunks) until 20:30 Tashkent. Then for the reel (stories are posted by the story tasks):
 1. `mcp__Windsor_ai_for_Social_Media__instagram_upload_video` (account id above) returns a curl command with a one-use upload link;
    run it with `curl -F 'file=@<path>' '<link>'` (needs host `mcp.windsor.ai`; stories use `instagram_upload_image`). Read the returned public URL.
