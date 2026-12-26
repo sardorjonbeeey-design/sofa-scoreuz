@@ -90,3 +90,11 @@ Known fixes for the stock series (checked Dec 26, apply when that day comes):
   (a personal application like "send this to your partner" is fine; claims about what Islam obliges or promises are not).
 - Always give a precise source in the caption (surah:ayah, or hadith collection + number when verified). Never attribute a hadith to a narrator/collection unless verified.
 - Stories follow the same rules.
+
+## VERBATIM + SOURCE LOG (user rule Dec 26: copy from a reliable source exactly, so the source can protect the page later)
+- Do not paraphrase verses/hadith. Copy the translation word for word from a named published Uzbek translation (quran.com/uz, islom.uz, quronvasunnat.uz,
+  muslim.uz, hadis.uz). Only allowed changes: Cyrillic->Latin conversion, apostrophe style (ʻ ʼ), and trimming to a complete sentence/clause.
+- For TTS pronunciation, keep the written text identical to the source; if a word needs a spelling change for the voice, change only the spoken audio text, never the on-screen/caption text.
+- Caption source line: surah:ayah or hadith collection + number, plus "Tarjima: <translator or site>" when known.
+- Append an entry to reels/SOURCES.md for every reel and story set: date, exact text, translator/publisher, URL, date checked. Commit and push it; also upload SOURCES.md to the Drive folder.
+- Open the source page (firecrawl_scrape) and copy the line from the page itself, not from a search excerpt or a social-media repost.
