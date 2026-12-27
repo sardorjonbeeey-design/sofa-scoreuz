@@ -33,7 +33,9 @@ Release signing: create a keystore with `keytool -genkeypair -v -keystore mindtr
 
 ## Implemented
 
-Main game (`src/logic`): Liar grid, a deduction puzzle with three tiers, a daily case, undo, hints and saved progress; every board is verified to have one solution.
+Main game (`src/files`): The Lamplighter Files, eight password-locked files solved from interactive evidence, with three hints each.
+
+Liar Grid (`src/logic`): Liar grid, a deduction puzzle with three tiers, a daily case, undo, hints and saved progress; every board is verified to have one solution.
 
 Arcade (`src/arcade`): 40-level map with stars and bosses, endless Rush, ten one-tap trap types, combo and flow, lives and credit revive, missions, daily bonus, unlockable accents, procedural music and effects. Coins are earned in play only; nothing is sold.
 

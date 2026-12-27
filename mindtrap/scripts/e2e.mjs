@@ -250,6 +250,10 @@ const total = await (async () => {
   // 9. Liar grid: resume, wrong verdict, solve every tier on a small phone.
   const lg = await open(360, 640);
   const g = lg.page;
+  const toGrid = async () => {
+    await g.getByTestId('liargrid').click();
+  };
+  await toGrid();
   await g.screenshot({ path: `${shots}lobby.png` });
   const logic = () => g.evaluate(() => window.__logic());
   const cell = (i) => g.locator(`[data-cell="${i}"]`);
@@ -273,6 +277,7 @@ const total = await (async () => {
     await cell((await logic()).traps[0]).click();
     const before = await logic();
     await g.reload();
+    await toGrid();
     await g.getByTestId('resume').click();
     const after = await logic();
     check(after.marks === before.marks && after.seed === before.seed, `${tier}: progress lost`);
@@ -284,12 +289,43 @@ const total = await (async () => {
     await g.screenshot({ path: `${shots}solved-${tier}.png` });
     await g.getByRole('button', { name: 'Home', exact: true }).click();
   }
+  // Closing a solved case returns to the grid lobby.
   await g.getByTestId('daily-case').click();
   await answer();
   await g.getByTestId('submit').click();
   const saved = await g.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')).logic);
   check(saved.streak === 1 && saved.solved.expert === 2 && saved.current === '', `logic save ${JSON.stringify(saved)}`);
   await lg.context.close();
+  // 10. All eight files, played from their evidence on a small phone.
+  const fl = await open(360, 640);
+  const f = fl.page;
+  const answers = ['LANTERN', 'BADGE', 'RAVEN', 'HARBOR', 'COMPASS', 'ORCHID', 'VAULT', 'TRUTH'];
+  await f.screenshot({ path: `${shots}shelf.png` });
+  await f.getByTestId('open-next').click();
+  for (const [i, answer] of answers.entries()) {
+    const tabs = await f.getByRole('tab').count();
+    for (let k = 0; k < tabs; k++) {
+      await f.getByTestId(`exhibit-${k}`).click();
+      check(!(await f.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `file ${i + 1} exhibit ${k} overflows`);
+    }
+    await f.getByTestId('exhibit-0').click();
+    if (i === 2) for (const id of ['mirror', 'flip', 'overlay']) await f.getByTestId(id).click();
+    if (i === 4) for (let n = 0; n < 6; n++) await f.getByTestId('wheel-back').click();
+    if (i === 4) check((await f.locator('.cipher').textContent()).startsWith('READ THE FIRST'), 'wheel does not decode');
+    if (i === 6) {
+      for (const s of [0, 2, 3, 5, 7]) await f.getByTestId(`switch-${s}`).click();
+      check((await f.locator('.lamps i.on').count()) === 6, 'switchboard does not light');
+    }
+    await f.screenshot({ path: `${shots}file-${i + 1}.png` });
+    await f.getByTestId('password').fill('wrong');
+    await f.getByTestId('unlock').click();
+    await f.getByTestId('password').fill(answer.toLowerCase());
+    await f.getByTestId('unlock').click();
+    await f.getByTestId('next-file').click();
+  }
+  const files = await f.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')).files);
+  check(files.solved === 8, `files save ${JSON.stringify(files)}`);
+  await fl.context.close();
   return ids.length;
 })().catch((e) => { problems.push(e.message); return 0; });
 

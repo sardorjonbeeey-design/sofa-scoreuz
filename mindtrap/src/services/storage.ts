@@ -26,6 +26,7 @@ export interface SaveData {
   onboarded: boolean;
   theme: string;
   stats: Record<string, { n: number; ok: number; late: number; ms: number }>;
+  files: { solved: number; hints: string };
   logic: {
     solved: { analyst: number; expert: number; master: number };
     best: { analyst: number; expert: number; master: number };
@@ -67,6 +68,7 @@ export function defaults(): SaveData {
     onboarded: false,
     theme: 'midnight',
     stats: {},
+    files: { solved: 0, hints: '00000000' },
     logic: { solved: { analyst: 0, expert: 0, master: 0 }, best: { analyst: 0, expert: 0, master: 0 }, streak: 0, dailyDay: '', current: '', seenRules: false },
     arcade: {
       level: 1, coins: 0, rushBest: 0, skin: 'gem', owned: ['gem'], seen: [], stars: {}, giftDay: '', giftRun: 0,

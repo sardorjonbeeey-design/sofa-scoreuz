@@ -19,8 +19,9 @@ import { hub, shop, type HubDeps } from '../arcade/hub';
 import { skinOf } from '../arcade/meta';
 import { CaseScreen, lobby, rules } from '../logic/screen';
 import { Case } from '../logic/case';
+import { FileScreen, shelf } from '../files/screen';
 
-type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade' | 'lab' | 'how' | 'case';
+type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade' | 'lab' | 'how' | 'case' | 'grid' | 'file';
 
 const MODE_NAME: Record<Mode, () => string> = { quick: () => t('quick'), practice: () => t('practice'), endless: () => t('endless'), daily: () => t('daily') };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -59,7 +60,8 @@ export class App {
 
   back(): void {
     if (this.screen === 'arcade') this.arcade?.pause();
-    else if (this.screen === 'case') this.go('home');
+    else if (this.screen === 'case') this.go('grid');
+    else if (this.screen === 'file') this.go('home');
     else if (this.screen === 'play') this.play?.pause();
     else if (this.screen === 'home') void CapApp.exitApp();
     else this.go(this.screen === 'privacy' || this.screen === 'terms' ? 'settings' : 'home');
@@ -91,7 +93,9 @@ export class App {
     this.applySettings();
     this.screen = screen;
     const views: Partial<Record<Screen, () => void>> = {
-      home: () => this.home(), lab: () => this.page('Arcade', ...hub(this.hubDeps())), how: () => this.page('How it works', ...rules()), shop: () => this.page('Accent', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
+      home: () => this.home(), grid: () => this.page('Liar Grid', ...lobby(this.storage, {
+        open: (c) => this.openCase(c), settings: () => this.go('settings'), how: () => this.go('how'),
+      })), lab: () => this.page('Arcade', ...hub(this.hubDeps())), how: () => this.page('How it works', ...rules()), shop: () => this.page('Accent', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
       profile: () => this.profile(), settings: () => this.settings(), daily: () => this.daily(),
       privacy: () => this.page(t('privacy'), h('p', {}, t('privacyBody'))), terms: () => this.page(t('terms'), h('p', {}, t('termsBody'))),
     };
@@ -118,9 +122,16 @@ export class App {
   }
 
   private home(): void {
-    this.page('MINDTRAP', ...lobby(this.storage, {
-      open: (c) => this.openCase(c), arcade: () => this.go('lab'), settings: () => this.go('settings'), how: () => this.go('how'),
-    }));
+    this.page('MINDTRAP', ...shelf(this.storage, (i) => this.openFile(i)),
+      h('div', { class: 'duo' }, button('Liar Grid', () => this.go('grid'), 'btn', { 'data-testid': 'liargrid' }), button('Settings', () => this.go('settings'), 'btn', { 'aria-label': 'Settings' })),
+      button('Arcade & classic modes', () => this.go('lab'), 'link', { 'data-testid': 'arcade' }));
+  }
+
+  private openFile(index: number): void {
+    this.stopPlay();
+    this.screen = 'file';
+    new FileScreen({ root: this.root, storage: this.storage, feedback: this.feedback, onBack: () => this.go('home'), open: (i) => this.openFile(i) }, index);
+    window.scrollTo(0, 0);
   }
 
   private openCase(c: Case): void {
@@ -128,7 +139,7 @@ export class App {
     this.screen = 'case';
     this.caseScreen = new CaseScreen({
       root: this.root, storage: this.storage, feedback: this.feedback,
-      onBack: () => this.go('home'),
+      onBack: () => this.go('grid'),
       onNext: (tier) => this.openCase(new Case(tier, randomSeed())),
     }, c);
   }

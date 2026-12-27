@@ -261,3 +261,39 @@ h2.family { text-align: left; margin-bottom: 8px; }
 .tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .tools .btn { min-height: 48px; padding: 6px; }
 .case-screen .sheet p { text-align: left; }
+
+/* Lamplighter files */
+.shelf { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.folder { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; min-height: 52px; padding: 0 4px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+.folder b { color: var(--muted); font-weight: 500; }
+.folder.done b, .folder small { color: var(--accent); }
+.content.file { gap: 12px; }
+.file > .chips { justify-content: center; }
+.exhibit { display: flex; flex-direction: column; gap: 10px; border: 1px solid var(--line); background: var(--surface); padding: 16px; text-align: center; }
+.exhibit h2 { font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); }
+.exhibit .chips { justify-content: center; }
+.chip.joined { border-color: var(--accent); }
+.clocks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.clocks figure { margin: 0; width: 84px; }
+.clocks svg { width: 100%; }
+.clocks figcaption { font-size: 12px; color: var(--muted); }
+.plate { display: grid; grid-template-columns: repeat(var(--w), 1fr); width: 100%; }
+.plate i { aspect-ratio: 1; }
+.plate i.on { background: var(--ink); }
+.streets { display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 4px; }
+.streets .gc { font-size: 17px; min-height: 40px; }
+.streets .raven { color: var(--signal); }
+.collected { font-size: 18px; letter-spacing: 0.2em; min-height: 1.5em; }
+.cipher { font-size: 19px; letter-spacing: 0.14em; line-height: 1.7; word-spacing: 0.3em; }
+.glyphs { font-size: 34px; letter-spacing: 0.1em; }
+.lamps { display: flex; justify-content: center; gap: 10px; }
+.lamps i { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--muted); display: grid; place-items: center; font-style: normal; font-size: 12px; color: var(--muted); }
+.lamps i.on { background: var(--ink); color: var(--bg); }
+.switches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.switch { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 60px; }
+.switch.on { background: var(--ink); color: var(--bg); }
+.switch small { font-size: 11px; opacity: 0.6; }
+.lock { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+input.password { min-width: 0; text-transform: uppercase; letter-spacing: 0.3em; text-align: center; font-weight: 700; }
+input.password.wrong { border-color: var(--signal); animation: quake 0.3s; }
+.hints { display: flex; flex-direction: column; gap: 8px; }

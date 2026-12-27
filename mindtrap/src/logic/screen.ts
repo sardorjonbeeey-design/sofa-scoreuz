@@ -33,7 +33,7 @@ export function recordSolve(save: SaveData, c: Case): boolean {
   return record;
 }
 
-export function lobby(storage: Storage, actions: { open(c: Case): void; arcade(): void; settings(): void; how(): void }): HTMLElement[] {
+export function lobby(storage: Storage, actions: { open(c: Case): void; settings(): void; how(): void }): HTMLElement[] {
   const save = storage.data;
   const l = save.logic;
   const today = dateKey();
@@ -55,7 +55,6 @@ export function lobby(storage: Storage, actions: { open(c: Case): void; arcade()
         h('small', {}, `${t.size}×${t.size}${tier === 'master' ? ' · fewest clues' : ''} · ${l.solved[tier]} solved${l.best[tier] ? ` · best ${clock(l.best[tier])}` : ''}`));
     }),
     h('div', { class: 'duo' }, button('How it works', actions.how, 'btn'), button('Settings', actions.settings, 'btn', { 'aria-label': 'Settings' })),
-    button('Arcade & classic modes', actions.arcade, 'link', { 'data-testid': 'arcade' }),
   ];
 }
 
