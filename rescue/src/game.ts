@@ -1,5 +1,6 @@
-import { LEVELS, mirror, type Level, type Point } from './levels';
+import { LEVELS, mirror, type Point } from './levels';
 import { extend, length, Sim, starsFor, STEP } from './sim';
+import { goalText } from './modes';
 import { scene, stroke as paint, worldOf } from './draw';
 import { SKINS, store, win, type Save } from './save';
 import { button, h } from './dom';
@@ -14,18 +15,6 @@ export const HINT_COST = 0;
 export const SKIP_AFTER = 3;
 const fails = new Map<number, number>();
 
-/** One short line the first time something new appears. */
-function tip(index: number): string | null {
-  const first = (has: (l: Level) => unknown) => LEVELS.findIndex((l) => has(l)) === index;
-  if (index === 0) return '✏️ Draw a line. Grab the 💎 on the way!';
-  if (first((l) => l.nails)) return '📌 A line touching a red nail stays in the air.';
-  if (first((l) => l.pal)) return '👭 Two friends! Both must reach the flag.';
-  if (first((l) => l.springs)) return '🟣 Springs make you bounce.';
-  if (first((l) => l.blobs)) return '👾 Don’t touch the grumpy blob.';
-  if (first((l) => l.fans)) return '💨 The wind lifts you up.';
-  return null;
-}
-
 export class Game {
   private sim: Sim;
   private points: Point[] = [];
@@ -33,7 +22,7 @@ export class Game {
   private hint = false;
   private used = 0;
   private gems = 0;
-  private canvas = h('canvas', { class: 'board', 'aria-label': 'Draw one line to help Pip reach the flag' });
+  private canvas = h('canvas', { class: 'board', 'aria-label': 'Draw one line to help Pip' });
   private ctx = this.canvas.getContext('2d')!;
   private ink = h('i');
   private overlay = h('div', { class: 'overlay', hidden: true });
@@ -54,7 +43,7 @@ export class Game {
         h('div', { class: 'title' }, h('b', {}, deps.daily ? 'Daily' : `Level ${index + 1}`), h('small', {}, worldOf(index).name), h('div', { class: 'ink', role: 'img', 'aria-label': 'Ink left' }, this.ink)),
         button('💡', () => { this.hint = true; }, 'round', { 'aria-label': 'Hint', 'data-testid': 'hint' }),
         button('↻', () => this.retry(), 'round', { 'aria-label': 'Restart', 'data-testid': 'retry' })),
-      ...(tip(index) && !deps.save.stars[index] ? [h('p', { class: 'coach' }, tip(index)!)] : []),
+      h('p', { class: 'coach' }, goalText(this.sim.level)),
       this.overlay));
     this.canvas.addEventListener('pointerdown', this.down);
     this.canvas.addEventListener('pointermove', this.move);
@@ -91,7 +80,7 @@ export class Game {
     this.used = length(this.points);
     if (this.sim.release(this.points)) {
       sound('draw', this.deps.save.sound);
-      this.deps.root.querySelector('.coach')?.remove();
+      this.deps.root.querySelector<HTMLElement>('.coach')!.hidden = true;
     } else this.points = [];
   };
 
@@ -108,6 +97,7 @@ export class Game {
     this.bits = [];
     this.gems = 0;
     this.overlay.hidden = true;
+    this.deps.root.querySelector<HTMLElement>('.coach')!.hidden = false;
   }
 
   private resize(): void {
@@ -138,7 +128,7 @@ export class Game {
     const color = SKINS.find((s) => s.id === this.deps.save.skin)?.color ?? SKINS[0].color;
     scene(this.ctx, this.sim.level, this.index, this.sim, color, this.t);
     // Dust kicked up by walking.
-    if (this.sim.state === 'run' && this.sim.ticks % 6 === 0 && Math.abs(this.sim.hero.velocity.y) < 0.4 && this.sim.hero.velocity.x) {
+    if (!this.sim.level.kind && this.sim.state === 'run' && this.sim.ticks % 6 === 0 && Math.abs(this.sim.hero.velocity.y) < 0.4 && this.sim.hero.velocity.x) {
       const { x, y } = this.sim.hero.position;
       this.bits.push({ x: x - Math.sign(this.sim.hero.velocity.x) * 10, y: y + 10, vx: -Math.sign(this.sim.hero.velocity.x), vy: -1, life: 18, color: '#ffffffcc' });
     }
@@ -167,7 +157,9 @@ export class Game {
     if (won) {
       fails.delete(this.index);
       for (let i = 0; i < 70; i++) this.bits.push({ x, y, vx: (Math.random() - 0.5) * 8, vy: -Math.random() * 8, life: 60 + Math.random() * 30, color: ['#ffd23f', '#ff4d7d', '#4fe0b0', '#6cb8ff'][i % 4]! });
-      const stars = starsFor(this.sim.collected);
+      const best = length(this.sim.level.solution);
+      // Shields are rated on ink; the other games on gems.
+      const stars = this.sim.level.kind === 'shield' ? (this.used <= best * 1.15 ? 3 : this.used <= best * 1.5 ? 2 : 1) : starsFor(this.sim.collected);
       let coins = daily ? 0 : win(save, this.index, stars);
       if (daily && save.daily !== daily) {
         save.daily = daily;
@@ -178,17 +170,17 @@ export class Game {
       const next = this.index + 1;
       nodes = [
         h('div', { class: 'stars', role: 'img', 'aria-label': `${stars} of 3 stars` }, ...[1, 2, 3].map((i) => h('span', { class: i <= stars ? 'on' : '' }, '★'))),
-        h('h1', {}, 'Rescued!'),
+        h('h1', {}, this.sim.level.kind === 'shield' ? 'Safe!' : this.sim.level.kind === 'roll' ? 'Yum!' : 'Rescued!'),
         h('p', {}, coins ? `+${coins} 🪙` : 'Daily already claimed'),
         !daily && next < LEVELS.length
           ? button('Next ▶', () => this.deps.onPlay(next), 'big', { 'data-testid': 'next' })
           : button('Menu', () => this.deps.onMenu(), 'big', { 'data-testid': 'next' }),
-        button(stars < 3 ? 'Get all 💎 ↻' : 'Play again ↻', () => this.retry(), 'soft'),
+        button(stars === 3 ? 'Play again ↻' : this.sim.level.kind === 'shield' ? 'Use less ink ↻' : 'Get all 💎 ↻', () => this.retry(), 'soft'),
       ];
     } else {
       const n = (fails.get(this.index) ?? 0) + 1;
       fails.set(this.index, n);
-      const why = { lava: 'Hot! 🔥', spikes: 'Ouch! 📌', rock: 'Bonk! 🪨', blob: 'Chomp! 👾', fall: 'Whoa! 🕳️', stuck: 'Stuck! 🧱' }[this.sim.cause!];
+      const why = { lava: 'Hot! 🔥', spikes: 'Ouch! 📌', rock: 'Bonk! 🪨', blob: 'Chomp! 👾', bee: 'Stung! 🐝', fall: 'Whoa! 🕳️', stuck: 'Stuck! 🧱' }[this.sim.cause!];
       nodes = [
         h('h1', {}, why),
         button('Try again ↻', () => this.retry(), 'big', { 'data-testid': 'again' }),

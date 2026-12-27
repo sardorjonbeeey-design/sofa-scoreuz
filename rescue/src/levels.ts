@@ -16,6 +16,11 @@ export interface Level {
   rocks?: [number, number, number, number][];
   /** one known winning stroke: used by the hint and proven by the tests */
   solution: Point[];
+  /** walk to the flag (default), roll the nut to Pip, or shield sleeping Pip */
+  kind?: 'roll' | 'shield';
+  ball?: Point;
+  basket?: Point;
+  bees?: Point[];
   /** optional stars to walk through */
   gems?: Point[];
   /** a second friend who must also reach the flag */
@@ -78,6 +83,9 @@ export function mirror(level: Level): Level {
     fans: level.fans?.map(r),
     nails: level.nails?.map(p),
     gems: level.gems?.map(p),
+    ball: level.ball && p(level.ball),
+    basket: level.basket && p(level.basket),
+    bees: level.bees?.map(p),
     rocks: level.rocks?.map(([x, y, radius, vx]) => [360 - x, y, radius, -vx]),
     blobs: level.blobs?.map(([x, y, dir]) => [360 - x, y, -dir]),
     solution: level.solution.map(p),

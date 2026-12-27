@@ -2,11 +2,11 @@ import { LEVELS } from './levels';
 import { DAILY_POOL } from './daily';
 
 export const SKINS = [
-  { id: 'sunny', color: '#ffd23f', cost: 0 },
+  { id: 'sunny', color: '#ff8a2a', cost: 0 },
   { id: 'berry', color: '#ff6fa5', cost: 60 },
-  { id: 'mint', color: '#4fe0b0', cost: 120 },
-  { id: 'sky', color: '#6cb8ff', cost: 200 },
-  { id: 'grape', color: '#b18cff', cost: 300 },
+  { id: 'mint', color: '#35c9a0', cost: 120 },
+  { id: 'sky', color: '#5aa9ff', cost: 200 },
+  { id: 'grape', color: '#a678ff', cost: 300 },
 ] as const;
 
 export interface Save {

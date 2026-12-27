@@ -1,9 +1,9 @@
 /** All canvas painting. Shapes are original and drawn in code. */
 import type { Level, Point, Rect } from './levels';
-import { HERO_R, LINE_W, type Sim } from './sim';
+import { HERO_R, LINE_W, SHIELD_TICKS, type Sim } from './sim';
 
 type Ctx = CanvasRenderingContext2D;
-export type Mood = 'calm' | 'happy' | 'sad';
+export type Mood = 'calm' | 'happy' | 'sad' | 'sleep';
 const INK = '#2b1d4a';
 
 export const WORLDS = [
@@ -34,75 +34,168 @@ const lighten = (hex: string, by: number) => {
   return `rgb(${ch(16)},${ch(8)},${ch(0)})`;
 };
 
-export function hero(c: Ctx, x: number, y: number, color: string, mood: Mood, t: number): void {
-  const walking = mood === 'calm' && t > 0;
-  const step = walking ? Math.sin(t / 3.5) * 5 : 0;
-  const bob = walking ? Math.abs(Math.sin(t / 3.5)) * 2 : Math.sin(Date.now() / 400) * 0.8;
-  const cy = y - 3 - bob;
-  c.save();
-  c.lineCap = 'round';
-  c.fillStyle = '#0000002e';
+const oval = (c: Ctx, x: number, y: number, rx: number, ry: number, fill: string | CanvasGradient, rot = 0, line = 1.8) => {
   c.beginPath();
-  c.ellipse(x, y + HERO_R, 14, 3.5, 0, 0, Math.PI * 2);
+  c.ellipse(x, y, rx, ry, rot, 0, Math.PI * 2);
+  c.fillStyle = fill;
   c.fill();
-  // feet
-  for (const s of [-1, 1]) {
-    c.fillStyle = INK;
-    c.beginPath();
-    c.ellipse(x + s * 6 + s * step * 0.5, y + HERO_R - 2 - Math.max(0, s * step * 0.4), 5.5, 3.5, 0, 0, Math.PI * 2);
-    c.fill();
-  }
-  const body = c.createRadialGradient(x - 6, cy - 7, 2, x, cy, HERO_R + 5);
-  body.addColorStop(0, lighten(color, 70));
-  body.addColorStop(0.55, color);
-  body.addColorStop(1, lighten(color, -55));
-  circle(c, x, cy, HERO_R + 1.5, body);
-  c.strokeStyle = INK;
-  c.lineWidth = 2.2;
-  c.stroke();
-  // leaf sprout
-  c.beginPath();
-  c.moveTo(x, cy - HERO_R - 1);
-  c.quadraticCurveTo(x - 1, cy - HERO_R - 7, x + 2, cy - HERO_R - 9);
-  c.stroke();
-  c.fillStyle = '#66d84f';
-  c.beginPath();
-  c.ellipse(x + 7, cy - HERO_R - 10, 6, 3.4, -0.45 + Math.sin(Date.now() / 300) * 0.15, 0, Math.PI * 2);
-  c.fill();
-  c.lineWidth = 1.4;
-  c.stroke();
-  // arms
-  c.lineWidth = 3.4;
-  for (const s of [-1, 1]) {
-    c.beginPath();
-    c.moveTo(x + s * (HERO_R - 1), cy + 3);
-    if (mood === 'happy') c.lineTo(x + s * (HERO_R + 7), cy - 9);
-    else c.lineTo(x + s * (HERO_R + 5), cy + 8 + s * step * 0.6);
+  if (line) {
+    c.lineWidth = line;
+    c.strokeStyle = INK;
     c.stroke();
   }
-  const blink = Date.now() % 3200 < 130;
-  for (const dx of [-5.5, 5.5]) {
-    if (blink || mood === 'happy') {
-      c.lineWidth = 2.2;
+};
+const poly = (c: Ctx, points: number[][], fill: string, line = 1.8) => {
+  c.beginPath();
+  points.forEach(([x, y]) => c.lineTo(x!, y!));
+  c.closePath();
+  c.fillStyle = fill;
+  c.fill();
+  if (line) {
+    c.lineWidth = line;
+    c.strokeStyle = INK;
+    c.stroke();
+  }
+};
+
+/** Pip: a little fox explorer with a scarf, a bushy tail and boots. (x, y) is the centre of the body circle. */
+export function hero(c: Ctx, x: number, y: number, color: string, mood: Mood, t: number, facing = 1): void {
+  const now = Date.now();
+  const walking = mood === 'calm' && t > 0;
+  const step = walking ? Math.sin(t / 3.5) : 0;
+  const asleep = mood === 'sleep';
+  const bob = walking ? Math.abs(step) * 2 : Math.sin(now / (asleep ? 650 : 380)) * 0.9;
+  const dark = lighten(color, -45);
+  const fur = lighten(color, 25);
+  c.save();
+  c.translate(x, y + HERO_R);
+  c.lineJoin = 'round';
+  c.lineCap = 'round';
+  oval(c, 0, 0, 16, 3.5, '#0000002e', 0, 0);
+  c.scale(facing, 1);
+  // tail
+  const wag = Math.sin(now / (walking ? 110 : 420)) * 0.18;
+  c.save();
+  c.translate(-8, -7);
+  c.rotate(-0.55 + wag);
+  oval(c, -11, 0, 13, 7, color);
+  oval(c, -20, 0, 5.5, 4.5, '#fff', 0, 1.4);
+  c.restore();
+  // boots
+  for (const s of [-1, 1]) oval(c, s * 5 + step * s * 4, -2.5 - Math.max(0, step * s) * 3, 5.5, 3.6, '#6b3b2a');
+  // body with belly and backpack
+  oval(c, -7, -11 - bob, 5, 7, '#3fbf8f', 0.2);
+  oval(c, 1, -10 - bob, 9.5, 9, color);
+  oval(c, 4, -8 - bob, 5, 6, '#fff3e0', 0, 0);
+  // head
+  c.translate(2, -24 - bob);
+  c.rotate(asleep ? 0.22 : mood === 'sad' ? 0.15 : 0);
+  for (const s of [-1, 1]) {
+    const droop = mood === 'sad' || asleep ? s * 4 : Math.sin(now / 900 + s) * 0.8;
+    poly(c, [[s * 4, -10], [s * 14 + droop, -21 + Math.abs(droop)], [s * 13, -4]], color);
+    poly(c, [[s * 7, -10], [s * 12.5 + droop, -17 + Math.abs(droop)], [s * 11.5, -7]], '#ff9db0', 0);
+  }
+  const head = c.createRadialGradient(-4, -6, 2, 0, 0, 17);
+  head.addColorStop(0, fur);
+  head.addColorStop(0.7, color);
+  head.addColorStop(1, dark);
+  oval(c, 0, 0, 14.5, 12.5, head);
+  // muzzle and cheeks
+  oval(c, 3, 4.5, 9, 6.5, '#fff6ea', 0, 0);
+  oval(c, 4.5, 1.8, 2.6, 1.9, INK, 0, 0);
+  for (const dx of [-9.5, 12]) oval(c, dx, 3, 2.6, 1.8, '#ff6f8f88', 0, 0);
+  const blink = now % 3400 < 130;
+  c.strokeStyle = INK;
+  for (const dx of [-4, 8]) {
+    if (asleep || blink || mood === 'happy') {
+      c.lineWidth = 1.8;
       c.beginPath();
-      c.arc(x + dx, cy - 1, 3.4, Math.PI * 1.1, Math.PI * 1.9);
+      if (mood === 'happy') c.arc(dx, -1.5, 2.8, Math.PI * 1.1, Math.PI * 1.9);
+      else c.arc(dx, -4, 2.8, Math.PI * 0.15, Math.PI * 0.85);
       c.stroke();
     } else {
-      circle(c, x + dx, cy - 2.5, 4.4, '#fff');
-      circle(c, x + dx + 0.9, cy - 2, 2.7, INK);
-      circle(c, x + dx + 1.8, cy - 3.2, 1, '#fff');
+      oval(c, dx, -3, 3.4, 4, '#fff', 0, 1.2);
+      oval(c, dx + 0.8, -2.5, 2.3, 2.9, INK, 0, 0);
+      circle(c, dx + 1.6, -4, 1.1, '#fff');
     }
   }
-  for (const dx of [-10, 10]) circle(c, x + dx, cy + 4, 2.8, '#ff5f8a77');
-  c.lineWidth = 2;
+  if (mood === 'sad') {
+    oval(c, 9.5, 2.5, 1.5, 2.6, '#6fd2ff', 0, 1);
+  }
+  c.lineWidth = 1.5;
   c.beginPath();
-  if (mood === 'sad') c.arc(x, cy + 10, 4, Math.PI * 1.15, Math.PI * 1.85);
-  else c.arc(x, cy + 4, mood === 'happy' ? 5.5 : 3.4, 0.12 * Math.PI, 0.88 * Math.PI);
+  if (mood === 'sad') c.arc(4, 10, 3, Math.PI * 1.15, Math.PI * 1.85);
+  else if (asleep) c.arc(4, 7, 1.6, 0, Math.PI * 2);
+  else c.arc(4, 5, mood === 'happy' ? 4 : 2.6, 0.1 * Math.PI, 0.9 * Math.PI);
   if (mood === 'happy') {
-    c.fillStyle = INK;
+    c.fillStyle = '#b8324f';
     c.fill();
   }
   c.stroke();
+  // scarf, fluttering behind
+  const flap = Math.sin(now / 130) * (walking ? 3 : 1.2);
+  poly(c, [[-6, 10], [-19, 9 + flap], [-18, 15 + flap], [-4, 14]], '#2f86ff', 1.4);
+  oval(c, 0, 11.5, 9, 3.6, '#3f9bff', 0, 1.4);
+  // paws
+  for (const s of [-1, 1]) {
+    const up = mood === 'happy';
+    oval(c, s * (up ? 14 : 9) + 1, up ? 6 + Math.sin(now / 90 + s) * 2 : 17 + step * s * 2, 3.4, 3.4, '#fff3e0', 0, 1.4);
+  }
+  c.restore();
+  if (asleep) {
+    c.fillStyle = INK;
+    c.textAlign = 'center';
+    for (let i = 0; i < 3; i++) {
+      const p = (now / 900 + i / 3) % 1;
+      c.globalAlpha = 1 - p;
+      c.font = `700 ${9 + p * 9}px sans-serif`;
+      c.fillText('z', x + 16 + p * 14, y - 26 - p * 26);
+    }
+    c.globalAlpha = 1;
+  }
+}
+
+function nut(c: Ctx, x: number, y: number, a: number): void {
+  c.save();
+  c.translate(x, y);
+  c.rotate(a);
+  oval(c, 0, 1, 10.5, 11, vertical(c, -8, 12, '#f0b25a', '#a9641f'), 0, 2);
+  oval(c, 0, -6, 11, 6, '#6b4326', 0, 2);
+  c.fillStyle = INK;
+  c.fillRect(-1.5, -15, 3, 4);
+  circle(c, -4, 2, 2.2, '#ffffff99');
+  c.restore();
+}
+
+function basket(c: Ctx, x: number, y: number, t: number): void {
+  const g = c.createRadialGradient(x, y, 4, x, y, 34);
+  g.addColorStop(0, `rgba(255,240,150,${0.5 + Math.sin(t / 12) * 0.2})`);
+  g.addColorStop(1, 'rgba(255,240,150,0)');
+  circle(c, x, y, 34, g);
+  poly(c, [[x - 17, y - 3], [x + 17, y - 3], [x + 12, y + 14], [x - 12, y + 14]], '#d79a4e', 2);
+  c.strokeStyle = '#8a5a2b';
+  c.lineWidth = 1.5;
+  for (let i = -10; i <= 10; i += 5) {
+    c.beginPath();
+    c.moveTo(x + i, y - 1);
+    c.lineTo(x + i * 0.75, y + 13);
+    c.stroke();
+  }
+  oval(c, x, y - 3, 18, 3.5, '#f0bd72', 0, 2);
+}
+
+function bee(c: Ctx, x: number, y: number, t: number, dir: number): void {
+  c.save();
+  c.translate(x, y);
+  c.scale(dir, 1);
+  const flap = Math.sin(t * 1.6) * 0.5;
+  for (const s of [-1, 1]) oval(c, s * 3 - 2, -8, 4, 6, '#ffffffcc', s * 0.4 + flap, 1.2);
+  oval(c, 0, 0, 9, 7, '#ffd23f', 0, 1.8);
+  c.fillStyle = INK;
+  c.fillRect(-4, -6, 3, 12);
+  c.fillRect(1.5, -6, 2.5, 12);
+  circle(c, 5.5, -1.5, 1.7, INK);
+  poly(c, [[-8, -2], [-14, 0], [-8, 2]], INK, 0);
   c.restore();
 }
 
@@ -273,7 +366,7 @@ export function stroke(c: Ctx, points: Point[], color = '#ff4fa0', dash: number[
   c.lineCap = 'round';
   c.lineJoin = 'round';
   c.setLineDash(dash);
-  for (const [width, fill] of dash.length ? [[LINE_W * 0.7, color]] as const : [[LINE_W + 4, INK], [LINE_W, color], [2.5, '#ffffff88']] as const) {
+  for (const [width, fill] of dash.length ? [[LINE_W * 0.7, color]] as const : [[LINE_W + 2.5, INK], [LINE_W, color], [1.6, '#ffffff99']] as const) {
     c.lineWidth = width;
     c.strokeStyle = fill;
     path();
@@ -291,7 +384,7 @@ function lineBody(c: Ctx, sim: Sim): void {
     return [mid(0, 3), mid(1, 2)] as Point[];
   });
   const color = sim.fixed ? '#8f5cff' : '#ff4fa0';
-  for (const [width, fill] of [[LINE_W + 4, INK], [LINE_W, color], [2.5, '#ffffff88']] as const) {
+  for (const [width, fill] of [[LINE_W + 2.5, INK], [LINE_W, color], [1.6, '#ffffff99']] as const) {
     c.lineWidth = width;
     c.strokeStyle = fill;
     c.lineCap = 'round';
@@ -423,7 +516,8 @@ export function scene(c: Ctx, level: Level, index: number, sim: Sim, color: stri
   for (const r of level.spikes ?? []) spikes(c, r);
   for (const r of level.fans ?? []) fan(c, r, t);
   for (const r of level.springs ?? []) spring(c, r);
-  flag(c, level.goal[0], level.goal[1], t);
+  if (level.basket) basket(c, level.basket[0], level.basket[1], t);
+  else if (level.kind !== 'shield') flag(c, level.goal[0], level.goal[1], t);
   if (sim.line) lineBody(c, sim);
   for (const [x, y] of level.nails ?? []) {
     circle(c, x + 2, y + 3, 10, '#00000033');
@@ -444,14 +538,38 @@ export function scene(c: Ctx, level: Level, index: number, sim: Sim, color: stri
   if (sim.state === 'draw') (level.blobs ?? []).forEach(([x, y]) => blob(c, x, y, t));
   else sim.blobs.forEach((b) => !b.gone && blob(c, b.body.position.x, b.body.position.y, t));
   const mood: Mood = sim.state === 'won' ? 'happy' : sim.state === 'lost' ? 'sad' : 'calm';
+  if (level.ball) {
+    const p = sim.ball && sim.state !== 'draw' ? sim.ball.position : { x: level.ball[0], y: level.ball[1] };
+    nut(c, p.x, p.y, sim.ball?.angle ?? 0);
+  }
+  const bees = sim.state === 'draw' ? (level.bees ?? []).map(([x, y], i) => ({ x, y: y + Math.sin(Date.now() / 200 + i * 2) * 3 })) : sim.bees.map((b) => b.position);
   const starts = [level.hero, ...(level.pal ? [level.pal] : [])];
   starts.forEach(([x, y], i) => {
     const w = sim.walkers[i]!;
-    let p = sim.state === 'draw' ? { x, y } : w.body.position;
+    let p = sim.state === 'draw' || level.ball ? { x, y } : w.body.position;
     // Friends who arrived cheer beside the flag.
     if (w.done) p = { x: level.goal[0] + (i ? 16 : -16), y: level.goal[1] - Math.abs(Math.sin(Date.now() / 180 + i)) * (sim.state === 'won' ? 16 : 3) };
-    hero(c, p.x, p.y, i ? (color === '#ff6fa5' ? '#6cb8ff' : '#ff6fa5') : color, w.done ? 'happy' : mood, sim.state === 'run' ? sim.ticks : 0);
+    const face = level.ball ? Math.sign(level.ball[0] - x) || 1 : level.kind === 'shield' ? 1 : w.dir;
+    const own: Mood = w.done ? 'happy' : level.kind === 'shield' && (sim.state === 'draw' || sim.state === 'run') ? 'sleep' : mood;
+    hero(c, p.x, p.y, i ? (color === '#ff6fa5' ? '#6cb8ff' : '#ff6fa5') : color, own, sim.state === 'run' && !level.kind ? sim.ticks : 0, face);
   });
+  bees.forEach((b, i) => bee(c, b.x, b.y, t + i, Math.sign(level.hero[0] - b.x) || 1));
+  if (level.kind === 'shield' && sim.state === 'run') {
+    const left = 1 - sim.ticks / SHIELD_TICKS;
+    c.lineWidth = 7;
+    c.strokeStyle = '#ffffff88';
+    c.beginPath();
+    c.arc(180, 120, 24, 0, Math.PI * 2);
+    c.stroke();
+    c.strokeStyle = '#35c46a';
+    c.beginPath();
+    c.arc(180, 120, 24, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * left);
+    c.stroke();
+    c.fillStyle = INK;
+    c.font = '700 20px sans-serif';
+    c.textAlign = 'center';
+    c.fillText(String(Math.ceil((SHIELD_TICKS - sim.ticks) / 60)), 180, 127);
+  }
 }
 
 /** Living backdrop for the menu. */
@@ -465,7 +583,7 @@ export function menuScene(c: Ctx, color: string, t: number, world: number): void
   const y = x < 130 ? 506 : x > 230 ? 486 : 506 - ((x - 130) / 100) * 20;
   c.save();
   c.translate(x, y);
-  c.scale(1.5, 1.5);
+  c.scale(1.6, 1.6);
   hero(c, 0, -6, color, 'calm', t);
   c.restore();
   flag(c, 340, 486, t);

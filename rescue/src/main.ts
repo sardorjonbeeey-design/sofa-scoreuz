@@ -17,8 +17,8 @@ let game: Game | null = null;
 function face(color: string, size: number, mood: 'calm' | 'happy' = 'happy'): HTMLCanvasElement {
   const c = h('canvas', { width: size * 2, height: size * 2, style: `width:${size}px;height:${size}px`, 'aria-hidden': 'true' });
   const ctx = c.getContext('2d')!;
-  ctx.scale((size * 2) / 38, (size * 2) / 38);
-  hero(ctx, 18, 21, color, mood, 0);
+  ctx.scale((size * 2) / 50, (size * 2) / 50);
+  hero(ctx, 25, 32, color, mood, 0);
   return c;
 }
 

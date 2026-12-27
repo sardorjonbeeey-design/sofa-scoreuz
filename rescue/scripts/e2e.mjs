@@ -46,7 +46,7 @@ await page.getByTestId('again').click();
 
 for (const [i, level] of LEVELS.entries()) {
   await draw(level.solution);
-  if ([0, 12, 22, 27, 33, 44, 53].includes(i)) {
+  if ([0, 1, 2, 4, 5, 13, 14].includes(i)) {
     await page.waitForTimeout(1300);
     await page.screenshot({ path: `${shots}level-${i + 1}-run.png` });
   }

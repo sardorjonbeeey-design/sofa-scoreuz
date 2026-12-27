@@ -168,5 +168,5 @@ it('generate', () => {
     extra.push(level);
     console.log('level', 20 + extra.length, kind);
   }
-  writeFileSync(new URL('../src/levels.data.json', import.meta.url), JSON.stringify([...first, ...extra]));
+  writeFileSync(new URL('./walk.data.json', import.meta.url), JSON.stringify([...first, ...extra]));
 }, 3_000_000);

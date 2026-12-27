@@ -15,7 +15,7 @@ describe.each(LEVELS.map((level, i) => [i + 1, level] as const))('level %i', (_,
   it('is won with every gem by its known line, within the ink', () => {
     const { sim, stroke } = play(level, level.solution);
     expect(length(stroke)).toBeLessThanOrEqual(level.ink);
-    expect([sim.state, sim.cause, sim.collected]).toEqual(['won', null, 2]);
+    expect([sim.state, sim.cause, sim.collected]).toEqual(['won', null, level.gems?.length ?? 0]);
   });
   it('is also won when the line arrives in small finger moves', () => {
     const fine = level.solution.flatMap((p, i) => {
@@ -29,9 +29,13 @@ describe.each(LEVELS.map((level, i) => [i + 1, level] as const))('level %i', (_,
   });
 });
 
+it('never plays the same game twice in a row', () => {
+  LEVELS.forEach((l, i) => i && expect(l.kind ?? 'walk').not.toBe(LEVELS[i - 1]!.kind ?? 'walk'));
+});
+
 it('has sixty levels with every mechanic', () => {
   expect(LEVELS).toHaveLength(60);
-  for (const key of ['pal', 'springs', 'fans', 'blobs', 'nails', 'rocks', 'spikes'] as const) expect(LEVELS.some((l) => l[key])).toBe(true);
+  for (const key of ['pal', 'blobs', 'nails', 'rocks', 'spikes', 'ball', 'bees'] as const) expect(LEVELS.some((l) => l[key])).toBe(true);
 });
 
 it('mirroring twice gives the level back', () => {
