@@ -12,3 +12,8 @@ Each entry: date posted, text used, translator/publisher, URL, how it was verifi
 | 6 Muslim 1469 | Dec 31 | "…Moʻmin erkak moʻmina ayolni yomon koʻrmasin. Agar uning bir xulqini yoqtirmasa, boshqa bir xulqidan rozi boʻladi." | find on muslim.uz / islom.uz / hadis.uz; hadeethenc.com has it (Azerbaijani) | must find a reliable Uzbek page and copy exactly |
 | 7 Niso 4:128 | Jan 1 | "sulh yaxshidir" | quran.com/an-nisa/128/translations/uz | confirm exact wording |
 | 1 Baqara 2:187 | Dec 26 (POSTED, unverified) | posted: "Juftlaringiz sizlar uchun libos, sizlar ham juftlaringiz uchun libosdirsizlar." | - | NOT copied from a source; check against quran.com/al-baqarah/187/translations/uz |
+
+## 2026-12-27 · story-dec27-3 (Kechki duo, Ibrohim 14:40)
+- Text on story: «Ey Robbim, meni va zurriyotlarimni namozni toʻkis ado etadiganlardan qilgin.»
+- Source: quran.com Uzbek translation (translations=55, quran.uz.sodik) https://quran.com/ibrahim/40/translations/uz?translations=55 , scraped 2026-12-27; only change: ` -> ʻ.
+- Arabic matches the same page. Old story text («Rabbim, meni namozni toʻkis ado etuvchi qil, zurriyotimni ham.») was my paraphrase and was replaced before posting.
