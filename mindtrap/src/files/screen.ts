@@ -12,7 +12,8 @@ export function shelf(storage: Storage, open: (index: number) => void): HTMLElem
   const solved = storage.data.files.solved;
   const next = Math.min(solved, FILES.length - 1);
   return [
-    h('p', { class: 'tagline' }, 'A MAN VANISHED. EVERY FILE IS LOCKED.'),
+    h('p', { class: 'tagline' }, 'FIND THE SECRET WORD. OPEN THE FILE.'),
+    h('p', { class: 'muted' }, '1. Read the clues.  2. Find the word.  3. Type it and unlock.'),
     h('button', { type: 'button', class: 'hero', 'data-testid': 'open-next', onclick: () => open(next) },
       h('span', { class: 'hero-title' }, solved >= FILES.length ? 'CASE SOLVED' : `FILE ${ROMAN[next]}`), h('small', {}, FILES[next]!.title)),
     h('div', { class: 'shelf' }, ...FILES.map((f, i) => {
@@ -63,7 +64,7 @@ function widget(e: Evidence): HTMLElement {
               render();
             }, i === held ? 'chip on' : 'chip');
           })),
-          h('p', { class: 'muted' }, 'Tap two scraps to join them. Tap a joined word to split it.'),
+          h('p', { class: 'muted' }, 'Tap one piece, then another. Tap a word to undo.'),
           h('div', { class: 'chips' }, ...joined.map((w, k) => button(w.replace('+', ''), () => { joined.splice(k, 1); render(); }, 'chip joined'))),
         );
       };
@@ -83,11 +84,11 @@ function widget(e: Evidence): HTMLElement {
         if (mirrored) b = flipH(b);
         if (flipped) b = flipV(b);
         draw(
-          ...(over ? [h('small', {}, 'B laid over A'), pixels(stack(e.a, b))] : [h('small', {}, 'Plate A'), pixels(e.a), h('small', {}, 'Plate B'), pixels(b)]),
+          ...(over ? [h('small', {}, 'B on top of A'), pixels(stack(e.a, b))] : [h('small', {}, 'Photo A'), pixels(e.a), h('small', {}, 'Photo B'), pixels(b)]),
           h('div', { class: 'tools' },
-            button(over ? 'Separate' : 'Overlay', () => { over = !over; render(); }, 'btn', { 'data-testid': 'overlay' }),
-            button('Mirror B', () => { mirrored = !mirrored; render(); }, 'btn', { 'data-testid': 'mirror' }),
-            button('Flip B', () => { flipped = !flipped; render(); }, 'btn', { 'data-testid': 'flip' })),
+            button(over ? 'Show apart' : 'Put B on A', () => { over = !over; render(); }, 'btn', { 'data-testid': 'overlay' }),
+            button('Flip ↔', () => { mirrored = !mirrored; render(); }, 'btn', { 'data-testid': 'mirror' }),
+            button('Flip ↕', () => { flipped = !flipped; render(); }, 'btn', { 'data-testid': 'flip' })),
         );
       };
       render();
@@ -102,7 +103,7 @@ function widget(e: Evidence): HTMLElement {
           button(i === e.start ? '◉' : ch, () => { path = path.includes(i) ? path.filter((x) => x !== i) : [...path, i]; render(); },
             `gc${path.includes(i) ? ' trap' : ''}${i === e.start ? ' raven' : ''}`,
             { 'aria-label': i === e.start ? 'The raven, start' : `Row ${Math.floor(i / size) + 1} column ${(i % size) + 1}: ${ch}` }))),
-        h('p', { class: 'muted' }, 'North is up. Tap lamps to note their letters.'),
+        h('p', { class: 'muted' }, 'Tap squares to collect their letters. Tap again to remove.'),
         h('p', { class: 'collected' }, path.map((i) => letters[i]).join(' ') || '—'),
       );
       render();
@@ -154,20 +155,13 @@ export class FileScreen {
       ev.preventDefault();
       this.attempt(input);
     });
-    const tabs = h('div', { class: 'chips', role: 'tablist' });
-    const stage = h('div', {});
-    // Exhibits are built once so half-finished work survives switching between them.
-    const exhibits = file.evidence.map(widget);
-    const show = (k: number) => {
-      tabs.replaceChildren(...file.evidence.map((e, i) => button(e.title, () => show(i), i === k ? 'chip on' : 'chip', { role: 'tab', 'aria-selected': String(i === k), 'data-testid': `exhibit-${i}` })));
-      stage.replaceChildren(exhibits[k]!);
-    };
-    show(0);
     this.drawHints();
     deps.root.replaceChildren(h('section', { class: 'screen' },
       h('header', { class: 'top' }, button('‹', () => deps.onBack(), 'icon', { 'aria-label': 'Back' }), h('h1', {}, `File ${ROMAN[index]}`), h('span')),
       h('main', { class: 'content file' },
-        h('h2', {}, file.title), h('p', { class: 'muted' }, file.brief), tabs, stage, form, this.note, this.hintBox),
+        h('h2', {}, file.title), h('p', { class: 'muted' }, file.brief),
+        h('div', { class: 'todo' }, h('h2', {}, 'What to do'), h('ol', {}, ...file.steps.map((t) => h('li', {}, t)))),
+        ...file.evidence.map(widget), form, this.note, this.hintBox),
       this.overlay));
     track('challenge_started', { id: `file-${index + 1}`, mode: 'files' });
   }
@@ -191,7 +185,7 @@ export class FileScreen {
     const guess = normalise(input.value);
     if (!guess) return;
     if (guess !== file.answer) {
-      this.note.textContent = 'The lock does not move.';
+      this.note.textContent = 'Wrong word. Read “What to do” again, or take a hint.';
       input.classList.remove('wrong');
       void input.offsetWidth;
       input.classList.add('wrong');

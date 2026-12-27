@@ -263,6 +263,10 @@ h2.family { text-align: left; margin-bottom: 8px; }
 .case-screen .sheet p { text-align: left; }
 
 /* Lamplighter files */
+.todo { border-left: 3px solid var(--signal); padding: 4px 14px; }
+.todo h2 { text-align: left; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--signal); }
+.todo ol { margin: 6px 0 0; padding-left: 18px; }
+.todo li { margin-bottom: 4px; }
 .shelf { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
 .folder { display: grid; grid-template-columns: 44px 1fr auto; align-items: center; min-height: 52px; padding: 0 4px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
 .folder b { color: var(--muted); font-weight: 500; }

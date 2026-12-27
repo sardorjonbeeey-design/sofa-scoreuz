@@ -26,13 +26,13 @@ describe('lamplighter files', () => {
     const { grid, start } = ev(3, 'route');
     let [r, c] = [Math.floor(start / 6), start % 6];
     let word = '';
-    for (const leg of note(3, 'Lamp round')[1]!.split('·')) {
-      for (const step of leg.trim().split(' ')) {
-        const n = Number(step.slice(1));
-        // reversed: north walks south, east walks west
-        if (step[0] === 'N') r += n;
-        else if (step[0] === 'S') r -= n;
-        else if (step[0] === 'E') c -= n;
+    for (const line of note(3, 'Route')) {
+      for (const [, dir, count] of line.matchAll(/(North|South|East|West) (\d)/g)) {
+        const n = Number(count);
+        // opposite: north walks down, east walks left
+        if (dir === 'North') r += n;
+        else if (dir === 'South') r -= n;
+        else if (dir === 'East') c -= n;
         else c += n;
         expect(r >= 0 && r < 6 && c >= 0 && c < 6).toBe(true);
       }
@@ -46,7 +46,7 @@ describe('lamplighter files', () => {
   });
   it('VI: the two key halves read the lid', () => {
     const key = new Map<string, string>(KEY_LEFT);
-    const right = ['H', 'I', 'D'];
+    const right = ['H', 'I', 'D']; // after G, 9th letter, first of DOOR
     KEY_RIGHT.forEach(([g], i) => key.set(g, right[i]!));
     expect(ev(5, 'glyphs').message.map((g) => key.get(g)).join('')).toBe(FILES[5]!.answer);
   });

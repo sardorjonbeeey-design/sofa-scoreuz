@@ -303,12 +303,7 @@ const total = await (async () => {
   await f.screenshot({ path: `${shots}shelf.png` });
   await f.getByTestId('open-next').click();
   for (const [i, answer] of answers.entries()) {
-    const tabs = await f.getByRole('tab').count();
-    for (let k = 0; k < tabs; k++) {
-      await f.getByTestId(`exhibit-${k}`).click();
-      check(!(await f.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `file ${i + 1} exhibit ${k} overflows`);
-    }
-    await f.getByTestId('exhibit-0').click();
+    check(!(await f.evaluate(() => document.documentElement.scrollWidth > innerWidth)), `file ${i + 1} overflows`);
     if (i === 2) for (const id of ['mirror', 'flip', 'overlay']) await f.getByTestId(id).click();
     if (i === 4) for (let n = 0; n < 6; n++) await f.getByTestId('wheel-back').click();
     if (i === 4) check((await f.locator('.cipher').textContent()).startsWith('READ THE FIRST'), 'wheel does not decode');
