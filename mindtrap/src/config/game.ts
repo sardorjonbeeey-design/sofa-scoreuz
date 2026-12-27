@@ -1,5 +1,5 @@
 export const GameConfig = {
-  version: '1.1.0',
+  version: '1.2.0',
   contentVersion: 1,
   quickRounds: 5,
   dailyRounds: 5,

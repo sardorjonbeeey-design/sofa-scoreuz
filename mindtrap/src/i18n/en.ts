@@ -31,7 +31,7 @@ export const en = {
   privacyBody: 'MINDTRAP stores your progress and settings only on this device. It has no accounts, ads or analytics services and does not send your data anywhere. Sharing a result uses the app you choose. "Delete my data" in Settings removes everything.',
   termsBody: 'MINDTRAP is a game for entertainment. Scores measure performance in this game only: they are not an IQ, medical or scientific assessment. The game is provided as is.',
   errorTitle: 'Something went wrong', errorBody: 'Your saved results are safe. Try again.',
-  explain: 'Tip',
+  explain: 'Tip', new: 'NEW', train: 'Train',
   quick: 'Quick Trap', on: 'ON', off: 'OFF', endlessTime: '2–10 min', dailyTime: '1–3 min', practiceTime: '~30 s',
   achFirstFive: 'First Five', achFirstFiveHow: 'Answer five challenges',
   achSharpEyes: 'Sharp Eyes', achSharpEyesHow: 'Three observation challenges correct in a row',

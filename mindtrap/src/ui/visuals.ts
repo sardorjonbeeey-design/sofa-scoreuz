@@ -51,7 +51,7 @@ export function itemContent(item: Item): HTMLElement {
     const slot = h('span', { class: 'glyph', 'data-glyph': JSON.stringify(item.glyphs[0]) });
     box.append(slot);
   } else if (item.text) {
-    box.append(h('span', { class: item.text.length > 8 ? 'text long' : 'text' }, item.text));
+    box.append(h('span', { class: item.text.length > 8 ? 'text long' : item.text.length > 4 ? 'text word' : 'text' }, item.text));
   }
   if (item.caption) box.append(h('span', { class: 'caption' }, item.caption));
   return box;

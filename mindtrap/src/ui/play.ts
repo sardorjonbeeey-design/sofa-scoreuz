@@ -10,6 +10,7 @@ import { getStage } from '../rendering/stageRenderer';
 import type { Feedback } from '../audio/audio';
 import type { Storage } from '../services/storage';
 import { button, h } from './dom';
+import { confetti, mascot } from './decor';
 import { itemContent, paintGlyphs } from './visuals';
 
 export interface PlayDeps {
@@ -22,7 +23,7 @@ export interface PlayDeps {
 }
 
 /** Family tint: identity only, never needed to find an answer. */
-const ACCENT: Record<Family, Color> = { observe: 'cyan', react: 'amber', remember: 'lime', adapt: 'cyan', think: 'white' };
+const ACCENT: Record<Family, Color> = { observe: 'cyan', react: 'amber', remember: 'lime', adapt: 'white', think: 'cyan' };
 
 const INPUT_LOCK_MS = 160;
 const SWIPE_PX = 40;
@@ -39,6 +40,7 @@ export class PlayController {
   private overlay = h('div', { class: 'overlay', hidden: true });
   private lockedUntil = 0;
   private renderKey = '';
+  private screenEl!: HTMLElement;
   private lastPainted = '';
   private swipeFrom: { x: number; y: number; index: number } | null = null;
   private disposed = false;
@@ -49,7 +51,7 @@ export class PlayController {
     stage.addEventListener('pointerdown', (e) => this.swipeStart(e));
     stage.addEventListener('pointerup', (e) => this.swipeEnd(e));
     deps.root.replaceChildren(
-      h('section', { class: 'screen play' }, this.head, h('div', { class: 'timer' }, h('div', { class: 'track' }, this.bar), this.clock), stage, this.overlay),
+      (this.screenEl = h('section', { class: 'screen play' }, this.head, h('div', { class: 'timer' }, h('div', { class: 'track' }, this.bar), this.clock), stage, this.overlay)),
     );
     this.ticker = setInterval(() => this.tick(), 50);
     document.addEventListener('visibilitychange', this.onVisibility);
@@ -125,6 +127,7 @@ export class PlayController {
       return;
     }
     this.renderKey = '';
+    this.screenEl.dataset.family = round.def.family;
     this.runner = new ChallengeRunner(round.def, round.puzzle, (v) => this.render(v));
     track('challenge_started', { id: round.def.id, mode: this.session.mode });
     if (this.deps.storage.data.answered === 0) track('first_challenge_started');
@@ -170,7 +173,9 @@ export class PlayController {
     const right = s.mode === 'practice' ? '' : `${s.score} · ×${s.streak}`;
     this.head.replaceChildren(
       button('✕', () => this.deps.onExit(), 'icon', { 'aria-label': t('exit') }),
-      h('div', { class: 'progress' }, h('strong', {}, status), h('small', {}, right)),
+      h('div', { class: 'progress' }, h('strong', {}, status), h('small', {}, right),
+        s.length && s.length > 1 ? h('span', { class: 'pips', 'aria-hidden': 'true' },
+          ...Array.from({ length: s.length }, (_, i) => h('i', { class: s.outcomes[i] ? (s.outcomes[i]!.correct ? 'ok' : 'no') : i === s.outcomes.length ? 'now' : '' }))) : null),
       button('❚❚', () => this.pause(), 'icon', { 'aria-label': t('pause') }),
     );
   }
@@ -294,6 +299,8 @@ export class PlayController {
       this.nextRound();
     };
     const nodes: HTMLElement[] = [
+      ...(outcome.correct && !this.deps.storage.data.settings.reducedMotion ? [confetti()] : []),
+      mascot(outcome.correct ? 'happy' : 'sad'),
       h('div', { class: `verdict ${outcome.correct ? 'good' : 'bad'}` }, h('span', { 'aria-hidden': 'true' }, icon), h('h1', {}, title)),
     ];
     if (points) nodes.push(h('p', { class: 'points' }, `+${points}`));
@@ -313,6 +320,7 @@ export class PlayController {
 
   private showOverlay(...nodes: HTMLElement[]): void {
     this.overlay.replaceChildren(h('div', { class: 'sheet', role: 'dialog' }, ...nodes));
+    this.overlay.dataset.family = this.runner?.def.family;
     this.overlay.hidden = false;
   }
 

@@ -12,7 +12,7 @@ import { ACHIEVEMENTS, AVATARS, THEMES, levelOf, playtestReport, startDaily, the
 import { shareText } from '../services/share';
 import { Storage } from '../services/storage';
 import { button, h } from './dom';
-import { ambient, countUp, dot } from './decor';
+import { ambient, confetti, countUp, icon, mascot, stars, type IconName } from './decor';
 import { PlayController } from './play';
 
 type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play';
@@ -88,8 +88,8 @@ export class App {
     const isTab = nav.some(([s]) => s === this.screen);
     this.root.replaceChildren(
       h('section', { class: `screen view-${this.screen}` },
-        this.screen === 'home' ? ambient() : null,
-        h('header', { class: 'top' }, isTab ? h('span') : button('‹', () => this.back(), 'icon', { 'aria-label': t('back') }), h('h1', {}, title), h('span')),
+        ambient(),
+        h('header', { class: 'top' }, isTab ? h('span') : button('‹', () => this.back(), 'icon', { 'aria-label': t('back') }), h('h1', { class: this.screen === 'home' ? 'logo' : '' }, title), h('span')),
         h('main', { class: 'content' }, ...content.filter((c): c is Node => !!c)),
         h('nav', { class: 'tabs' }, ...nav.map(([s, icon, label]) =>
           h('button', { type: 'button', class: s === this.screen ? 'on' : '', 'aria-current': s === this.screen ? 'page' : undefined, onclick: () => this.go(s) }, h('span', { 'aria-hidden': 'true' }, icon), label)))),
@@ -97,7 +97,8 @@ export class App {
   }
 
   private card(title: string, sub: string, onclick: () => void, id: string): HTMLElement {
-    return h('button', { type: 'button', class: 'mode-card', onclick, 'data-testid': id }, h('strong', {}, title), h('small', {}, sub));
+    const art: IconName = id === 'play' ? 'bolt' : id === 'daily' ? 'calendar' : id === 'endless' ? 'infinity' : 'target';
+    return h('button', { type: 'button', class: `mode-card m-${id}`, onclick, 'data-testid': id }, icon(art), h('strong', {}, title), h('small', {}, sub));
   }
 
   private playButton(): HTMLElement {
@@ -108,18 +109,22 @@ export class App {
   private home(): void {
     const d = this.storage.data;
     const done = d.daily[dateKey()];
+    const level = levelOf(d.xp);
     this.page('MINDTRAP',
       h('div', { class: 'status' },
-        button(`${AVATARS[d.avatar] ?? AVATARS[0]} ${d.name || t(titleFor(levelOf(d.xp)))}`, () => this.go('profile'), 'chip'),
-        h('span', { class: 'chip' }, `🔥 ${d.streak.days} · ${done ? '✓' : '○'} ${t('daily')}`),
+        h('button', { type: 'button', class: 'hud', onclick: () => this.go('profile') },
+          h('b', {}, String(level)),
+          h('span', {}, d.name || t(titleFor(level)), h('span', { class: 'xp' }, h('i', { style: `width:${d.xp % GameConfig.xpPerLevel}%` })))),
+        h('span', { class: 'chip flame', 'aria-label': `${t('streak')} ${d.streak.days}` }, `🔥 ${d.streak.days}`),
         button('⚙', () => this.go('settings'), 'chip', { 'aria-label': t('settings') })),
-      h('div', { class: 'brand' }, emblem(), h('p', { class: 'tagline' }, t('tagline'))),
-      d.onboarded ? null : h('p', { class: 'dot-hint' }, dot(), t('onboarding')),
+      h('div', { class: 'brand' },
+        h('div', { class: 'orbit' }, mascot('happy', 'big')),
+        d.onboarded ? h('p', { class: 'tagline' }, t('tagline')) : h('p', { class: 'bubble' }, t('onboarding'))),
       this.playButton(),
-      this.card(t('daily'), done ? `✓ ${done.score}` : t('dailySub'), () => this.go('daily'), 'daily'),
-      h('div', { class: 'pair-row' },
-        this.card(t('endless'), `${t('best')}: ${d.best.endless}`, () => this.startSession('endless'), 'endless'),
-        this.card(t('practice'), t('practiceSub'), () => this.go('challenges'), 'practice')),
+      h('div', { class: 'trio' },
+        this.card(t('daily'), done ? `✓ ${done.score}` : t('new'), () => this.go('daily'), 'daily'),
+        this.card(t('endless'), `${t('best')} ${d.best.endless}`, () => this.startSession('endless'), 'endless'),
+        this.card(t('practice'), t('train'), () => this.go('challenges'), 'practice')),
       button(t('modes'), () => this.go('modes'), 'link'));
   }
 
@@ -179,6 +184,8 @@ export class App {
     };
     const best = unranked ? d.best.daily : d.best[mode === 'practice' ? 'quick' : mode];
     this.page(MODE_NAME[mode](),
+      unranked ? null : stars(s.accuracy >= 1 ? 3 : s.accuracy >= 0.7 ? 2 : s.accuracy >= 0.4 ? 1 : 0),
+      s.accuracy >= 0.7 && !d.settings.reducedMotion ? confetti() : null,
       h('div', { class: 'score', 'data-testid': 'score' }, h('small', {}, t('score')), countUp(s.score, this.storage.data.settings.reducedMotion)),
       result?.newBest ? h('p', { class: 'badge' }, `★ ${t('newBest')}`) : null,
       h('div', { class: 'stats' },
@@ -186,7 +193,7 @@ export class App {
         stat(t('avgTime'), s.correct ? `${(s.avgMs / 1000).toFixed(1)}s` : '–'), stat(t('bestFamily'), s.bestFamily ? t(s.bestFamily) : '–'),
         stat(t('streak'), String(d.streak.days)), stat(t('answerStreak'), String(s.longestStreak)),
         stat(t('personalBest'), String(best)), stat(t('level'), String(levelOf(d.xp)))),
-      h('div', { class: 'dot-hint' }, dot(s.correct === s.total ? 'happy' : 'think'), h('p', {}, h('b', {}, t(s.correct === s.total ? 'dotWin' : s.accuracy >= 0.6 ? 'dotGood' : 'dotTry')), ` ${insight}`)),
+      h('div', { class: 'dot-hint' }, mascot(s.accuracy >= 0.6 ? 'happy' : 'sad'), h('p', {}, h('b', {}, t(s.correct === s.total ? 'dotWin' : s.accuracy >= 0.6 ? 'dotGood' : 'dotTry')), ` ${insight}`)),
       ...unlocked.map((id) => h('p', { class: 'badge' }, `🏅 ${t('unlocked')}: ${t(ACHIEVEMENTS[id][0])}`)),
       mode === 'daily'
         ? button(t('dailyPractice'), () => this.startSession('daily', undefined, true), 'btn primary')

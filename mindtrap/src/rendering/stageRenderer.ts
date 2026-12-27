@@ -1,6 +1,6 @@
 import {
-  BufferGeometry, Float32BufferAttribute, Mesh, MeshBasicMaterial, OrthographicCamera, Path, Points,
-  PointsMaterial, Scene, Shape as ThreeShape, ShapeGeometry, Vector2, WebGLRenderer,
+  AmbientLight, BufferGeometry, Color, DirectionalLight, ExtrudeGeometry, Float32BufferAttribute, Material, Mesh, MeshBasicMaterial,
+  MeshPhongMaterial, OrthographicCamera, Path, Points, PointsMaterial, Scene, Shape as ThreeShape, Vector2, WebGLRenderer,
 } from 'three';
 import type { Glyph, Shape } from '../engine/types';
 import { COLORS, HOLE_SCALE, OUTLINES } from './shapes';
@@ -13,7 +13,7 @@ export interface Placement {
   radius: number;
 }
 
-const PARTICLES = 28;
+const PARTICLES = 36;
 
 export interface StageRenderer {
   readonly canvas: HTMLCanvasElement | null;
@@ -27,9 +27,9 @@ class ThreeStage implements StageRenderer {
   readonly canvas: HTMLCanvasElement;
   private renderer: WebGLRenderer;
   private scene = new Scene();
-  private camera = new OrthographicCamera(0, 1, 0, -1, -10, 10);
-  private geometries = new Map<string, ShapeGeometry>();
-  private materials = new Map<string, MeshBasicMaterial>();
+  private camera = new OrthographicCamera(0, 1, 0, -1, -500, 500);
+  private geometries = new Map<string, ExtrudeGeometry>();
+  private materials = new Map<string, Material>();
   private spinning: { mesh: Mesh; base: number; speed: number }[] = [];
   private particles: Points;
   private velocity = new Float32Array(PARTICLES * 2);
@@ -48,13 +48,16 @@ class ThreeStage implements StageRenderer {
     this.canvas.setAttribute('aria-hidden', 'true');
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(new Float32Array(PARTICLES * 3), 3));
-    this.particles = new Points(geo, new PointsMaterial({ color: COLORS.lime, size: 6, sizeAttenuation: false }));
+    this.particles = new Points(geo, new PointsMaterial({ color: '#ffd23f', size: 9, sizeAttenuation: false }));
     this.particles.visible = false;
     this.particles.frustumCulled = false;
     this.scene.add(this.particles);
+    const sun = new DirectionalLight(0xffffff, 1.6);
+    sun.position.set(-0.5, 0.9, 1);
+    this.scene.add(new AmbientLight(0xffffff, 1.9), sun);
   }
 
-  private geometry(shape: Shape, hollow: boolean): ShapeGeometry {
+  private geometry(shape: Shape, hollow: boolean): ExtrudeGeometry {
     const key = `${shape}:${hollow}`;
     let geo = this.geometries.get(key);
     if (!geo) {
@@ -62,28 +65,33 @@ class ThreeStage implements StageRenderer {
       const points = OUTLINES[shape].map(([x, y]) => new Vector2(x, -y));
       const s = new ThreeShape(points);
       if (hollow) s.holes.push(new Path(points.map((p) => p.clone().multiplyScalar(HOLE_SCALE[shape]))));
-      geo = new ShapeGeometry(s);
+      geo = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.07, bevelOffset: -0.07, bevelSegments: 3 });
       this.geometries.set(key, geo);
     }
     return geo;
   }
 
-  private material(color: string): MeshBasicMaterial {
-    let mat = this.materials.get(color);
+  private material(color: string, base: boolean): Material {
+    const key = `${color}:${base}`;
+    let mat = this.materials.get(key);
     if (!mat) {
-      mat = new MeshBasicMaterial({ color });
-      this.materials.set(color, mat);
+      mat = base
+        ? new MeshBasicMaterial({ color: new Color(color).multiplyScalar(0.42) })
+        : new MeshPhongMaterial({ color, emissive: new Color(color).multiplyScalar(0.08), shininess: 70, specular: 0x666666 });
+      this.materials.set(key, mat);
     }
     return mat;
   }
 
-  private add(shape: Shape, hollow: boolean, color: string, p: Placement, radius: number): Mesh {
-    const mesh = new Mesh(this.geometry(shape, hollow), this.material(color));
-    mesh.position.set(p.x, -p.y, 0);
-    mesh.scale.set(radius, radius, 1);
-    mesh.rotation.z = -((p.glyph.rot ?? 0) * Math.PI) / 180;
-    this.scene.add(mesh);
-    return mesh;
+  private add(shape: Shape, hollow: boolean, color: string, p: Placement, radius: number, lift = 0): Mesh[] {
+    return [false, true].map((base) => {
+      const mesh = new Mesh(this.geometry(shape, hollow), this.material(color, base));
+      mesh.position.set(p.x, -p.y - (base ? p.radius * 0.11 : 0), base ? -radius : lift);
+      mesh.scale.set(radius, radius, radius * 0.6);
+      mesh.rotation.z = -((p.glyph.rot ?? 0) * Math.PI) / 180;
+      this.scene.add(mesh);
+      return mesh;
+    });
   }
 
   draw(width: number, height: number, placements: Placement[]): void {
@@ -98,9 +106,9 @@ class ThreeStage implements StageRenderer {
       const fill = p.glyph.fill ?? 'solid';
       const color = COLORS[p.glyph.color ?? 'cyan'];
       const radius = p.radius * (p.glyph.size ?? 1);
-      const mesh = this.add(p.glyph.shape, fill !== 'solid', color, p, radius);
-      if (fill === 'dot') this.add('circle', false, color, p, radius * 0.24);
-      if (p.glyph.spin) this.spinning.push({ mesh, base: mesh.rotation.z, speed: (p.glyph.spin * Math.PI) / 180 });
+      const meshes = this.add(p.glyph.shape, fill !== 'solid', color, p, radius);
+      if (fill === 'dot') this.add('circle', false, color, p, radius * 0.24, radius);
+      if (p.glyph.spin) for (const mesh of meshes) this.spinning.push({ mesh, base: mesh.rotation.z, speed: (p.glyph.spin * Math.PI) / 180 });
     }
     this.spun = 0;
     this.lastTime = 0;
@@ -126,7 +134,7 @@ class ThreeStage implements StageRenderer {
     this.frame = 0;
     this.spinning = [];
     this.particles.visible = false;
-    for (const child of this.scene.children.slice()) if (child !== this.particles) this.scene.remove(child);
+    for (const child of this.scene.children.slice()) if (child instanceof Mesh) this.scene.remove(child);
     this.render();
   }
 
