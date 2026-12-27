@@ -17,3 +17,13 @@ Each entry: date posted, text used, translator/publisher, URL, how it was verifi
 - Text on story: «Ey Robbim, meni va zurriyotlarimni namozni toʻkis ado etadiganlardan qilgin.»
 - Source: quran.com Uzbek translation (translations=55, quran.uz.sodik) https://quran.com/ibrahim/40/translations/uz?translations=55 , scraped 2026-12-27; only change: ` -> ʻ.
 - Arabic matches the same page. Old story text («Rabbim, meni namozni toʻkis ado etuvchi qil, zurriyotimni ham.») was my paraphrase and was replaced before posting.
+
+## 2026-12-27 · reel-dec27 (series part 2, Niso 4:21)
+- Text in reel/caption: «Va qanday ham olursiz?! Axir, bir-biringizga qovushdingiz va ular sizdan mustahkam ahdu paymon olganlar-ku?!»
+- Source: quran.com Uzbek translation (translations=55) https://quran.com/an-nisa/21/translations/uz?translations=55 , scraped 2026-12-27; copied exactly. Arabic from quran.com/4:21.
+- Replaces the earlier stored wording («Va juftlaringiz sizlardan mustahkam ahd olishgan.» / "Alloh guvoh boʻlgan vaʼda"), which was my own text.
+
+## 2026-12-27 · stories for 2026-12-28 (part 3, Tahrim 66:11 and Oli Imron 3:8)
+- story-dec28-1: «Robbim, menga Oʻz huzuringda, jannatda bir uy bino qilgin.» - quran.com Uzbek https://quran.com/at-tahrim/11/translations/uz?translations=55 (quoted du'a inside the verse; ` -> ʻ), scraped 2026-12-27. Replaced my paraphrase «Rabbim, Oʻz huzuringda, jannatda men uchun bir uy qur.»
+- story-dec28-3: «Ey Robbimiz, bizni hidoyat qilganingdan soʻng qalblarimizni ogʻdirmagin va bizga Oʻz huzuringdan rahmat ato qilgin.» - quran.com Uzbek https://quran.com/ali-imran/8/translations/uz?translations=55 (first sentence of the verse), scraped 2026-12-27. Replaced my paraphrase.
+- story-dec28-2: plain question, no verse/hadith, no source needed.

@@ -1,0 +1,90 @@
+{
+  "id": "daily-dec27-ahd",
+  "scene": "land",
+  "scene_t": 6.13,
+  "duration": 24.04,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "وَأَخَذْنَ مِنكُم مِّيثَاقًا غَلِيظًا",
+    "arabic_highlight": "مِّيثَاقًا",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Niso surasi · 4:21",
+    "arabic_size": 50,
+    "series": "Nikoh oyatlari · 2",
+    "highlight_at": 9.28,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 3.04,
+      "text": "Nikoh kunidagi ahdingizni eslaysizmi?",
+      "highlight": [
+        "ahdingizni"
+      ]
+    },
+    {
+      "start": 3.08,
+      "end": 6.08,
+      "text": "Qurʼonda juftlik haqida\nshunday deyiladi:"
+    },
+    {
+      "start": 6.13,
+      "end": 14.0,
+      "text": "«Va qanday ham olursiz?!\nAxir, bir-biringizga\nqovushdingiz va ular\nsizdan mustahkam ahdu\npaymon olganlar-ku?!»",
+      "highlight": [
+        "mustahkam"
+      ]
+    },
+    {
+      "start": 14.64,
+      "end": 18.88,
+      "text": "Niso surasi,\ntoʻrtinchi suraning\nyigirma birinchi\noyati."
+    },
+    {
+      "start": 18.96,
+      "end": 21.28,
+      "text": "Bu oyatni\njuftingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 21.38,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_houses",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 56,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
