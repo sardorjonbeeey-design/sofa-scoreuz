@@ -110,7 +110,7 @@ function make(kind: 'roll' | 'shield', stage: number): Level {
         done = { ...level, gems: two };
         if (!both(done, path)) continue;
       }
-      if (robust(done, path, 20) < 0.9) continue;
+      if (robust(done, path, 40) < 0.95) continue;
       console.log(kind, stage, n);
       return { ...done, solution: path };
     }
