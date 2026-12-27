@@ -241,3 +241,23 @@ h2.family { text-align: left; margin-bottom: 8px; }
 .reduced *, .reduced *::before, .reduced *::after { animation: none !important; transition: none !important; }
 .reduced .banner.go { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+
+/* Liar grid */
+.case-row { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; min-height: 62px; padding: 8px 16px; text-align: left; }
+.case-row span { font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.case-row small { color: var(--muted); font-size: 12px; }
+.case-screen { min-height: 100dvh; }
+.content.case { justify-content: center; gap: 10px; }
+.grid { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)) 30px; gap: 4px; width: 100%; max-width: min(440px, 62dvh); margin: 0 auto; align-items: center; }
+.gc { aspect-ratio: 1; min-width: 0; min-height: 0; padding: 0; border-radius: 3px; font-size: clamp(18px, 6vw, 26px); font-variant-numeric: tabular-nums; }
+.gc:disabled { opacity: 1; }
+.gc.sensor { background: var(--bg); border-color: var(--muted); border-radius: 50%; font-weight: 700; }
+.gc.sensor.accused { border: 3px solid var(--signal); color: var(--signal); text-decoration: line-through; }
+.gc.trap { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.gc.safe { color: var(--muted); }
+.line { text-align: center; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.line.full { color: var(--ok); }
+.line.over { color: var(--signal); font-weight: 700; }
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.tools .btn { min-height: 48px; padding: 6px; }
+.case-screen .sheet p { text-align: left; }

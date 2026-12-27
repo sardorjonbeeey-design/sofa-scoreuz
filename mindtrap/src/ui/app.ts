@@ -17,16 +17,18 @@ import { PlayController } from './play';
 import { ArcadeScreen } from '../arcade/screen';
 import { hub, shop, type HubDeps } from '../arcade/hub';
 import { skinOf } from '../arcade/meta';
+import { CaseScreen, lobby, rules } from '../logic/screen';
+import { Case } from '../logic/case';
 
-type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade';
+type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade' | 'lab' | 'how' | 'case';
 
 const MODE_NAME: Record<Mode, () => string> = { quick: () => t('quick'), practice: () => t('practice'), endless: () => t('endless'), daily: () => t('daily') };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const randomSeed = () => (Math.random() * 2 ** 32) >>> 0;
 
 const emblem = (cls = 'emblem') => {
-  const el = h('div', { class: cls, role: 'img', 'aria-label': 'MINDTRAP' });
-  el.innerHTML = '<svg viewBox="0 0 100 100"><path d="M50 6 88 28v44L50 94 12 72V28Z" fill="none" stroke="#C7F464" stroke-width="7" stroke-linejoin="round"/><path d="M50 6v24M88 72 66 60M12 72l22-12" stroke="#C7F464" stroke-width="7"/><path d="M50 32 68 50 50 68 32 50Z" fill="#55D6E8"/></svg>';
+  const el = mascot('happy', cls);
+  el.setAttribute('aria-label', 'MINDTRAP');
   return el;
 };
 
@@ -35,6 +37,7 @@ export class App {
   private feedback = new Feedback();
   private play: PlayController | null = null;
   private arcade: ArcadeScreen | null = null;
+  private caseScreen: CaseScreen | null = null;
   private screen: Screen = 'home';
   private refresh: ReturnType<typeof setInterval> | null = null;
 
@@ -56,6 +59,7 @@ export class App {
 
   back(): void {
     if (this.screen === 'arcade') this.arcade?.pause();
+    else if (this.screen === 'case') this.go('home');
     else if (this.screen === 'play') this.play?.pause();
     else if (this.screen === 'home') void CapApp.exitApp();
     else this.go(this.screen === 'privacy' || this.screen === 'terms' ? 'settings' : 'home');
@@ -72,6 +76,8 @@ export class App {
   }
 
   private stopPlay(): void {
+    this.caseScreen?.dispose();
+    this.caseScreen = null;
     this.arcade?.dispose();
     this.arcade = null;
     this.play?.dispose();
@@ -85,7 +91,7 @@ export class App {
     this.applySettings();
     this.screen = screen;
     const views: Partial<Record<Screen, () => void>> = {
-      home: () => this.home(), shop: () => this.page('Accent', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
+      home: () => this.home(), lab: () => this.page('Arcade', ...hub(this.hubDeps())), how: () => this.page('How it works', ...rules()), shop: () => this.page('Accent', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
       profile: () => this.profile(), settings: () => this.settings(), daily: () => this.daily(),
       privacy: () => this.page(t('privacy'), h('p', {}, t('privacyBody'))), terms: () => this.page(t('terms'), h('p', {}, t('termsBody'))),
     };
@@ -112,7 +118,23 @@ export class App {
   }
 
   private home(): void {
-    this.page('MINDTRAP', ...hub(this.hubDeps()));
+    this.page('MINDTRAP', ...lobby(this.storage, {
+      open: (c) => this.openCase(c), arcade: () => this.go('lab'), settings: () => this.go('settings'), how: () => this.go('how'),
+    }));
+  }
+
+  private openCase(c: Case): void {
+    this.stopPlay();
+    this.screen = 'case';
+    this.caseScreen = new CaseScreen({
+      root: this.root, storage: this.storage, feedback: this.feedback,
+      onBack: () => this.go('home'),
+      onNext: (tier) => this.openCase(new Case(tier, randomSeed())),
+    }, c);
+  }
+
+  debugLogic() {
+    return this.caseScreen?.debug() ?? null;
   }
 
   private modes(): void {
@@ -138,7 +160,7 @@ export class App {
       onClassic: () => this.go('modes'),
       onShop: () => this.go('shop'),
       onSettings: () => this.go('settings'),
-      refresh: () => { if (this.screen === 'home' || this.screen === 'shop') this.go(this.screen); },
+      refresh: () => { if (this.screen === 'lab' || this.screen === 'shop') this.go(this.screen); },
     };
   }
 
@@ -148,7 +170,7 @@ export class App {
     track('mode_selected', { mode: level === null ? 'rush' : 'level' });
     this.arcade = new ArcadeScreen({
       root: this.root, storage: this.storage, feedback: this.feedback,
-      onHome: () => this.go('home'), onPlay: (n) => this.startArcade(n),
+      onHome: () => this.go('lab'), onPlay: (n) => this.startArcade(n),
     }, level);
   }
 

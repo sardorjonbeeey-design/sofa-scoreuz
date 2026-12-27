@@ -19,7 +19,7 @@ async function open(width, height) {
   page.on('console', (m) => m.type() === 'error' && problems.push(`console: ${m.text()}`));
   page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
   await page.goto(url);
-  await page.getByTestId('play').waitFor();
+  await page.getByTestId('arcade').waitFor();
   return { context, page };
 }
 
@@ -76,7 +76,13 @@ async function session(page, rounds, options = {}) {
   }
 }
 
+/** From the home screen into the arcade hub. */
+const lab = async (page) => {
+  if (await page.getByTestId('arcade').count()) await page.getByTestId('arcade').click();
+};
+
 const classic = async (page, id) => {
+  await lab(page);
   await page.getByTestId('classic').click();
   if (id) await page.getByTestId(id).click();
 };
@@ -113,6 +119,7 @@ const total = await (async () => {
   // 1. Quick Trap, replay and persistence.
   const { context, page } = await open(390, 844);
   await page.screenshot({ path: `${shots}home.png` });
+  await lab(page);
   await page.getByTestId('gift').click();
   await page.waitForTimeout(1100);
   await classic(page, 'quick');
@@ -122,7 +129,7 @@ const total = await (async () => {
   check(score >= 500, `quick score ${score}`);
   await page.screenshot({ path: `${shots}results.png` });
   await page.reload();
-  await page.getByTestId('play').waitFor();
+  await page.getByTestId('arcade').waitFor();
   const save = await page.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')));
   check(save.best.quick === score && save.sessions === 1 && save.answered === 5, 'progress did not persist');
 
@@ -161,7 +168,7 @@ const total = await (async () => {
   await page.getByRole('button', { name: 'Settings' }).click();
   await page.getByTestId('sound').click();
   await page.reload();
-  await page.getByTestId('play').waitFor();
+  await page.getByTestId('arcade').waitFor();
   await page.getByRole('button', { name: 'Settings' }).click();
   check((await page.getByTestId('sound').getAttribute('aria-checked')) === 'false', 'sound setting not saved');
   for (const tab of ['Records', 'Profile']) {
@@ -195,6 +202,7 @@ const total = await (async () => {
   // 8. Arcade: levels through the last trap unlock, rewards, revive, shop, rush.
   const run = await open(360, 640);
   const p = run.page;
+  await lab(p);
   await p.screenshot({ path: `${shots}hub.png` });
   await p.getByTestId('gift').click();
   await p.waitForTimeout(1100);
@@ -214,6 +222,8 @@ const total = await (async () => {
   // Force every trap into play, then confirm each fits a small phone.
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mindtrap.save')); s.arcade.level = 40; localStorage.setItem('mindtrap.save', JSON.stringify(s)); });
   await p.reload();
+  await p.getByTestId('arcade').waitFor();
+  await lab(p);
   await p.getByTestId('play').click();
   await arcade(p, { label: 'level 40', check: true });
   await p.getByTestId('next-level').click();
@@ -237,6 +247,49 @@ const total = await (async () => {
   arc = await p.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')));
   check(arc.arcade.skin === 'lime', 'skin not saved');
   await run.context.close();
+  // 9. Liar grid: resume, wrong verdict, solve every tier on a small phone.
+  const lg = await open(360, 640);
+  const g = lg.page;
+  await g.screenshot({ path: `${shots}lobby.png` });
+  const logic = () => g.evaluate(() => window.__logic());
+  const cell = (i) => g.locator(`[data-cell="${i}"]`);
+  const answer = async () => {
+    const v = await logic();
+    for (const i of v.traps) await cell(i).click();
+    await cell(v.liar).click();
+  };
+  for (const tier of ['analyst', 'expert', 'master']) {
+    await g.getByTestId(`tier-${tier}`).click();
+    if (tier === 'analyst') await g.getByTestId('rules-ok').click();
+    await g.getByTestId('submit').click();
+    check((await logic()).done === null, 'empty verdict accepted');
+    const fit = await g.evaluate(() => {
+      const boxes = [...document.querySelectorAll('.gc')].map((b) => b.getBoundingClientRect());
+      return { wide: document.documentElement.scrollWidth > innerWidth, small: boxes.filter((b) => b.width < 40).length };
+    });
+    check(!fit.wide && !fit.small, `${tier}: board does not fit ${JSON.stringify(fit)}`);
+    await g.screenshot({ path: `${shots}case-${tier}.png` });
+    // Leaving and coming back keeps the marks.
+    await cell((await logic()).traps[0]).click();
+    const before = await logic();
+    await g.reload();
+    await g.getByTestId('resume').click();
+    const after = await logic();
+    check(after.marks === before.marks && after.seed === before.seed, `${tier}: progress lost`);
+    await g.getByTestId('undo').count();
+    await g.getByRole('button', { name: 'Clear' }).click();
+    await answer();
+    await g.getByTestId('submit').click();
+    check((await logic()).done === 'solved', `${tier}: not solved`);
+    await g.screenshot({ path: `${shots}solved-${tier}.png` });
+    await g.getByRole('button', { name: 'Home', exact: true }).click();
+  }
+  await g.getByTestId('daily-case').click();
+  await answer();
+  await g.getByTestId('submit').click();
+  const saved = await g.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')).logic);
+  check(saved.streak === 1 && saved.solved.expert === 2 && saved.current === '', `logic save ${JSON.stringify(saved)}`);
+  await lg.context.close();
   return ids.length;
 })().catch((e) => { problems.push(e.message); return 0; });
 
