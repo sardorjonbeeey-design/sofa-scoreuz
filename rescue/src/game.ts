@@ -1,6 +1,6 @@
 import { LEVELS, type Point } from './levels';
 import { extend, length, Sim, starsFor, STEP } from './sim';
-import { scene, stroke as paint } from './draw';
+import { scene, stroke as paint, worldOf } from './draw';
 import { SKINS, store, win, type Save } from './save';
 import { button, h } from './dom';
 import { sound } from './sound';
@@ -38,7 +38,7 @@ export class Game {
       this.canvas,
       h('header', {},
         button('‹', () => deps.onMenu(), 'round', { 'aria-label': 'Menu' }),
-        h('div', { class: 'title' }, h('b', {}, deps.daily ? 'Daily' : `Level ${index + 1}`), h('div', { class: 'ink', role: 'img', 'aria-label': 'Ink left' }, this.ink)),
+        h('div', { class: 'title' }, h('b', {}, deps.daily ? 'Daily' : `Level ${index + 1}`), h('small', {}, worldOf(index).name), h('div', { class: 'ink', role: 'img', 'aria-label': 'Ink left' }, this.ink)),
         button('💡', () => { this.hint = true; }, 'round', { 'aria-label': 'Hint', 'data-testid': 'hint' }),
         button('↻', () => this.retry(), 'round', { 'aria-label': 'Restart', 'data-testid': 'retry' })),
       ...(index === 0 && !deps.save.stars[0] ? [h('p', { class: 'coach' }, '✏️ Draw a line. Pip walks on it!')] : []),
@@ -121,8 +121,13 @@ export class Game {
     if (!this.over && (this.sim.state === 'won' || this.sim.state === 'lost')) this.finish(this.sim.state === 'won');
     this.resize();
     const color = SKINS.find((s) => s.id === this.deps.save.skin)?.color ?? SKINS[0].color;
-    scene(this.ctx, this.sim.level, this.sim, color, this.t);
-    if (this.hint && this.sim.state === 'draw') paint(this.ctx, this.sim.level.solution, '#ffffffdd', [2, 16]);
+    scene(this.ctx, this.sim.level, this.index, this.sim, color, this.t);
+    // Dust kicked up by walking.
+    if (this.sim.state === 'run' && this.sim.ticks % 6 === 0 && Math.abs(this.sim.hero.velocity.y) < 0.4 && this.sim.hero.velocity.x) {
+      const { x, y } = this.sim.hero.position;
+      this.bits.push({ x: x - Math.sign(this.sim.hero.velocity.x) * 10, y: y + 10, vx: -Math.sign(this.sim.hero.velocity.x), vy: -1, life: 18, color: '#ffffffcc' });
+    }
+    if (this.hint && this.sim.state === 'draw') paint(this.ctx, this.sim.level.solution, '#ffffff', [2, 16]);
     if (this.sim.state === 'draw') paint(this.ctx, this.points);
     this.bits = this.bits.filter((b) => (b.life -= 1) > 0);
     for (const b of this.bits) {

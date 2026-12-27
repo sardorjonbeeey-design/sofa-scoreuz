@@ -16,6 +16,7 @@ const page = await browser.newPage({ viewport: { width: 360, height: 640 }, hasT
 page.on('pageerror', (e) => problems.push(e.message));
 page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
 await page.goto('http://localhost:4321/');
+await page.waitForTimeout(600);
 await page.screenshot({ path: `${shots}menu.png` });
 const pip = () => page.evaluate(() => window.__pip());
 
@@ -46,7 +47,7 @@ await page.getByTestId('again').click();
 
 for (const [i, level] of LEVELS.entries()) {
   await draw(level.solution);
-  if (i === 0 || i === 13) {
+  if ([0, 6, 12, 17].includes(i)) {
     await page.waitForTimeout(1300);
     await page.screenshot({ path: `${shots}level-${i + 1}-run.png` });
   }
