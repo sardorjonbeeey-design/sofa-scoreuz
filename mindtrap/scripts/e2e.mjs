@@ -76,11 +76,46 @@ async function session(page, rounds, options = {}) {
   }
 }
 
+const classic = async (page, id) => {
+  await page.getByTestId('classic').click();
+  if (id) await page.getByTestId(id).click();
+};
+
+/** Play an arcade run to its end card. `lose` answers everything wrongly. */
+async function arcade(page, { lose = false, loseAfter = Infinity, label, check: measure = false } = {}) {
+  const kinds = new Set();
+  for (let guard = 0; guard < 2000; guard++) {
+    const v = await page.evaluate(() => window.__arcade());
+    if (!v || v.phase === 'won' || v.phase === 'lost') break;
+    if (v.phase === 'intro' && v.task) await page.getByTestId('trap-ok').click();
+    else if (v.phase !== 'play' || !v.task) await page.waitForTimeout(60);
+    else {
+      const { answer, choices, kind } = v.task;
+      if (measure && !kinds.has(kind)) {
+        kinds.add(kind);
+        await page.waitForTimeout(350);
+        const r = await page.evaluate(() => {
+          const boxes = [...document.querySelectorAll('.a-tile, .ask')].map((e) => e.getBoundingClientRect());
+          return boxes.filter((b) => b.left < -2 || b.right > innerWidth + 2 || b.top < -2 || b.bottom > innerHeight + 2).length;
+        });
+        check(!r, `${label}: ${kind} does not fit`);
+      }
+      const index = lose || v.solved >= loseAfter ? choices.findIndex((_, i) => !answer.includes(i)) : answer[0];
+      if (index === undefined) await page.waitForTimeout(100);
+      else await page.locator(`.board [data-index="${index}"]`).click({ force: true, timeout: 800 }).catch(() => {});
+      await page.waitForTimeout(80);
+    }
+  }
+  await page.locator('.sheet .btn').first().waitFor({ timeout: 4000 });
+}
+
 const total = await (async () => {
   // 1. Quick Trap, replay and persistence.
   const { context, page } = await open(390, 844);
   await page.screenshot({ path: `${shots}home.png` });
-  await page.getByTestId('play').click();
+  await page.getByTestId('gift').click();
+  await page.waitForTimeout(1100);
+  await classic(page, 'quick');
   await session(page, 5, { name: 'quick' });
   await page.waitForTimeout(900); // let the count-up finish
   const score = Number(await page.locator('.score strong').textContent());
@@ -92,7 +127,7 @@ const total = await (async () => {
   check(save.best.quick === score && save.sessions === 1 && save.answered === 5, 'progress did not persist');
 
   // 2. Pause via button and backgrounding.
-  await page.getByTestId('play').click();
+  await classic(page, 'quick');
   await page.getByTestId('go').click();
   await page.getByRole('button', { name: 'Pause' }).click();
   check((await view(page)).state === 'paused', 'pause button');
@@ -108,17 +143,17 @@ const total = await (async () => {
   await page.getByRole('button', { name: 'Quit' }).click();
 
   // 3. Endless ends after three mistakes.
-  await page.getByTestId('endless').click();
+  await classic(page, 'endless');
   await session(page, 3, { name: 'endless', wrong: true });
   await page.getByTestId('score').waitFor();
 
   // 4. Daily: one official attempt.
   await page.getByRole('button', { name: 'Home', exact: true }).last().click();
-  await page.getByTestId('daily').click();
+  await classic(page, 'daily');
   await page.getByTestId('daily-start').click();
   await session(page, 5, { name: 'daily' });
   await page.getByRole('button', { name: 'Home', exact: true }).last().click();
-  await page.getByTestId('daily').click();
+  await classic(page, 'daily');
   check((await page.getByTestId('daily-start').count()) === 0, 'daily can be replayed officially');
 
   // 5. Settings persist; other screens render.
@@ -141,7 +176,7 @@ const total = await (async () => {
   // 6. Every definition through Practice on a small phone.
   const small = await open(360, 640);
   await layout(small.page, 'home 360');
-  await small.page.getByTestId('practice').click();
+  await classic(small.page, 'practice');
   const ids = await small.page.locator('[data-testid]').evaluateAll((els) => els.map((e) => e.dataset.testid).filter((v) => /^[ORMAT]\d-\d$/.test(v)));
   for (const id of ids) {
     await small.page.getByTestId(id).click();
@@ -154,9 +189,54 @@ const total = await (async () => {
   // 7. Works with the network off once loaded.
   const off = await open(412, 915);
   await off.context.setOffline(true);
-  await off.page.getByTestId('play').click();
+  await classic(off.page, 'quick');
   await session(off.page, 5, { name: 'offline' });
   await off.context.close();
+  // 8. Arcade: levels through the last trap unlock, rewards, revive, shop, rush.
+  const run = await open(360, 640);
+  const p = run.page;
+  await p.screenshot({ path: `${shots}hub.png` });
+  await p.getByTestId('gift').click();
+  await p.waitForTimeout(1100);
+  await p.getByTestId('play').click();
+  await arcade(p, { label: 'level 1', check: true });
+  for (let level = 2; level <= 6; level++) {
+    await p.getByTestId('next-level').click();
+    await arcade(p, { label: `level ${level}`, check: true });
+  }
+  await p.getByTestId('arcade-home').click();
+  let arc = await p.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')));
+  check(arc.arcade.level === 7 && arc.arcade.stars['6'] === 3 && arc.arcade.coins > 100, `level progress ${JSON.stringify(arc.arcade)}`);
+  await p.screenshot({ path: `${shots}hub-progress.png` });
+  await p.getByTestId('shop').click();
+  await p.getByTestId('skin-lime').click();
+  await p.getByRole('button', { name: 'Back' }).click();
+  // Force every trap into play, then confirm each fits a small phone.
+  await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('mindtrap.save')); s.arcade.level = 40; localStorage.setItem('mindtrap.save', JSON.stringify(s)); });
+  await p.reload();
+  await p.getByTestId('play').click();
+  await arcade(p, { label: 'level 40', check: true });
+  await p.getByTestId('next-level').click();
+  await arcade(p, { label: 'level 40 loss', lose: true });
+  await p.getByTestId('arcade-home').click();
+  await p.getByTestId('rush').click();
+  await arcade(p, { label: 'rush', lose: true });
+  await p.getByTestId('again').click();
+  await arcade(p, { label: 'rush revive', loseAfter: 4 });
+  const coins = () => p.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')).arcade.coins);
+  const before = await coins();
+  await p.getByTestId('revive').click();
+  await p.waitForTimeout(600);
+  check((await p.evaluate(() => window.__arcade())).phase === 'play', 'revive did not resume');
+  check((await coins()) === before - 30, 'revive price');
+  await p.getByRole('button', { name: 'Pause' }).click();
+  const frozen = await p.evaluate(() => window.__arcade().score);
+  await p.waitForTimeout(6000);
+  check((await p.evaluate(() => window.__arcade().phase)) === 'play' && (await p.evaluate(() => window.__arcade().score)) === frozen, 'arcade pause');
+  await p.getByRole('button', { name: 'Quit' }).click();
+  arc = await p.evaluate(() => JSON.parse(localStorage.getItem('mindtrap.save')));
+  check(arc.arcade.skin === 'lime', 'skin not saved');
+  await run.context.close();
   return ids.length;
 })().catch((e) => { problems.push(e.message); return 0; });
 

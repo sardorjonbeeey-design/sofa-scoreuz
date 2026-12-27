@@ -21,4 +21,4 @@ window.addEventListener('unhandledrejection', fail);
 const app = new App(root);
 app.start();
 
-if (import.meta.env.MODE === 'test') Object.assign(window, { __mt: () => app.debugView() });
+if (import.meta.env.MODE === 'test') Object.assign(window, { __mt: () => app.debugView(), __arcade: () => app.debugArcade() });

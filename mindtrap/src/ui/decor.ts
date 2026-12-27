@@ -7,15 +7,15 @@ const svg = (cls: string, box: string, body: string): HTMLElement => {
 };
 
 /** Dot, the companion: an original gem-shaped sprite. */
-export function mascot(mood: 'happy' | 'sad' = 'happy', size = ''): HTMLElement {
+export function mascot(mood: 'happy' | 'sad' = 'happy', size = '', skin: { main: string; dark: string } = { main: '#4fe0f2', dark: '#17a9c9' }): HTMLElement {
   const mouth = mood === 'happy'
     ? '<path d="M45 70q15 18 30 0z" fill="#2a1466"/><path d="M51 77q9 6 18 0" stroke="#ff6fae" stroke-width="5" fill="none" stroke-linecap="round"/>'
     : '<path d="M47 80q13-12 26 0" stroke="#2a1466" stroke-width="5" fill="none" stroke-linecap="round"/>';
   const eye = (x: number) => `<ellipse cx="${x}" cy="54" rx="10" ry="12" fill="#fff"/><circle cx="${x + 1}" cy="56" r="6" fill="#2a1466"/><circle cx="${x + 3}" cy="53" r="2.4" fill="#fff"/>`;
   return svg(`mascot ${mood} ${size}`, '0 0 120 120',
     '<ellipse cx="60" cy="114" rx="30" ry="5" fill="#0004"/>' +
-    '<path d="M60 8 104 32v50L60 108 16 82V32Z" fill="#17a9c9" stroke="#2a1466" stroke-width="5" stroke-linejoin="round"/>' +
-    '<path d="M60 8 104 32v42L60 99 16 74V32Z" fill="#4fe0f2"/><path d="M60 14 96 34 60 44 24 34Z" fill="#fff" opacity=".45"/>' +
+    `<path d="M60 8 104 32v50L60 108 16 82V32Z" fill="${skin.dark}" stroke="#2a1466" stroke-width="5" stroke-linejoin="round"/>` +
+    `<path d="M60 8 104 32v42L60 99 16 74V32Z" fill="${skin.main}"/><path d="M60 14 96 34 60 44 24 34Z" fill="#fff" opacity=".45"/>` +
     eye(44) + eye(76) + mouth +
     '<circle cx="30" cy="70" r="5" fill="#ff6fae" opacity=".6"/><circle cx="90" cy="70" r="5" fill="#ff6fae" opacity=".6"/>');
 }

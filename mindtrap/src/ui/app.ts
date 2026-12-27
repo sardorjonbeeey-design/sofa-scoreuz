@@ -14,8 +14,10 @@ import { Storage } from '../services/storage';
 import { button, h } from './dom';
 import { ambient, confetti, countUp, icon, mascot, stars, type IconName } from './decor';
 import { PlayController } from './play';
+import { ArcadeScreen } from '../arcade/screen';
+import { hub, shop, type HubDeps } from '../arcade/hub';
 
-type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play';
+type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade';
 
 const MODE_NAME: Record<Mode, () => string> = { quick: () => t('quick'), practice: () => t('practice'), endless: () => t('endless'), daily: () => t('daily') };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
@@ -31,6 +33,7 @@ export class App {
   private storage: Storage;
   private feedback = new Feedback();
   private play: PlayController | null = null;
+  private arcade: ArcadeScreen | null = null;
   private screen: Screen = 'home';
   private refresh: ReturnType<typeof setInterval> | null = null;
 
@@ -51,7 +54,8 @@ export class App {
   }
 
   back(): void {
-    if (this.screen === 'play') this.play?.pause();
+    if (this.screen === 'arcade') this.arcade?.pause();
+    else if (this.screen === 'play') this.play?.pause();
     else if (this.screen === 'home') void CapApp.exitApp();
     else this.go(this.screen === 'privacy' || this.screen === 'terms' ? 'settings' : 'home');
   }
@@ -65,6 +69,8 @@ export class App {
   }
 
   private stopPlay(): void {
+    this.arcade?.dispose();
+    this.arcade = null;
     this.play?.dispose();
     this.play = null;
     if (this.refresh) clearInterval(this.refresh);
@@ -75,7 +81,7 @@ export class App {
     this.stopPlay();
     this.screen = screen;
     const views: Partial<Record<Screen, () => void>> = {
-      home: () => this.home(), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
+      home: () => this.home(), shop: () => this.page('Looks', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
       profile: () => this.profile(), settings: () => this.settings(), daily: () => this.daily(),
       privacy: () => this.page(t('privacy'), h('p', {}, t('privacyBody'))), terms: () => this.page(t('terms'), h('p', {}, t('termsBody'))),
     };
@@ -97,40 +103,17 @@ export class App {
   }
 
   private card(title: string, sub: string, onclick: () => void, id: string): HTMLElement {
-    const art: IconName = id === 'play' ? 'bolt' : id === 'daily' ? 'calendar' : id === 'endless' ? 'infinity' : 'target';
+    const art: IconName = id === 'quick' ? 'bolt' : id === 'daily' ? 'calendar' : id === 'endless' ? 'infinity' : 'target';
     return h('button', { type: 'button', class: `mode-card m-${id}`, onclick, 'data-testid': id }, icon(art), h('strong', {}, title), h('small', {}, sub));
   }
 
-  private playButton(): HTMLElement {
-    return h('button', { type: 'button', class: 'hero', onclick: () => this.startSession('quick'), 'data-testid': 'play' },
-      h('span', { class: 'hero-title' }, `▶ ${t('play')}`), h('small', {}, t('playSub')));
-  }
-
   private home(): void {
-    const d = this.storage.data;
-    const done = d.daily[dateKey()];
-    const level = levelOf(d.xp);
-    this.page('MINDTRAP',
-      h('div', { class: 'status' },
-        h('button', { type: 'button', class: 'hud', onclick: () => this.go('profile') },
-          h('b', {}, String(level)),
-          h('span', {}, d.name || t(titleFor(level)), h('span', { class: 'xp' }, h('i', { style: `width:${d.xp % GameConfig.xpPerLevel}%` })))),
-        h('span', { class: 'chip flame', 'aria-label': `${t('streak')} ${d.streak.days}` }, `🔥 ${d.streak.days}`),
-        button('⚙', () => this.go('settings'), 'chip', { 'aria-label': t('settings') })),
-      h('div', { class: 'brand' },
-        h('div', { class: 'orbit' }, mascot('happy', 'big')),
-        d.onboarded ? h('p', { class: 'tagline' }, t('tagline')) : h('p', { class: 'bubble' }, t('onboarding'))),
-      this.playButton(),
-      h('div', { class: 'trio' },
-        this.card(t('daily'), done ? `✓ ${done.score}` : t('new'), () => this.go('daily'), 'daily'),
-        this.card(t('endless'), `${t('best')} ${d.best.endless}`, () => this.startSession('endless'), 'endless'),
-        this.card(t('practice'), t('train'), () => this.go('challenges'), 'practice')),
-      button(t('modes'), () => this.go('modes'), 'link'));
+    this.page('MINDTRAP', ...hub(this.hubDeps()));
   }
 
   private modes(): void {
-    this.page(t('modes'),
-      this.card(t('quick'), t('playSub'), () => this.startSession('quick'), 'play'),
+    this.page('Classic',
+      this.card(t('quick'), t('playSub'), () => this.startSession('quick'), 'quick'),
       this.card(t('endless'), `${t('endlessSub')} · ${t('endlessTime')}`, () => this.startSession('endless'), 'endless'),
       this.card(t('daily'), `${t('dailySub')} · ${t('dailyTime')}`, () => this.go('daily'), 'daily'),
       this.card(t('practice'), `${t('practiceSub')} · ${t('practiceTime')}`, () => this.go('challenges'), 'practice'));
@@ -142,6 +125,27 @@ export class App {
         h('section', {}, h('h2', { class: `family ${f}` }, t(f)),
           h('div', { class: 'chips' }, ...DEFINITIONS.filter((d) => d.family === f).map((d) =>
             button(`${TITLES[d.template]} ${d.difficulty === 2 ? '●●' : '●'}`, () => this.startSession('practice', d.id), 'chip', { 'data-testid': d.id }))))));
+  }
+
+  private hubDeps(): HubDeps {
+    return {
+      storage: this.storage,
+      onPlay: (level) => this.startArcade(level),
+      onClassic: () => this.go('modes'),
+      onShop: () => this.go('shop'),
+      onSettings: () => this.go('settings'),
+      refresh: () => { if (this.screen === 'home' || this.screen === 'shop') this.go(this.screen); },
+    };
+  }
+
+  private startArcade(level: number | null): void {
+    this.stopPlay();
+    this.screen = 'arcade';
+    track('mode_selected', { mode: level === null ? 'rush' : 'level' });
+    this.arcade = new ArcadeScreen({
+      root: this.root, storage: this.storage, feedback: this.feedback,
+      onHome: () => this.go('home'), onPlay: (n) => this.startArcade(n),
+    }, level);
   }
 
   private startSession(mode: Mode, defId?: string, unranked = false): void {
@@ -289,6 +293,10 @@ export class App {
         void shareText(report).then((r) => { note.textContent = r === 'copied' ? t('copied') : r === 'failed' ? t('shareFailed') : ''; });
       }, 'row'),
       remove, note, h('p', { class: 'muted' }, `v${GameConfig.version}`));
+  }
+
+  debugArcade() {
+    return this.arcade?.debug() ?? null;
   }
 
   /** Exposed to the automated test build only. */

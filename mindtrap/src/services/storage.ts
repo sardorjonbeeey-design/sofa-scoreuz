@@ -26,6 +26,11 @@ export interface SaveData {
   onboarded: boolean;
   theme: string;
   stats: Record<string, { n: number; ok: number; late: number; ms: number }>;
+  arcade: {
+    level: number; coins: number; rushBest: number; skin: string; owned: string[]; seen: string[];
+    stars: Record<string, number>; giftDay: string; giftRun: number;
+    missions: { id: string; progress: number; tier: number }[];
+  };
 }
 
 export interface KeyValueStore {
@@ -57,6 +62,10 @@ export function defaults(): SaveData {
     onboarded: false,
     theme: 'midnight',
     stats: {},
+    arcade: {
+      level: 1, coins: 0, rushBest: 0, skin: 'gem', owned: ['gem'], seen: [], stars: {}, giftDay: '', giftRun: 0,
+      missions: [{ id: 'solve', progress: 0, tier: 0 }, { id: 'combo', progress: 0, tier: 0 }, { id: 'levels', progress: 0, tier: 0 }],
+    },
   };
 }
 
