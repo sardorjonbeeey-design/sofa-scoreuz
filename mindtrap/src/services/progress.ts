@@ -5,13 +5,13 @@ import type { Mode, Outcome } from '../engine/types';
 import type { SaveData } from './storage';
 
 export const ACHIEVEMENTS = {
-  firstFive: ['First Five', 'Answer five challenges'],
-  sharpEyes: ['Sharp Eyes', 'Three observation challenges correct in a row'],
-  ruleBreaker: ['Rule Breaker', 'Three adaptation challenges correct in a row'],
-  memoryKeeper: ['Memory Keeper', 'Solve a memory challenge without error'],
-  dailyRegular: ['Daily Regular', 'Complete the Daily Trap on two days'],
-  personalBest: ['Personal Best', 'Beat your previous best'],
-  cleanRun: ['Clean Run', 'Finish a session without mistakes'],
+  firstFive: ['achFirstFive', 'achFirstFiveHow'],
+  sharpEyes: ['achSharpEyes', 'achSharpEyesHow'],
+  ruleBreaker: ['achRuleBreaker', 'achRuleBreakerHow'],
+  memoryKeeper: ['achMemoryKeeper', 'achMemoryKeeperHow'],
+  dailyRegular: ['achDailyRegular', 'achDailyRegularHow'],
+  personalBest: ['achPersonalBest', 'achPersonalBestHow'],
+  cleanRun: ['achCleanRun', 'achCleanRunHow'],
 } as const;
 export type AchievementId = keyof typeof ACHIEVEMENTS;
 
@@ -19,8 +19,23 @@ export const levelOf = (xp: number): number => 1 + Math.floor(xp / GameConfig.xp
 
 export const AVATARS = ['◆', '▲', '●', '■', '★', '✚'] as const;
 /** Cosmetic titles and profile frames unlocked by level. */
-export const TITLES_BY_LEVEL: [number, string][] = [[1, 'Rookie'], [6, 'Spotter'], [16, 'Adapter'], [31, 'Trap Master'], [51, 'Unfoolable']];
-export const titleFor = (level: number): string => TITLES_BY_LEVEL.filter(([l]) => level >= l).pop()![1];
+export const TITLES_BY_LEVEL = [[1, 'rank1'], [6, 'rank6'], [16, 'rank16'], [31, 'rank31'], [51, 'rank51']] as const;
+export const titleFor = (level: number) => TITLES_BY_LEVEL.filter(([l]) => level >= l).pop()![1];
+
+export const THEMES = [
+  { id: 'midnight', level: 1, name: 'themeMidnight' },
+  { id: 'aurora', level: 3, name: 'themeAurora' },
+  { id: 'ember', level: 6, name: 'themeEmber' },
+] as const;
+export const themeFor = (id: string, level: number): string => THEMES.find((x) => x.id === id && level >= x.level)?.id ?? 'midnight';
+
+/** Local per-challenge tallies, used to tune time limits from real play. */
+export function playtestReport(save: SaveData): string {
+  const rows = Object.entries(save.stats).sort(([a], [b]) => a.localeCompare(b));
+  if (!rows.length) return '';
+  return ['id,attempts,solved,timeouts,avg_solve_ms', ...rows.map(([id, s]) =>
+    `${id},${s.n},${s.ok},${s.late},${s.ok ? Math.round(s.ms / s.ok) : ''}`)].join('\n');
+}
 
 function unlock(save: SaveData, id: AchievementId, date: string, got: AchievementId[]): void {
   if (save.achievements[id]) return;
@@ -35,6 +50,11 @@ export function applyOutcome(save: SaveData, o: Outcome, date: string): Achievem
   stat.played++;
   stat.correct += o.correct ? 1 : 0;
   stat.run = o.correct ? stat.run + 1 : 0;
+  const tally = (save.stats[o.defId] ??= { n: 0, ok: 0, late: 0, ms: 0 });
+  tally.n++;
+  tally.ok += o.correct ? 1 : 0;
+  tally.late += o.timedOut ? 1 : 0;
+  tally.ms += o.correct ? o.responseMs : 0;
   save.answered++;
   save.xp += GameConfig.xpPerAttempt + (o.correct ? GameConfig.xpPerCorrect : 0);
   save.recent = [o.defId, ...save.recent.filter((id) => id !== o.defId)].slice(0, 20);

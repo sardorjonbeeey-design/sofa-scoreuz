@@ -32,6 +32,18 @@ export const en = {
   termsBody: 'MINDTRAP is a game for entertainment. Scores measure performance in this game only: they are not an IQ, medical or scientific assessment. The game is provided as is.',
   errorTitle: 'Something went wrong', errorBody: 'Your saved results are safe. Try again.',
   explain: 'Tip',
+  quick: 'Quick Trap', on: 'ON', off: 'OFF', endlessTime: '2–10 min', dailyTime: '1–3 min', practiceTime: '~30 s',
+  achFirstFive: 'First Five', achFirstFiveHow: 'Answer five challenges',
+  achSharpEyes: 'Sharp Eyes', achSharpEyesHow: 'Three observation challenges correct in a row',
+  achRuleBreaker: 'Rule Breaker', achRuleBreakerHow: 'Three adaptation challenges correct in a row',
+  achMemoryKeeper: 'Memory Keeper', achMemoryKeeperHow: 'Solve a memory challenge without error',
+  achDailyRegular: 'Daily Regular', achDailyRegularHow: 'Complete the Daily Trap on two days',
+  achPersonalBest: 'Personal Best', achPersonalBestHow: 'Beat your previous best',
+  achCleanRun: 'Clean Run', achCleanRunHow: 'Finish a session without mistakes',
+  rank1: 'Rookie', rank6: 'Spotter', rank16: 'Adapter', rank31: 'Trap Master', rank51: 'Unfoolable',
+  theme: 'Theme', themeMidnight: 'Midnight', themeAurora: 'Aurora', themeEmber: 'Ember', atLevel: 'Level {level}',
+  combo: '{n} in a row', dotWin: 'Sharp!', dotGood: 'Nice reading.', dotTry: 'Read the rule, then act.',
+  report: 'Share playtest report', reportEmpty: 'Play a few challenges first.',
 } as const;
 
 export type TextKey = keyof typeof en;

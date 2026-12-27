@@ -1,27 +1,28 @@
 import type { Rng } from '../engine/rng';
 import type { Item, Shape } from '../engine/types';
-import { BASIC, colsFor, glyphItem, mix, num, range, shapeItem, textItem, type Template } from './helpers';
+import { content as tx } from '../i18n';
+import { BASIC, colsFor, glyphItem, mix, num, range, shapeItem, shapeName, textItem, type Template } from './helpers';
 
 /** T1: chain of weight clues between shapes. */
 export const shortLogic: Template = (p, rng, boost) => {
   const n = num(p, 'count') + (boost ? 1 : 0);
   const order = rng.sample(BASIC, n); // heaviest first
   const clues = range(n - 1).map((i) =>
-    p.mixed && rng.next() < 0.5 ? `The ${order[i + 1]} is lighter than the ${order[i]}.` : `The ${order[i]} is heavier than the ${order[i + 1]}.`,
+    p.mixed && rng.next() < 0.5 ? tx().lighter(shapeName(order[i + 1]!), shapeName(order[i]!)) : tx().heavier(shapeName(order[i]!), shapeName(order[i + 1]!)),
   );
   const askLightest = rng.next() < 0.5;
   const correct = askLightest ? order[n - 1]! : order[0]!;
   const shown = rng.shuffle(order);
   return {
     steps: [{
-      prompt: `Which is the ${askLightest ? 'LIGHTEST' : 'HEAVIEST'}?`,
+      prompt: tx().whichWeight(askLightest),
       scene: { cols: 1, cells: rng.shuffle(clues).map((text) => ({ label: text, text })) },
       items: shown.map((s) => shapeItem(s)),
       cols: colsFor(n),
       mode: 'one',
       answer: [shown.indexOf(correct)],
     }],
-    explanation: `Heaviest to lightest: ${order.join(', ')}.`,
+    explanation: tx().weightOrder(tx().list(order.map(shapeName))),
   };
 };
 
@@ -32,18 +33,18 @@ export const numberPattern: Template = (p, rng) => {
   if (p.rule === 'double') {
     const a = rng.int(1, 5);
     seq = range(6).map((i) => a * 2 ** i);
-    why = 'Each number doubles.';
+    why = tx().doubles;
   } else if (p.rule === 'grow') {
     const a = rng.int(1, 9);
     const d = rng.int(1, 3);
     let v = a;
     seq = range(6).map((i) => (v += i ? d + i - 1 : 0));
-    why = `The step grows by 1 each time, starting at +${d}.`;
+    why = tx().stepGrows(d);
   } else {
     const d = rng.int(2, 9) * (p.rule === 'down' ? -1 : 1);
     const a = p.rule === 'down' ? rng.int(60, 99) : rng.int(1, 20);
     seq = range(6).map((i) => a + d * i);
-    why = `Each number ${d > 0 ? 'adds' : 'subtracts'} ${Math.abs(d)}.`;
+    why = tx().adds(d);
   }
   const next = seq[5]!;
   const step = Math.abs(seq[5]! - seq[4]!);
@@ -51,8 +52,8 @@ export const numberPattern: Template = (p, rng) => {
     .filter((v) => v > 0 && v !== next);
   const opts = mix(rng, next, rng.sample(wrong, 3));
   return {
-    steps: [{ prompt: 'Next number?', scene: { cols: 6, cells: [...seq.slice(0, 5).map(textItem), { label: 'unknown', text: '?', empty: true }] }, items: opts.list.map(textItem), cols: 4, mode: 'one', answer: [opts.at] }],
-    explanation: `${why} Next is ${next}.`,
+    steps: [{ prompt: tx().nextNumber, scene: { cols: 6, cells: [...seq.slice(0, 5).map(textItem), { label: tx().unknown, text: '?', empty: true }] }, items: opts.list.map(textItem), cols: 4, mode: 'one', answer: [opts.at] }],
+    explanation: tx().nextIs(why, next),
   };
 };
 
@@ -84,10 +85,10 @@ export const spatialRotation: Template = (p, rng) => {
   ], 3);
   const opts = mix(rng, correct, wrong);
   const item = (on: number[], label: string): Item => ({ label, grid: { n, on } });
-  const words = turns === 1 ? 'a quarter turn clockwise' : turns === 2 ? 'a half turn' : 'a quarter turn counter-clockwise';
+  const words = tx().turnWords(turns);
   return {
-    steps: [{ prompt: `Turn it ${words}. Which result?`, scene: { cols: 1, cells: [item(base, `figure, cells ${base.map((i) => i + 1).join(' ')}`)] }, items: opts.list.map((c, i) => item(c, `option ${i + 1}, cells ${c.map((v) => v + 1).join(' ')}`)), cols: 2, mode: 'one', answer: [opts.at] }],
-    explanation: `The figure was turned ${words}; mirrored copies do not count.`,
+    steps: [{ prompt: tx().turnIt(words), scene: { cols: 1, cells: [item(base, tx().figure(base.map((i) => i + 1)))] }, items: opts.list.map((cells, i) => item(cells, tx().optionCells(i + 1, cells.map((v) => v + 1)))), cols: 2, mode: 'one', answer: [opts.at] }],
+    explanation: tx().turnedWhy(words),
   };
 };
 
@@ -102,16 +103,16 @@ export const ordering: Template = (p, rng, boost) => {
     const chosen = rng.sample(sided, Math.min(4, n));
     items = chosen.map(([shape]) => shapeItem(shape));
     keys = chosen.map(([, k]) => k);
-    prompt = 'Tap from FEWEST sides to MOST';
+    prompt = tx().bySides;
   } else {
     const sizes = rng.sample([0.4, 0.6, 0.85, 1.1, 1.4], n);
     const shape = rng.pick(BASIC);
-    items = sizes.map((size) => glyphItem({ shape, size }, `${shape}, size ${Math.round(size * 100)}`));
+    items = sizes.map((size) => glyphItem({ shape, size }, tx().sized(shapeName(shape), Math.round(size * 100))));
     keys = sizes;
-    prompt = 'Tap from SMALLEST to LARGEST';
+    prompt = tx().bySize;
   }
   const answer = range(keys.length).sort((a, b) => keys[a]! - keys[b]!);
-  return { steps: [{ prompt, items, cols: colsFor(keys.length), mode: 'order', answer }], explanation: `${prompt.replace('Tap', 'Order')}.` };
+  return { steps: [{ prompt, items, cols: colsFor(keys.length), mode: 'order', answer }], explanation: p.by === 'sides' ? tx().orderSides : tx().orderSize };
 };
 
 /** Positions (0-based) still possible after "not under X" clues. */
@@ -125,21 +126,21 @@ export const oneStepDeduction: Template = (p, rng, boost) => {
   const excluded = rng.shuffle(range(cups).filter((i) => i !== at));
   const clues: string[] = [];
   if (p.style === 'range') {
-    if (at > 0) clues.push(`The star is to the RIGHT of cup ${at}.`);
-    if (at < cups - 1) clues.push(`The star is to the LEFT of cup ${at + 2}.`);
+    if (at > 0) clues.push(tx().starRight(at));
+    if (at < cups - 1) clues.push(tx().starLeft(at + 2));
   } else {
-    clues.push(...excluded.map((i) => `The star is not under cup ${i + 1}.`));
+    clues.push(...excluded.map((i) => tx().starNot(i + 1)));
   }
   return {
     steps: [{
-      prompt: 'Which cup hides the star?',
+      prompt: tx().whichCup,
       scene: { cols: 1, cells: clues.map((text) => ({ label: text, text })) },
       items: range(cups).map((i) => textItem(i + 1)),
       cols: cups,
       mode: 'one',
       answer: [at],
     }],
-    explanation: `Only cup ${at + 1} fits every clue.`,
+    explanation: tx().onlyCup(at + 1),
   };
 };
 
@@ -216,12 +217,12 @@ export const shapeConstruction: Template = (p, rng) => {
     const opts = mix(rng, [first, second] as [number[], number[]], wrong);
     // Both pieces share one 3x7 drawing: left piece, one empty column, right piece.
     const item = ([a, b]: [number[], number[]], i: number): Item => ({
-      label: `option ${i + 1}: pieces with cells ${a.map((c) => c + 1).join(' ')} and ${b.map((c) => c + 1).join(' ')}`,
-      grid: { n: 7, on: [...a.map((c) => Math.floor(c / 3) * 7 + (c % 3)), ...b.map((c) => Math.floor(c / 3) * 7 + (c % 3) + 4)] },
+      label: tx().pieces(i + 1, a.map((v) => v + 1), b.map((v) => v + 1)),
+      grid: { n: 7, on: [...a.map((v) => Math.floor(v / 3) * 7 + (v % 3)), ...b.map((v) => Math.floor(v / 3) * 7 + (v % 3) + 4)] },
     });
     return {
-      steps: [{ prompt: 'Which two pieces build this shape?', scene: { cols: 1, cells: [{ label: `target shape, cells ${target.map((c) => c + 1).join(' ')}`, grid: { n: 3, on: target } }] }, items: opts.list.map(item), cols: 2, mode: 'one', answer: [opts.at] }],
-      explanation: `Option ${opts.at + 1} fits: its two pieces cover the shape without gaps or overlap (pieces may turn, not flip).`,
+      steps: [{ prompt: tx().whichPieces, scene: { cols: 1, cells: [{ label: tx().targetCells(target.map((v) => v + 1)), grid: { n: 3, on: target } }] }, items: opts.list.map(item), cols: 2, mode: 'one', answer: [opts.at] }],
+      explanation: tx().fits(opts.at + 1),
     };
   }
 };

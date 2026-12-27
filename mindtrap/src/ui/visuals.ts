@@ -1,4 +1,4 @@
-import type { Glyph, Item } from '../engine/types';
+import type { Color, Glyph, Item } from '../engine/types';
 import { getStage, type Placement } from '../rendering/stageRenderer';
 import { COLORS, HOLE_SCALE, OUTLINES } from '../rendering/shapes';
 import { h } from './dom';
@@ -58,11 +58,11 @@ export function itemContent(item: Item): HTMLElement {
 }
 
 /** Fill every glyph slot under `root`, using the Three.js canvas when available. */
-export function paintGlyphs(root: HTMLElement): void {
+export function paintGlyphs(root: HTMLElement, accent: Color = 'cyan'): void {
   const stage = getStage();
   const slots = [...root.querySelectorAll<HTMLElement>('[data-glyph]')];
   if (!stage.canvas) {
-    for (const s of slots) if (!s.firstChild) s.append(svgGlyph(JSON.parse(s.dataset.glyph!) as Glyph));
+    for (const s of slots) if (!s.firstChild) s.append(svgGlyph({ color: accent, ...(JSON.parse(s.dataset.glyph!) as Glyph) }));
     return;
   }
   if (stage.canvas.parentElement !== root) root.append(stage.canvas);
@@ -70,7 +70,7 @@ export function paintGlyphs(root: HTMLElement): void {
   const placements: Placement[] = slots.map((s) => {
     const r = s.getBoundingClientRect();
     return {
-      glyph: JSON.parse(s.dataset.glyph!) as Glyph,
+      glyph: { color: accent, ...(JSON.parse(s.dataset.glyph!) as Glyph) },
       x: r.left - base.left + r.width / 2,
       y: r.top - base.top + r.height / 2,
       radius: Math.min(r.width, r.height) / 2.2,

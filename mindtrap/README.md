@@ -25,7 +25,7 @@ node scripts/icons.mjs # regenerate launcher icons
 
 Release signing: create a keystore with `keytool -genkeypair -v -keystore mindtrap.jks -keyalg RSA -keysize 2048 -validity 10000 -alias mindtrap`, keep it outside git, then run `cd android && ./gradlew bundleRelease` and sign the AAB with `jarsigner -keystore mindtrap.jks app/build/outputs/bundle/release/app-release.aab mindtrap`.
 
-`appId` is `uz.sofascore.mindtrap`; change it in `capacitor.config.json` and `android/app/build.gradle` before the first store release if needed.
+`appId` is `app.mindtrap.game`; change it in `capacitor.config.json` and `android/app/build.gradle` before the first store release if needed.
 
 ## Layout
 
@@ -33,14 +33,14 @@ Release signing: create a keystore with `keytool -genkeypair -v -keystore mindtr
 
 ## Implemented
 
-Quick Trap, Practice, Endless Focus, local Daily Trap (UTC date seed), scoring, results and sharing, guest profile, XP, titles, avatar frames, achievements, device-only records, settings (sound, haptics, reduced motion), data deletion, privacy and terms screens, offline play, pause on backgrounding.
+Quick Trap, Practice, Endless Focus, local Daily Trap (UTC date seed), scoring, results and sharing, guest profile, XP, titles, avatar frames, achievements, unlockable themes, playtest report (Settings), device-only records, settings (sound, haptics, reduced motion), data deletion, privacy and terms screens, offline play, pause on backgrounding.
 
 ## Not implemented
 
 - Online accounts, server-validated daily challenge, online leaderboard.
 - Friend challenges.
 - Ads, purchases, analytics or crash service (the analytics sink discards everything).
-- Unlockable colour themes, extra languages.
+- Extra languages (strings are in `src/i18n`; challenge data in `src/data/definitions.ts` is English).
 - Store assets (screenshots, videos, Blender renders), release signing.
 
 ## Known limitations

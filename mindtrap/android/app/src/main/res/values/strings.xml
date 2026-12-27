@@ -2,6 +2,6 @@
 <resources>
     <string name="app_name">MINDTRAP</string>
     <string name="title_activity_main">MINDTRAP</string>
-    <string name="package_name">uz.sofascore.mindtrap</string>
-    <string name="custom_url_scheme">uz.sofascore.mindtrap</string>
+    <string name="package_name">app.mindtrap.game</string>
+    <string name="custom_url_scheme">app.mindtrap.game</string>
 </resources>

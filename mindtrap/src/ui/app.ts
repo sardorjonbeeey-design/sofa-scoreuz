@@ -8,15 +8,16 @@ import { Session } from '../engine/session';
 import { FAMILIES, type Family, type Mode } from '../engine/types';
 import { t } from '../i18n';
 import { track } from '../services/analytics';
-import { ACHIEVEMENTS, AVATARS, levelOf, startDaily, titleFor, type AchievementId, type SessionResult } from '../services/progress';
+import { ACHIEVEMENTS, AVATARS, THEMES, levelOf, playtestReport, startDaily, themeFor, titleFor, type AchievementId, type SessionResult } from '../services/progress';
 import { shareText } from '../services/share';
 import { Storage } from '../services/storage';
 import { button, h } from './dom';
+import { ambient, countUp, dot } from './decor';
 import { PlayController } from './play';
 
 type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play';
 
-const MODE_NAME: Record<Mode, () => string> = { quick: () => 'Quick Trap', practice: () => t('practice'), endless: () => t('endless'), daily: () => t('daily') };
+const MODE_NAME: Record<Mode, () => string> = { quick: () => t('quick'), practice: () => t('practice'), endless: () => t('endless'), daily: () => t('daily') };
 const pct = (v: number) => `${Math.round(v * 100)}%`;
 const randomSeed = () => (Math.random() * 2 ** 32) >>> 0;
 
@@ -60,6 +61,7 @@ export class App {
     this.feedback.sound = s.sound;
     this.feedback.haptics = s.haptics;
     document.documentElement.classList.toggle('reduced', s.reducedMotion);
+    document.documentElement.dataset.theme = themeFor(this.storage.data.theme, levelOf(this.storage.data.xp));
   }
 
   private stopPlay(): void {
@@ -85,7 +87,8 @@ export class App {
     const nav: [Screen, string, string][] = [['home', '⌂', t('home')], ['challenges', '▦', t('challenges')], ['records', '★', t('leaderboard')], ['profile', '◉', t('profile')]];
     const isTab = nav.some(([s]) => s === this.screen);
     this.root.replaceChildren(
-      h('section', { class: 'screen' },
+      h('section', { class: `screen view-${this.screen}` },
+        this.screen === 'home' ? ambient() : null,
         h('header', { class: 'top' }, isTab ? h('span') : button('‹', () => this.back(), 'icon', { 'aria-label': t('back') }), h('h1', {}, title), h('span')),
         h('main', { class: 'content' }, ...content.filter((c): c is Node => !!c)),
         h('nav', { class: 'tabs' }, ...nav.map(([s, icon, label]) =>
@@ -107,11 +110,11 @@ export class App {
     const done = d.daily[dateKey()];
     this.page('MINDTRAP',
       h('div', { class: 'status' },
-        button(`${AVATARS[d.avatar] ?? AVATARS[0]} ${d.name || titleFor(levelOf(d.xp))}`, () => this.go('profile'), 'chip'),
+        button(`${AVATARS[d.avatar] ?? AVATARS[0]} ${d.name || t(titleFor(levelOf(d.xp)))}`, () => this.go('profile'), 'chip'),
         h('span', { class: 'chip' }, `🔥 ${d.streak.days} · ${done ? '✓' : '○'} ${t('daily')}`),
         button('⚙', () => this.go('settings'), 'chip', { 'aria-label': t('settings') })),
       h('div', { class: 'brand' }, emblem(), h('p', { class: 'tagline' }, t('tagline'))),
-      d.onboarded ? null : h('p', { class: 'dot-hint' }, h('b', { 'aria-hidden': 'true' }, '◕'), t('onboarding')),
+      d.onboarded ? null : h('p', { class: 'dot-hint' }, dot(), t('onboarding')),
       this.playButton(),
       this.card(t('daily'), done ? `✓ ${done.score}` : t('dailySub'), () => this.go('daily'), 'daily'),
       h('div', { class: 'pair-row' },
@@ -122,10 +125,10 @@ export class App {
 
   private modes(): void {
     this.page(t('modes'),
-      this.card('Quick Trap', t('playSub'), () => this.startSession('quick'), 'play'),
-      this.card(t('endless'), `${t('endlessSub')} · 2–10 min`, () => this.startSession('endless'), 'endless'),
-      this.card(t('daily'), `${t('dailySub')} · 1–3 min`, () => this.go('daily'), 'daily'),
-      this.card(t('practice'), `${t('practiceSub')} · ~30 s`, () => this.go('challenges'), 'practice'));
+      this.card(t('quick'), t('playSub'), () => this.startSession('quick'), 'play'),
+      this.card(t('endless'), `${t('endlessSub')} · ${t('endlessTime')}`, () => this.startSession('endless'), 'endless'),
+      this.card(t('daily'), `${t('dailySub')} · ${t('dailyTime')}`, () => this.go('daily'), 'daily'),
+      this.card(t('practice'), `${t('practiceSub')} · ${t('practiceTime')}`, () => this.go('challenges'), 'practice'));
   }
 
   private challenges(): void {
@@ -176,15 +179,15 @@ export class App {
     };
     const best = unranked ? d.best.daily : d.best[mode === 'practice' ? 'quick' : mode];
     this.page(MODE_NAME[mode](),
-      h('div', { class: 'score', 'data-testid': 'score' }, h('small', {}, t('score')), h('strong', {}, String(s.score))),
+      h('div', { class: 'score', 'data-testid': 'score' }, h('small', {}, t('score')), countUp(s.score, this.storage.data.settings.reducedMotion)),
       result?.newBest ? h('p', { class: 'badge' }, `★ ${t('newBest')}`) : null,
       h('div', { class: 'stats' },
         stat(t('accuracy'), pct(s.accuracy)), stat(t('correctCount'), `${s.correct}/${s.total}`),
         stat(t('avgTime'), s.correct ? `${(s.avgMs / 1000).toFixed(1)}s` : '–'), stat(t('bestFamily'), s.bestFamily ? t(s.bestFamily) : '–'),
         stat(t('streak'), String(d.streak.days)), stat(t('answerStreak'), String(s.longestStreak)),
         stat(t('personalBest'), String(best)), stat(t('level'), String(levelOf(d.xp)))),
-      h('p', { class: 'insight' }, insight),
-      ...unlocked.map((id) => h('p', { class: 'badge' }, `🏅 ${t('unlocked')}: ${ACHIEVEMENTS[id][0]}`)),
+      h('div', { class: 'dot-hint' }, dot(s.correct === s.total ? 'happy' : 'think'), h('p', {}, h('b', {}, t(s.correct === s.total ? 'dotWin' : s.accuracy >= 0.6 ? 'dotGood' : 'dotTry')), ` ${insight}`)),
+      ...unlocked.map((id) => h('p', { class: 'badge' }, `🏅 ${t('unlocked')}: ${t(ACHIEVEMENTS[id][0])}`)),
       mode === 'daily'
         ? button(t('dailyPractice'), () => this.startSession('daily', undefined, true), 'btn primary')
         : button(t('replay'), () => { track('replay_tapped'); this.startSession(mode); }, 'btn primary', { 'data-testid': 'replay' }),
@@ -231,18 +234,22 @@ export class App {
     name.addEventListener('change', () => { d.name = name.value.trim().slice(0, 20); this.storage.save(); });
     this.page(t('profile'),
       h('div', { class: `avatar frame-${level >= 31 ? 3 : level >= 16 ? 2 : level >= 6 ? 1 : 0}` }, AVATARS[d.avatar] ?? AVATARS[0]),
-      h('p', { class: 'badge' }, titleFor(level)),
+      h('p', { class: 'badge' }, t(titleFor(level))),
       h('p', {}, `${t('level')} ${level} · ${d.xp % GameConfig.xpPerLevel}/${GameConfig.xpPerLevel} ${t('xp')}`),
       h('div', { class: 'xp' }, h('i', { style: `width:${(d.xp % GameConfig.xpPerLevel)}%` })),
       name,
       h('div', { class: 'chips', role: 'group', 'aria-label': t('avatar') }, ...AVATARS.map((a, i) =>
         button(a, () => { d.avatar = i; this.storage.save(); this.profile(); }, i === d.avatar ? 'chip on' : 'chip', { 'aria-pressed': String(i === d.avatar) }))),
       h('p', {}, `${t('sessions')}: ${d.sessions} · ${t('best')}: ${Math.max(d.best.quick, d.best.daily)} · ${t('streak')}: ${d.streak.days}`),
+      h('div', { class: 'chips', role: 'group', 'aria-label': t('theme') }, ...THEMES.map((th) =>
+        button(level >= th.level ? t(th.name) : `🔒 ${t(th.name)} · ${t('atLevel', { level: th.level })}`,
+          () => { if (level < th.level) return; d.theme = th.id; this.storage.save(); this.applySettings(); this.profile(); },
+          themeFor(d.theme, level) === th.id ? 'chip on' : 'chip', { disabled: level < th.level, 'data-testid': `theme-${th.id}` }))),
       h('h2', {}, t('familyStats')),
       h('ul', { class: 'records' }, ...FAMILIES.map((f) => h('li', {}, h('strong', {}, t(f)), h('span', {}, `${d.family[f].correct}/${d.family[f].played}`), h('small', {}, d.family[f].played ? pct(d.family[f].correct / d.family[f].played) : '–')))),
       h('h2', {}, t('achievements')),
       h('ul', { class: 'records' }, ...Object.entries(ACHIEVEMENTS).map(([id, [title, how]]) =>
-        h('li', { class: d.achievements[id] ? '' : 'locked' }, h('strong', {}, `${d.achievements[id] ? '✓' : '🔒'} ${title}`), h('span', {}, how)))),
+        h('li', { class: d.achievements[id] ? '' : 'locked' }, h('strong', {}, `${d.achievements[id] ? '✓' : '🔒'} ${t(title)}`), h('span', {}, t(how))))),
       h('h2', {}, t('account')), h('p', { class: 'muted' }, t('guest')), h('p', { class: 'muted id' }, `${t('playerId')}: ${d.id}`));
   }
 
@@ -251,7 +258,7 @@ export class App {
     const toggle = (key: 'sound' | 'haptics' | 'reducedMotion') =>
       h('button', { type: 'button', class: 'row', role: 'switch', 'aria-checked': String(s[key]), 'data-testid': key,
         onclick: () => { s[key] = !s[key]; this.storage.save(); this.applySettings(); this.settings(); } },
-        h('span', {}, t(key)), h('b', {}, s[key] ? '● ON' : '○ OFF'));
+        h('span', {}, t(key)), h('b', {}, s[key] ? `● ${t('on')}` : `○ ${t('off')}`));
     const note = h('p', { class: 'muted', 'aria-live': 'polite' });
     let armed = false;
     const remove = button(t('deleteData'), () => {
@@ -269,6 +276,11 @@ export class App {
     this.page(t('settings'), toggle('sound'), toggle('haptics'), toggle('reducedMotion'),
       h('div', { class: 'row' }, h('span', {}, t('language')), h('b', {}, t('english'))),
       button(t('privacy'), () => this.go('privacy'), 'row'), button(t('terms'), () => this.go('terms'), 'row'),
+      button(t('report'), () => {
+        const report = playtestReport(this.storage.data);
+        if (!report) { note.textContent = t('reportEmpty'); return; }
+        void shareText(report).then((r) => { note.textContent = r === 'copied' ? t('copied') : r === 'failed' ? t('shareFailed') : ''; });
+      }, 'row'),
       remove, note, h('p', { class: 'muted' }, `v${GameConfig.version}`));
   }
 

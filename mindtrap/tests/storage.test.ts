@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { dailySeed, dateKey, msToReset } from '../src/data/daily';
 import { summarize } from '../src/engine/scoring';
-import { applyOutcome, applySession, levelOf, startDaily } from '../src/services/progress';
+import { applyOutcome, applySession, levelOf, playtestReport, startDaily, themeFor } from '../src/services/progress';
 import { defaults, Storage, STORAGE_KEY, type KeyValueStore } from '../src/services/storage';
 
 const memory = (init: Record<string, string> = {}) => {
@@ -74,5 +74,19 @@ describe('progress', () => {
     expect(msToReset(now)).toBe(3_600_000);
     expect(dailySeed('2026-12-27')).toBe(dailySeed(dateKey(now)));
     expect(dailySeed('2026-12-27')).not.toBe(dailySeed('2026-12-28'));
+  });
+});
+
+describe('themes and playtest report', () => {
+  it('locks themes by level and tallies each challenge', () => {
+    const d = defaults();
+    expect(themeFor('ember', 1)).toBe('midnight');
+    expect(themeFor('ember', 6)).toBe('ember');
+    expect(playtestReport(d)).toBe('');
+    applyOutcome(d, win, '2026-12-27');
+    applyOutcome(d, { ...win, correct: false, timedOut: true }, '2026-12-27');
+    expect(playtestReport(d).split('\n')[1]).toBe('M1-1,2,1,1,1000');
+    const { store } = memory({ [STORAGE_KEY]: JSON.stringify(d) });
+    expect(new Storage(store).data.stats['M1-1']!.n).toBe(2);
   });
 });

@@ -82,6 +82,7 @@ const total = await (async () => {
   await page.screenshot({ path: `${shots}home.png` });
   await page.getByTestId('play').click();
   await session(page, 5, { name: 'quick' });
+  await page.waitForTimeout(900); // let the count-up finish
   const score = Number(await page.locator('.score strong').textContent());
   check(score >= 500, `quick score ${score}`);
   await page.screenshot({ path: `${shots}results.png` });
@@ -95,6 +96,8 @@ const total = await (async () => {
   await page.getByTestId('go').click();
   await page.getByRole('button', { name: 'Pause' }).click();
   check((await view(page)).state === 'paused', 'pause button');
+  const cover = await page.locator('.overlay').boundingBox();
+  check(cover.y === 0 && cover.height >= 844, 'pause overlay does not cover the screen');
   await page.getByRole('button', { name: 'Resume' }).click();
   await page.evaluate(() => {
     Object.defineProperty(document, 'hidden', { configurable: true, get: () => true });

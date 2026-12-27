@@ -160,3 +160,23 @@ describe('answer keys', () => {
     });
   });
 });
+
+describe('time budgets', () => {
+  // A floor, not a substitute for playtesting: time to read the prompt and make each tap.
+  const needed = (s: Step) => {
+    if (s.mode === 'signal') return 0.8;
+    const clues = s.scene?.cells.reduce((n, c) => n + (c.text && c.text.length > 8 ? c.text.split(' ').length : 0), 0) ?? 0;
+    return 0.7 + s.answer.length * 0.5 + clues * 0.25;
+  };
+  it('every time limit leaves a reachable margin at every boost', () => {
+    for (const d of DEFINITIONS) {
+      for (const boost of [0, 1, 2]) {
+        for (const seed of SEEDS.slice(0, 40)) {
+          const { puzzle, def } = buildRound(d, seed, boost);
+          const floor = puzzle.steps.reduce((n, s) => n + needed(s), 0);
+          expect(def.timeLimit, `${d.id} boost ${boost}: needs ${floor.toFixed(1)}s`).toBeGreaterThanOrEqual(floor);
+        }
+      }
+    }
+  });
+});

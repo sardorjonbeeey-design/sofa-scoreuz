@@ -1,4 +1,4 @@
-package uz.sofascore.mindtrap;
+package app.mindtrap.game;
 
 import com.getcapacitor.BridgeActivity;
 

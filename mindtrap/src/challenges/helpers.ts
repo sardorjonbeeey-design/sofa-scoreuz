@@ -1,3 +1,4 @@
+import { content } from '../i18n';
 import type { Rng } from '../engine/rng';
 import type { Fill, Glyph, Item, Params, Puzzle, Shape } from '../engine/types';
 
@@ -14,8 +15,9 @@ export const num = (p: Params, key: string): number => {
   return v;
 };
 
+export const shapeName = (s: Shape): string => content().shapes[s];
 export const glyphName = (g: Glyph): string =>
-  `${g.fill && g.fill !== 'solid' ? `${g.fill} ` : ''}${g.shape}`;
+  `${g.fill && g.fill !== 'solid' ? `${content().fills[g.fill]} ` : ''}${shapeName(g.shape)}`;
 
 export const glyphItem = (g: Glyph, label = glyphName(g)): Item => ({ label, glyphs: [g] });
 export const shapeItem = (shape: Shape, fill: Fill = 'solid'): Item => glyphItem({ shape, fill });

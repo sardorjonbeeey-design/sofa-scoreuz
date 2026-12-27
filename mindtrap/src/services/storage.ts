@@ -24,6 +24,8 @@ export interface SaveData {
   streak: { days: number; last: string };
   recent: string[];
   onboarded: boolean;
+  theme: string;
+  stats: Record<string, { n: number; ok: number; late: number; ms: number }>;
 }
 
 export interface KeyValueStore {
@@ -53,6 +55,8 @@ export function defaults(): SaveData {
     streak: { days: 0, last: '' },
     recent: [],
     onboarded: false,
+    theme: 'midnight',
+    stats: {},
   };
 }
 

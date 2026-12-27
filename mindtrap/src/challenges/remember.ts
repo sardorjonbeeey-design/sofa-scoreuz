@@ -1,7 +1,8 @@
 import type { Item, Shape } from '../engine/types';
-import { BASIC, SHAPES, colsFor, mix, num, range, shapeItem, textItem, where, type Template } from './helpers';
+import { content as tx } from '../i18n';
+import { BASIC, SHAPES, colsFor, mix, num, range, shapeItem, shapeName, textItem, where, type Template } from './helpers';
 
-const names = (list: readonly Shape[]) => list.join(', ');
+const names = (list: readonly Shape[]) => tx().list(list.map(shapeName));
 
 /** M1: reproduce a symbol sequence from a fixed palette. */
 export const symbolSequence: Template = (p, rng, boost) => {
@@ -14,14 +15,14 @@ export const symbolSequence: Template = (p, rng, boost) => {
   }
   return {
     steps: [{
-      show: { scene: { cols: length, cells: seq.map((s) => shapeItem(s)) }, ms: 1200 + length * 700, caption: 'Memorise, left to right' },
-      prompt: `Repeat the ${length} symbols`,
+      show: { scene: { cols: length, cells: seq.map((s) => shapeItem(s)) }, ms: 1200 + length * 700, caption: tx().memoriseRow },
+      prompt: tx().repeatSymbols(length),
       items: palette.map((s) => shapeItem(s)),
       cols: 4,
       mode: 'order',
       answer: seq.map((s) => palette.indexOf(s)),
     }],
-    explanation: `The sequence was ${names(seq)}.`,
+    explanation: tx().sequenceWas(names(seq)),
   };
 };
 
@@ -30,19 +31,19 @@ export const positionMemory: Template = (p, rng, boost) => {
   const n = num(p, 'count') + boost;
   const shapes = rng.sample(SHAPES, n);
   const spots = rng.sample(range(9), n);
-  const cells: Item[] = range(9).map(() => ({ label: 'empty', empty: true }));
+  const cells: Item[] = range(9).map(() => ({ label: tx().emptyCell, empty: true }));
   shapes.forEach((s, i) => (cells[spots[i]!] = shapeItem(s)));
   const ask = rng.int(0, n - 1);
   return {
     steps: [{
-      show: { scene: { cols: 3, cells }, ms: 1500 + n * 550, caption: 'Remember the positions' },
-      prompt: `Where was the ${shapes[ask]}?`,
-      items: range(9).map((i) => ({ label: `cell ${i + 1}`, empty: true })),
+      show: { scene: { cols: 3, cells }, ms: 1500 + n * 550, caption: tx().rememberPositions },
+      prompt: tx().whereWas(shapeName(shapes[ask]!)),
+      items: range(9).map((i) => ({ label: tx().cell(i + 1), empty: true })),
       cols: 3,
       mode: 'one',
       answer: [spots[ask]!],
     }],
-    explanation: `The ${shapes[ask]} was in row ${Math.floor(spots[ask]! / 3) + 1}, column ${(spots[ask]! % 3) + 1}.`,
+    explanation: tx().wasAt(shapeName(shapes[ask]!), Math.floor(spots[ask]! / 3) + 1, (spots[ask]! % 3) + 1),
   };
 };
 
@@ -57,15 +58,15 @@ export const whatDisappeared: Template = (p, rng, boost) => {
   const opts = mix(rng, gone, distractors);
   return {
     steps: [{
-      show: { scene: { cols: colsFor(n), cells: shapes.map((s) => shapeItem(s)) }, ms: 1500 + n * 500, caption: 'Remember these' },
-      prompt: 'Which one disappeared?',
+      show: { scene: { cols: colsFor(n), cells: shapes.map((s) => shapeItem(s)) }, ms: 1500 + n * 500, caption: tx().rememberThese },
+      prompt: tx().whichGone,
       scene: { cols: colsFor(left.length), cells: left.map((s) => shapeItem(s)) },
       items: opts.list.map((s) => shapeItem(s)),
       cols: 4,
       mode: 'one',
       answer: [opts.at],
     }],
-    explanation: `The ${gone} disappeared.`,
+    explanation: tx().disappeared(shapeName(gone)),
   };
 };
 
@@ -76,14 +77,14 @@ export const orderRecall: Template = (p, rng, boost) => {
   const shuffled = rng.shuffle(list);
   return {
     steps: [{
-      show: { scene: { cols: 1, cells: list.map((s, i) => ({ ...shapeItem(s), caption: `${i + 1}` })) }, ms: 1500 + n * 800, caption: 'Remember the order, top to bottom' },
-      prompt: 'Tap them in the same order',
+      show: { scene: { cols: 1, cells: list.map((s, i) => ({ ...shapeItem(s), caption: `${i + 1}` })) }, ms: 1500 + n * 800, caption: tx().rememberOrder },
+      prompt: tx().sameOrder,
       items: shuffled.map((s) => shapeItem(s)),
       cols: colsFor(n),
       mode: 'order',
       answer: list.map((s) => shuffled.indexOf(s)),
     }],
-    explanation: `The order was ${names(list)}.`,
+    explanation: tx().orderNamed(names(list)),
   };
 };
 
@@ -93,17 +94,17 @@ export const patternMemory: Template = (p, rng, boost) => {
   const filled = num(p, 'cells') + boost;
   const on = rng.sample(range(n * n), filled).sort((a, b) => a - b);
   const cell = (lit: boolean, i: number): Item =>
-    lit ? { ...shapeItem('square'), label: `cell ${i + 1}, filled` } : { label: `cell ${i + 1}`, empty: true };
+    lit ? { ...shapeItem('square'), label: tx().cellFilled(i + 1) } : { label: tx().cell(i + 1), empty: true };
   return {
     steps: [{
-      show: { scene: { cols: n, cells: range(n * n).map((i) => cell(on.includes(i), i)) }, ms: 1500 + filled * 450, caption: 'Remember the filled cells' },
-      prompt: `Tap the ${filled} cells that were filled`,
+      show: { scene: { cols: n, cells: range(n * n).map((i) => cell(on.includes(i), i)) }, ms: 1500 + filled * 450, caption: tx().rememberFilled },
+      prompt: tx().tapFilled(filled),
       items: range(n * n).map((i) => cell(false, i)),
       cols: n,
       mode: 'set',
       answer: on,
     }],
-    explanation: `The filled cells were number ${on.map((i) => i + 1).join(', ')}, counting left to right.`,
+    explanation: tx().filledWere(on.map((i) => i + 1)),
   };
 };
 
@@ -114,17 +115,17 @@ export const pairRecall: Template = (p, rng, boost) => {
   const digits = rng.sample(range(9).map((i) => i + 1), Math.max(n, 4));
   const ask = rng.int(0, n - 1);
   const options = rng.shuffle([digits[ask]!, ...rng.sample(digits.filter((_, i) => i !== ask), 3)]);
-  const cells = shapes.map((s, i): Item => ({ ...shapeItem(s), label: `${s} with ${digits[i]}`, caption: String(digits[i]) }));
+  const cells = shapes.map((s, i): Item => ({ ...shapeItem(s), label: tx().withNumber(shapeName(s), digits[i]!), caption: String(digits[i]) }));
   return {
     steps: [{
-      show: { scene: { cols: colsFor(n), cells }, ms: 1800 + n * 800, caption: 'Remember each pair' },
-      prompt: `Which number was with the ${shapes[ask]}?`,
+      show: { scene: { cols: colsFor(n), cells }, ms: 1800 + n * 800, caption: tx().rememberPairs },
+      prompt: tx().whichNumber(shapeName(shapes[ask]!)),
       scene: { cols: 1, cells: [shapeItem(shapes[ask]!)] },
       items: options.map(textItem),
       cols: 4,
       mode: 'one',
       answer: where(options, (v) => v === digits[ask]),
     }],
-    explanation: `The ${shapes[ask]} was paired with ${digits[ask]}.`,
+    explanation: tx().pairedWith(shapeName(shapes[ask]!), digits[ask]!),
   };
 };

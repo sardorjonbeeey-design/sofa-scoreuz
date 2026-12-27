@@ -1,6 +1,7 @@
 import type { Fill, Shape, Step } from '../engine/types';
 import type { Rng } from '../engine/rng';
-import { BASIC, glyphItem, num, range, shapeItem, where, type Template } from './helpers';
+import { content as tx } from '../i18n';
+import { BASIC, glyphItem, num, range, shapeItem, shapeName, where, type Template } from './helpers';
 import { DIRS, dirStep, opposite } from './react';
 
 const pickOne = (rng: Rng, target: Shape, prompt: string, extra: Shape[] = []): Step => {
@@ -16,12 +17,12 @@ export const ruleSwitch: Template = (p, rng, boost) => {
   const targets = p.switches === 2 ? [a, b, c] : [a, b];
   const steps = targets.flatMap((t, phase) =>
     range(each).map((i): Step => {
-      const step = pickOne(rng, t, `Tap the ${t}`);
-      if (i === 0) step.announce = phase === 0 ? `RULE: tap the ${t}` : `NEW RULE: tap the ${t}`;
+      const step = pickOne(rng, t, tx().tapThe(shapeName(t)));
+      if (i === 0) step.announce = phase === 0 ? tx().ruleTap(shapeName(t)) : tx().newRuleTap(shapeName(t));
       return step;
     }),
   );
-  return { steps, explanation: `The target changed: ${targets.join(' then ')}.` };
+  return { steps, explanation: tx().targetChanged(targets.map(shapeName)) };
 };
 
 const sized = (rng: Rng, n: number, largest: boolean): Step => {
@@ -29,8 +30,8 @@ const sized = (rng: Rng, n: number, largest: boolean): Step => {
   const shape = rng.pick(BASIC);
   const target = largest ? Math.max(...sizes) : Math.min(...sizes);
   return {
-    prompt: `Tap the ${largest ? 'LARGEST' : 'SMALLEST'}`,
-    items: sizes.map((size, i) => glyphItem({ shape, size }, `${shape} ${i + 1}, size ${Math.round(size * 100)}`)),
+    prompt: tx().tapThe(largest ? tx().largest : tx().smallest),
+    items: sizes.map((size, i) => glyphItem({ shape, size }, tx().sizeLabel(shapeName(shape), i + 1, Math.round(size * 100)))),
     cols: 2,
     mode: 'one',
     answer: [sizes.indexOf(target)],
@@ -46,11 +47,11 @@ export const oppositeRule: Template = (p, rng, boost) => {
     range(each).map((i): Step => {
       const largest = phase % 2 === 0;
       const step = sized(rng, n, largest);
-      if (i === 0) step.announce = `${phase ? 'NEW RULE' : 'RULE'}: tap the ${largest ? 'LARGEST' : 'SMALLEST'}`;
+      if (i === 0) step.announce = tx().ruleSize(phase > 0, largest ? tx().largest : tx().smallest);
       return step;
     }),
   );
-  return { steps, explanation: 'The rule flipped between largest and smallest each time it was announced.' };
+  return { steps, explanation: tx().sizeFlipped };
 };
 
 /** A3: captions try to mislead; only the drawn shape counts. */
@@ -63,13 +64,13 @@ export const ignoreDistraction: Template = (p, rng, boost) => {
     const decoy = rng.pick(where(shapes, (s) => s !== target));
     const items = shapes.map((s, k) => {
       const caption = k === decoy ? target : rng.pick(BASIC.filter((x) => x !== target && x !== s));
-      return { ...shapeItem(s), label: `drawn ${s}, caption ${caption}`, caption: caption.toUpperCase() };
+      return { ...shapeItem(s), label: tx().drawnCaption(shapeName(s), shapeName(caption)), caption: shapeName(caption).toUpperCase() };
     });
-    const step: Step = { prompt: `Tap the drawn ${target}. Ignore words`, items, cols: 2, mode: 'one', answer: where(shapes, (s) => s === target) };
-    if (i === 0) step.announce = `RULE: trust the SHAPE, not the word. Tap the ${target}`;
+    const step: Step = { prompt: tx().ignoreWords(shapeName(target)), items, cols: 2, mode: 'one', answer: where(shapes, (s) => s === target) };
+    if (i === 0) step.announce = tx().trustShape(shapeName(target));
     return step;
   });
-  return { steps, explanation: `Only the drawing mattered; the words were distractions.` };
+  return { steps, explanation: tx().wordsDistracted };
 };
 
 /** A4: one rule for the first tap, another for the second. */
@@ -86,11 +87,11 @@ export const twoStepRule: Template = (p, rng, boost) => {
     ];
     const order = rng.shuffle(range(n));
     const items = order.map((k) => glyphItem(tiles[k]!));
-    const step: Step = { prompt: `1st: the ${first}. 2nd: the outline`, items, cols: 2, mode: 'order', answer: [order.indexOf(0), order.indexOf(1)] };
-    if (i === 0) step.announce = `TWO STEPS: first tap the ${first}, then tap the outline shape`;
+    const step: Step = { prompt: tx().twoStepPrompt(shapeName(first!)), items, cols: 2, mode: 'order', answer: [order.indexOf(0), order.indexOf(1)] };
+    if (i === 0) step.announce = tx().twoStepRule(shapeName(first!));
     return step;
   });
-  return { steps, explanation: `Each round: the ${first} first, then the outline shape.` };
+  return { steps, explanation: tx().twoStepWhy(shapeName(first!)) };
 };
 
 /** A5: a single announced exception to the rule. */
@@ -107,17 +108,17 @@ export const exceptionRound: Template = (p, rng, boost) => {
     const others = rng.sample(BASIC.filter((s) => s !== target && s !== exception), present ? 2 : 3);
     const shapes = rng.shuffle(present ? [target, exception, ...others] : [target, ...others]);
     const step: Step = {
-      prompt: active ? `Tap the ${target}, unless there is a ${exception}` : `Tap the ${target}`,
+      prompt: active ? tx().unless(shapeName(target), shapeName(exception)) : tx().tapThe(shapeName(target)),
       items: shapes.map((s) => shapeItem(s)),
       cols: 2,
       mode: 'one',
       answer: where(shapes, (s) => s === answer),
     };
-    if (i === 0) step.announce = `RULE: tap the ${target}`;
-    if (i === from) step.announce = `EXCEPTION: if a ${exception} appears, tap the ${exception} instead`;
+    if (i === 0) step.announce = tx().ruleTap(shapeName(target));
+    if (i === from) step.announce = tx().exception(shapeName(exception));
     return step;
   });
-  return { steps, explanation: `Tap the ${target}, except when a ${exception} is on screen.` };
+  return { steps, explanation: tx().exceptionWhy(shapeName(target), shapeName(exception)) };
 };
 
 /** A6: the control direction reverses, then may return. */
@@ -128,10 +129,10 @@ export const reverseControl: Template = (p, rng, boost) => {
     range(each).map((i): Step => {
       const reversed = phase % 2 === 1;
       const shown = rng.pick(DIRS);
-      const step = dirStep(shown, reversed ? opposite(shown) : shown, reversed ? 'REVERSED: choose the opposite' : 'Choose the same direction');
-      if (i === 0) step.announce = reversed ? 'REVERSE: choose the OPPOSITE of the arrow' : `${phase ? 'BACK TO NORMAL' : 'RULE'}: choose the SAME direction as the arrow`;
+      const step = dirStep(shown, reversed ? opposite(shown) : shown, reversed ? tx().reversedPrompt : tx().samePrompt);
+      if (i === 0) step.announce = reversed ? tx().reverseRule : tx().sameRule(phase > 0);
       return step;
     }),
   );
-  return { steps, explanation: 'Same direction until REVERSE is announced, then the opposite.' };
+  return { steps, explanation: tx().reverseWhy };
 };

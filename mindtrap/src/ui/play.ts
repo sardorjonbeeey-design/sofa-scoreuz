@@ -1,6 +1,6 @@
 import { ChallengeRunner, type View } from '../engine/runner';
 import { Session } from '../engine/session';
-import type { Item, Scene, Step } from '../engine/types';
+import type { Color, Family, Item, Scene, Step } from '../engine/types';
 import { TITLES } from '../data/definitions';
 import { dateKey } from '../data/daily';
 import { t } from '../i18n';
@@ -21,6 +21,9 @@ export interface PlayDeps {
   onRetry(): void;
 }
 
+/** Family tint: identity only, never needed to find an answer. */
+const ACCENT: Record<Family, Color> = { observe: 'cyan', react: 'amber', remember: 'lime', adapt: 'cyan', think: 'white' };
+
 const INPUT_LOCK_MS = 160;
 const SWIPE_PX = 40;
 
@@ -36,6 +39,7 @@ export class PlayController {
   private overlay = h('div', { class: 'overlay', hidden: true });
   private lockedUntil = 0;
   private renderKey = '';
+  private lastPainted = '';
   private swipeFrom: { x: number; y: number; index: number } | null = null;
   private disposed = false;
   private date = dateKey();
@@ -78,7 +82,7 @@ export class PlayController {
     getStage().setPaused(true);
   };
 
-  private repaint = () => paintGlyphs(this.stageEl);
+  private repaint = () => paintGlyphs(this.stageEl, this.runner ? ACCENT[this.runner.def.family] : 'cyan');
 
   private onKey = (e: KeyboardEvent) => {
     const dir = { ArrowUp: 'up', ArrowRight: 'right', ArrowDown: 'down', ArrowLeft: 'left' }[e.key];
@@ -255,8 +259,17 @@ export class PlayController {
       this.lockedUntil = 0;
       this.deps.feedback.play('signal');
     }
+    const fresh = key !== this.lastPainted;
+    this.lastPainted = key;
     this.stageEl.replaceChildren(...this.body(view).filter((e): e is HTMLElement => !!e));
-    paintGlyphs(this.stageEl);
+    // Entrance uses translate and opacity only, so glyph positions measured below stay exact.
+    this.stageEl.dataset.family = runner.def.family;
+    if (fresh && !signalKey) {
+      this.stageEl.classList.remove('enter');
+      void this.stageEl.offsetWidth;
+      this.stageEl.classList.add('enter');
+    }
+    this.repaint();
   }
 
   private resolved(): void {
@@ -284,6 +297,7 @@ export class PlayController {
       h('div', { class: `verdict ${outcome.correct ? 'good' : 'bad'}` }, h('span', { 'aria-hidden': 'true' }, icon), h('h1', {}, title)),
     ];
     if (points) nodes.push(h('p', { class: 'points' }, `+${points}`));
+    if (this.session.streak >= 2) nodes.push(h('p', { class: 'combo' }, `🔥 ${t('combo', { n: this.session.streak })}`));
     if (!outcome.correct || practice) {
       nodes.push(h('p', {}, runner.puzzle.explanation), h('p', { class: 'muted' }, `${t('explain')}: ${runner.def.explanation}`));
     }
