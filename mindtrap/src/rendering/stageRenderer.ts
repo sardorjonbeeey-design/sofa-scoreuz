@@ -1,6 +1,6 @@
 import {
-  AmbientLight, BufferGeometry, Color, DirectionalLight, ExtrudeGeometry, Float32BufferAttribute, Material, Mesh, MeshBasicMaterial,
-  MeshPhongMaterial, OrthographicCamera, Path, Points, PointsMaterial, Scene, Shape as ThreeShape, Vector2, WebGLRenderer,
+  BufferGeometry, Color, ExtrudeGeometry, Float32BufferAttribute, Material, Mesh, MeshBasicMaterial,
+  OrthographicCamera, Path, Points, PointsMaterial, Scene, Shape as ThreeShape, Vector2, WebGLRenderer,
 } from 'three';
 import type { Glyph, Shape } from '../engine/types';
 import { COLORS, HOLE_SCALE, OUTLINES } from './shapes';
@@ -48,13 +48,10 @@ class ThreeStage implements StageRenderer {
     this.canvas.setAttribute('aria-hidden', 'true');
     const geo = new BufferGeometry();
     geo.setAttribute('position', new Float32BufferAttribute(new Float32Array(PARTICLES * 3), 3));
-    this.particles = new Points(geo, new PointsMaterial({ color: '#ffd23f', size: 9, sizeAttenuation: false }));
+    this.particles = new Points(geo, new PointsMaterial({ color: '#ece8df', size: 3, sizeAttenuation: false }));
     this.particles.visible = false;
     this.particles.frustumCulled = false;
     this.scene.add(this.particles);
-    const sun = new DirectionalLight(0xffffff, 1.6);
-    sun.position.set(-0.5, 0.9, 1);
-    this.scene.add(new AmbientLight(0xffffff, 1.9), sun);
   }
 
   private geometry(shape: Shape, hollow: boolean): ExtrudeGeometry {
@@ -65,7 +62,7 @@ class ThreeStage implements StageRenderer {
       const points = OUTLINES[shape].map(([x, y]) => new Vector2(x, -y));
       const s = new ThreeShape(points);
       if (hollow) s.holes.push(new Path(points.map((p) => p.clone().multiplyScalar(HOLE_SCALE[shape]))));
-      geo = new ExtrudeGeometry(s, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.22, bevelSize: 0.07, bevelOffset: -0.07, bevelSegments: 3 });
+      geo = new ExtrudeGeometry(s, { depth: 0.05, bevelEnabled: false });
       this.geometries.set(key, geo);
     }
     return geo;
@@ -77,14 +74,14 @@ class ThreeStage implements StageRenderer {
     if (!mat) {
       mat = base
         ? new MeshBasicMaterial({ color: new Color(color).multiplyScalar(0.42) })
-        : new MeshPhongMaterial({ color, emissive: new Color(color).multiplyScalar(0.08), shininess: 70, specular: 0x666666 });
+        : new MeshBasicMaterial({ color });
       this.materials.set(key, mat);
     }
     return mat;
   }
 
   private add(shape: Shape, hollow: boolean, color: string, p: Placement, radius: number, lift = 0): Mesh[] {
-    return [false, true].map((base) => {
+    return [false].map((base) => {
       const mesh = new Mesh(this.geometry(shape, hollow), this.material(color, base));
       mesh.position.set(p.x, -p.y - (base ? p.radius * 0.11 : 0), base ? -radius : lift);
       mesh.scale.set(radius, radius, radius * 0.6);

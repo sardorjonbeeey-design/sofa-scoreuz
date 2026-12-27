@@ -3,11 +3,11 @@ import { KINDS, makeTask, type Kind, type Task } from './tasks';
 
 export const FEVER_AT = 8;
 const GAP_MS = 260;
-export const WORLD_NAMES = ['Neon Gate', 'Candy Reef', 'Lava Lab', 'Sky Vault'] as const;
+export const WORLD_NAMES = ['Instinct', 'Interference', 'Pressure', 'Deception'] as const;
 export const LEVEL_COUNT = 40;
 
 /** Level at which each kind of trap first appears. */
-export const UNLOCK: Record<Kind, number> = { tap: 1, odd: 2, not: 3, arrow: 5, freeze: 7, number: 9, read: 12, count: 15, math: 18 };
+export const UNLOCK: Record<Kind, number> = { tap: 1, odd: 2, not: 3, arrow: 5, freeze: 7, number: 9, logic: 10, read: 12, count: 15, math: 18 };
 
 export interface Config {
   level: number | null;
@@ -51,6 +51,10 @@ export class ArcadeGame {
   score = 0;
   solved = 0;
   freezes = 0;
+  mistakes = 0;
+  /** total thinking time on solved taps */
+  private reactionMs = 0;
+  private reactions = 0;
   fevers = 0;
   left = 0;
   total = 1;
@@ -61,6 +65,14 @@ export class ArcadeGame {
 
   constructor(readonly config: Config, seed: number, private seen: Set<Kind>, private emit: (e: Event) => void) {
     this.rng = createRng(seed);
+  }
+
+  get avgReactionMs(): number {
+    return this.reactions ? Math.round(this.reactionMs / this.reactions) : 0;
+  }
+
+  get accuracy(): number {
+    return this.solved + this.mistakes ? this.solved / (this.solved + this.mistakes) : 0;
   }
 
   get fever(): boolean {
@@ -150,6 +162,10 @@ export class ArcadeGame {
   private succeed(index: number | null): void {
     const ratio = index === null ? 0.5 : this.left / this.total;
     const wasFever = this.fever;
+    if (index !== null) {
+      this.reactionMs += this.total - this.left;
+      this.reactions++;
+    }
     this.combo++;
     this.maxCombo = Math.max(this.maxCombo, this.combo);
     this.solved++;
@@ -171,6 +187,7 @@ export class ArcadeGame {
 
   private fail(index: number | null): void {
     this.combo = 0;
+    this.mistakes++;
     this.lives--;
     this.emit({ type: 'bad', index });
     if (this.lives <= 0) {

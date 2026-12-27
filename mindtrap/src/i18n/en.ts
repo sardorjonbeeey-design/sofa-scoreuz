@@ -5,7 +5,7 @@ export const en = {
   endless: 'Endless Focus', endlessSub: 'Until 3 mistakes',
   practice: 'Practice', practiceSub: 'No score · retry freely',
   modes: 'Modes', home: 'Home', challenges: 'Challenges', leaderboard: 'Records', profile: 'Profile', settings: 'Settings',
-  onboarding: "Hi, I'm Dot. Read the rule, then act. Rules can change — I'll always tell you.",
+  onboarding: 'Read the rule, then act. Rules change, and every change is announced.',
   observe: 'Observe', react: 'React', remember: 'Remember', adapt: 'Adapt', think: 'Think',
   go: 'GO', gotIt: 'GOT IT', ruleChange: 'RULE', lookAway: 'Get ready…', tapNow: 'TAP!', waitSignal: 'WAIT…',
   correct: 'Correct', wrong: 'Try again', timeUp: "Time's up", next: 'Next', results: 'See results', retry: 'Retry',

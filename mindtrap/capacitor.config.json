@@ -2,7 +2,7 @@
   "appId": "app.mindtrap.game",
   "appName": "MINDTRAP",
   "webDir": "dist",
-  "backgroundColor": "#0B1020",
+  "backgroundColor": "#0B0B0D",
   "android": { "allowMixedContent": false },
   "plugins": { "SystemBars": { "style": "DARK" } }
 }

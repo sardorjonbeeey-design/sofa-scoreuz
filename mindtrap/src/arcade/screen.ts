@@ -10,20 +10,17 @@ import { Fx } from './fx';
 import { Music } from './music';
 import { INFO, KINDS, type Art, type Choice, type Kind } from './tasks';
 
-const ART = { cyan: ['#6fd6ff', '#1673d6'], amber: ['#ffb347', '#e05a00'], lime: ['#63e68f', '#0d9450'], white: ['#8d6bff', '#3d2496'] } as const;
-const PARTY = ['#ffd23f', '#ff3d7f', '#4fe0f2', '#7ef29d', '#ffffff'];
-const PRAISE = ['NICE!', 'SHARP!', 'WOW!', 'UNREAL!'];
+const PARTY = ['#ece8df', '#8f8b84'];
+const PRAISE = ['CLEAN', 'SHARP', 'RUTHLESS', 'FLAWLESS'];
 export const REVIVE_COST = 30;
 
 function shape(a: Art): SVGElement {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('viewBox', '-1.25 -1.25 2.5 2.6');
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('viewBox', '-1.25 -1.25 2.5 2.5');
   const d = `M${OUTLINES[a.shape].map((p) => p.join(',')).join('L')}Z`;
-  const [top, base] = ART[a.color];
-  const k = a.size ?? 1;
-  svg.innerHTML = [[base, 0.16], [top, 0]].map(([fill, dy]) =>
-    `<g transform="translate(0 ${dy}) rotate(${a.rot ?? 0}) scale(${k})"><path d="${d}" fill="${fill}" stroke="${base}" stroke-width=".12" stroke-linejoin="round"/></g>`).join('');
+  const ink = a.color === 'amber' ? 'var(--signal)' : 'var(--ink)';
+  const k = (a.size ?? 1) * (a.hollow ? 0.9 : 1);
+  svg.innerHTML = `<g transform="rotate(${a.rot ?? 0}) scale(${k})"><path d="${d}" fill="${a.hollow ? 'none' : ink}" stroke="${ink}" stroke-width="${a.hollow ? 0.17 : 0}" stroke-linejoin="miter"/></g>`;
   return svg;
 }
 
@@ -76,7 +73,7 @@ export class ArcadeScreen {
     window.addEventListener('keydown', this.key);
     document.addEventListener('visibilitychange', this.hidden);
     this.create();
-    this.shout(level === null ? 'RUSH!' : levelConfig(level).boss ? 'BOSS LEVEL!' : `LEVEL ${level}`, 'big');
+    this.shout(level === null ? 'RUSH' : levelConfig(level).boss ? `TRIAL ${level}` : `LEVEL ${level}`, 'big');
     if (deps.feedback.sound) this.music.start();
     this.frame = requestAnimationFrame(this.loop);
   }
@@ -171,7 +168,7 @@ export class ArcadeScreen {
     const fill = target ? g.solved / target : Math.min(1, g.combo / FEVER_AT);
     this.goal.replaceChildren(
       h('i', { style: `width:${fill * 100}%` }),
-      h('span', {}, target ? `${g.solved}/${target}` : g.fever ? '🔥 FEVER ×2' : `FEVER ${g.combo}/${FEVER_AT}`),
+      h('span', {}, target ? `${g.solved}/${target}` : g.fever ? 'FLOW ×2' : `FLOW ${g.combo}/${FEVER_AT}`),
     );
     this.el.classList.toggle('fever', g.fever);
     this.music.fever = g.fever;
@@ -196,8 +193,8 @@ export class ArcadeScreen {
       case 'intro':
         this.deps.storage.data.arcade.seen.push(e.kind);
         this.deps.storage.save();
-        this.show(h('small', { class: 'newtag' }, 'NEW TRAP'), h('h1', {}, INFO[e.kind].title), h('p', {}, INFO[e.kind].how),
-          button('GOT IT', () => { this.overlay.hidden = true; this.game.ready(); }, 'btn primary', { 'data-testid': 'trap-ok' }));
+        this.show(h('small', { class: 'newtag' }, 'NEW PROTOCOL'), h('h1', {}, INFO[e.kind].title), h('p', {}, INFO[e.kind].how),
+          button('CONTINUE', () => { this.overlay.hidden = true; this.game.ready(); }, 'btn primary', { 'data-testid': 'trap-ok' }));
         break;
       case 'good': {
         const tile = e.index === null ? this.board : this.tiles[e.index]!;
@@ -207,9 +204,9 @@ export class ArcadeScreen {
         this.fx.burst(x, y, e.fever ? 34 : 18, PARTY);
         if (e.index !== null) tile.classList.add('hit');
         this.float(`+${e.points}`, x, y);
-        if (e.index === null) this.shout('ICE COLD! ❄', 'good');
+        if (e.index === null) this.shout('HELD', 'good');
         else if (e.combo % 4 === 0) this.shout(PRAISE[Math.min(3, e.combo / 4 - 1)]!, 'good');
-        else if (e.quick && e.combo % 4 === 2) this.shout('FAST!', 'good');
+        else if (e.quick && e.combo % 4 === 2) this.shout('FAST', 'good');
         this.music.hit(e.combo);
         this.buzz(12);
         this.status();
@@ -218,14 +215,14 @@ export class ArcadeScreen {
       case 'bad':
         if (e.index !== null) this.tiles[e.index]?.classList.add('miss');
         for (const i of this.game.task.answer) this.tiles[i]?.classList.add('answer');
-        this.shout(e.index === null ? 'TOO SLOW!' : this.game.task.answer.length ? 'TRAPPED!' : 'YOU TOUCHED!', 'bad');
+        this.shout(e.index === null ? 'TOO SLOW' : this.game.task.answer.length ? 'TRAPPED' : 'BAITED', 'bad');
         this.replay(this.el, 'shake');
         this.music.miss();
         this.buzz([60, 40, 60]);
         this.status();
         break;
       case 'fever':
-        this.shout('🔥 FEVER! 🔥', 'big');
+        this.shout('FLOW STATE', 'big');
         this.fx.burst(window.innerWidth / 2, window.innerHeight / 3, 90, PARTY);
         this.music.fanfare();
         break;
@@ -284,23 +281,27 @@ export class ArcadeScreen {
     if (won) {
       this.music.fanfare();
       if (!save.settings.reducedMotion) nodes.push(confetti());
-      nodes.push(h('h1', { class: 'end-title win' }, this.level! % 5 === 0 ? 'BOSS DOWN!' : 'LEVEL CLEAR!'), stars(starsFor(g.lives)), mascot('happy', 'mid', skin));
+      nodes.push(h('h1', { class: 'end-title win' }, this.level! % 5 === 0 ? 'TRIAL PASSED' : 'CLEARED'), stars(starsFor(g.lives)), mascot('happy', 'mid', skin));
     } else if (this.level !== null) {
-      nodes.push(mascot('sad', 'mid', skin), h('h1', { class: 'end-title' }, 'SO CLOSE!'),
-        h('p', { class: 'near' }, `Just ${g.config.goal! - g.solved} more to clear level ${this.level}`));
+      nodes.push(mascot('sad', 'mid', skin), h('h1', { class: 'end-title' }, 'NOT YET'),
+        h('p', { class: 'near' }, `${g.config.goal! - g.solved} short of level ${this.level}`));
     } else {
       const gap = this.bestBefore - g.score;
-      nodes.push(mascot(gap < 0 ? 'happy' : 'sad', 'mid', skin), h('h1', { class: `end-title${gap < 0 ? ' win' : ''}` }, gap < 0 ? 'NEW RECORD!' : 'TRAPPED!'),
+      nodes.push(mascot(gap < 0 ? 'happy' : 'sad', 'mid', skin), h('h1', { class: `end-title${gap < 0 ? ' win' : ''}` }, gap < 0 ? 'NEW RECORD' : 'TRAPPED'),
         h('div', { class: 'score' }, h('strong', {}, String(g.score))),
         h('p', { class: 'near' }, gap < 0 ? `You beat your best by ${-gap}` : gap === 0 ? 'Tied your best!' : `Only ${gap} points from your best`));
     }
-    nodes.push(coins ? h('p', { class: 'points' }, `+${coins} 🪙`) : null, ...done.map((d) => h('p', { class: 'mission-done' }, `✔ ${d}`)));
+    const metric = (label: string, value: string) => h('div', { class: 'stat' }, h('small', {}, label), h('strong', {}, value));
+    nodes.push(h('div', { class: 'stats' },
+      metric('Avg reaction', g.avgReactionMs ? `${(g.avgReactionMs / 1000).toFixed(2)}s` : '–'),
+      metric('Accuracy', `${Math.round(g.accuracy * 100)}%`)));
+    nodes.push(coins ? h('p', { class: 'points' }, `+${coins} ◈`) : null, ...done.map((d) => h('p', { class: 'mission-done' }, `✔ ${d}`)));
     if (won) {
       const next = Math.min(LEVEL_COUNT, this.level! + 1);
-      nodes.push(button('NEXT LEVEL ▶', () => this.deps.onPlay(next), 'btn primary', { 'data-testid': 'next-level' }));
+      nodes.push(button('NEXT LEVEL', () => this.deps.onPlay(next), 'btn primary', { 'data-testid': 'next-level' }));
     } else {
       if (!this.revived && a.coins >= REVIVE_COST && g.solved >= 3) {
-        nodes.push(button(`♥ Keep going  (${REVIVE_COST} 🪙)`, () => {
+        nodes.push(button(`CONTINUE  ·  ${REVIVE_COST} ◈`, () => {
           a.coins -= REVIVE_COST;
           this.deps.storage.save();
           this.revived = true;
@@ -310,7 +311,7 @@ export class ArcadeScreen {
           this.status();
         }, 'btn gold', { 'data-testid': 'revive' }));
       }
-      nodes.push(button('↻ TRY AGAIN', () => this.deps.onPlay(this.level), 'btn primary', { 'data-testid': 'again' }));
+      nodes.push(button('TRY AGAIN', () => this.deps.onPlay(this.level), 'btn primary', { 'data-testid': 'again' }));
     }
     nodes.push(button('Home', () => this.deps.onHome(), 'link', { 'data-testid': 'arcade-home' }));
     // Short beat so the last hit or miss is seen.

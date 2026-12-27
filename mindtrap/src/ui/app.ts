@@ -16,6 +16,7 @@ import { ambient, confetti, countUp, icon, mascot, stars, type IconName } from '
 import { PlayController } from './play';
 import { ArcadeScreen } from '../arcade/screen';
 import { hub, shop, type HubDeps } from '../arcade/hub';
+import { skinOf } from '../arcade/meta';
 
 type Screen = 'home' | 'modes' | 'challenges' | 'records' | 'profile' | 'settings' | 'daily' | 'privacy' | 'terms' | 'results' | 'play' | 'shop' | 'arcade';
 
@@ -66,6 +67,8 @@ export class App {
     this.feedback.haptics = s.haptics;
     document.documentElement.classList.toggle('reduced', s.reducedMotion);
     document.documentElement.dataset.theme = themeFor(this.storage.data.theme, levelOf(this.storage.data.xp));
+    const accent = skinOf(this.storage.data.arcade.skin).main;
+    document.documentElement.style.setProperty('--accent', accent);
   }
 
   private stopPlay(): void {
@@ -79,9 +82,10 @@ export class App {
 
   private go(screen: Screen): void {
     this.stopPlay();
+    this.applySettings();
     this.screen = screen;
     const views: Partial<Record<Screen, () => void>> = {
-      home: () => this.home(), shop: () => this.page('Looks', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
+      home: () => this.home(), shop: () => this.page('Accent', ...shop(this.hubDeps())), modes: () => this.modes(), challenges: () => this.challenges(), records: () => this.records('all'),
       profile: () => this.profile(), settings: () => this.settings(), daily: () => this.daily(),
       privacy: () => this.page(t('privacy'), h('p', {}, t('privacyBody'))), terms: () => this.page(t('terms'), h('p', {}, t('termsBody'))),
     };
@@ -198,7 +202,7 @@ export class App {
         stat(t('streak'), String(d.streak.days)), stat(t('answerStreak'), String(s.longestStreak)),
         stat(t('personalBest'), String(best)), stat(t('level'), String(levelOf(d.xp)))),
       h('div', { class: 'dot-hint' }, mascot(s.accuracy >= 0.6 ? 'happy' : 'sad'), h('p', {}, h('b', {}, t(s.correct === s.total ? 'dotWin' : s.accuracy >= 0.6 ? 'dotGood' : 'dotTry')), ` ${insight}`)),
-      ...unlocked.map((id) => h('p', { class: 'badge' }, `🏅 ${t('unlocked')}: ${t(ACHIEVEMENTS[id][0])}`)),
+      ...unlocked.map((id) => h('p', { class: 'badge' }, `${t('unlocked')}: ${t(ACHIEVEMENTS[id][0])}`)),
       mode === 'daily'
         ? button(t('dailyPractice'), () => this.startSession('daily', undefined, true), 'btn primary')
         : button(t('replay'), () => { track('replay_tapped'); this.startSession(mode); }, 'btn primary', { 'data-testid': 'replay' }),

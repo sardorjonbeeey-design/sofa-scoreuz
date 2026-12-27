@@ -4,21 +4,21 @@ import type { SaveData } from '../services/storage';
 import { LEVEL_COUNT } from './game';
 
 export const SKINS = [
-  { id: 'gem', name: 'Gem', cost: 0, main: '#4fe0f2', dark: '#17a9c9' },
-  { id: 'lime', name: 'Sprout', cost: 80, main: '#8df26b', dark: '#3fb52a' },
-  { id: 'rose', name: 'Bubble', cost: 180, main: '#ff85bd', dark: '#e0438a' },
-  { id: 'gold', name: 'Royal', cost: 350, main: '#ffd23f', dark: '#e09000' },
-  { id: 'lava', name: 'Magma', cost: 600, main: '#ff7a45', dark: '#d03a10' },
-  { id: 'void', name: 'Nova', cost: 1000, main: '#a98bff', dark: '#5b34d6' },
+  { id: 'gem', name: 'Bone', cost: 0, main: '#ece8df', dark: '#8f8b84' },
+  { id: 'lime', name: 'Viridian', cost: 80, main: '#5fd3a0', dark: '#2c8c66' },
+  { id: 'rose', name: 'Crimson', cost: 180, main: '#ff6470', dark: '#b03340' },
+  { id: 'gold', name: 'Brass', cost: 350, main: '#d9b25f', dark: '#96763a' },
+  { id: 'lava', name: 'Ember', cost: 600, main: '#ff8a4c', dark: '#b85522' },
+  { id: 'void', name: 'Cobalt', cost: 1000, main: '#7ea2ff', dark: '#4665b8' },
 ] as const;
 export const skinOf = (id: string) => SKINS.find((s) => s.id === id) ?? SKINS[0];
 
 export const MISSIONS = {
-  solve: { text: (n: number) => `Beat ${n} traps`, base: 25, add: true },
-  combo: { text: (n: number) => `Reach a ${n} combo`, base: 8, add: false },
-  freeze: { text: (n: number) => `Survive ${n} FREEZE traps`, base: 2, add: true },
+  solve: { text: (n: number) => `Solve ${n} traps`, base: 25, add: true },
+  combo: { text: (n: number) => `Chain ${n} in a row`, base: 8, add: false },
+  freeze: { text: (n: number) => `Resist ${n} touch bait`, base: 2, add: true },
   levels: { text: (n: number) => `Clear ${n} levels`, base: 2, add: true },
-  fever: { text: (n: number) => `Trigger FEVER ${n} times`, base: 1, add: true },
+  fever: { text: (n: number) => `Enter FLOW ${n} times`, base: 1, add: true },
   rush: { text: (n: number) => `Score ${n} in Rush`, base: 300, add: false },
 } as const;
 export type MissionId = keyof typeof MISSIONS;
@@ -42,7 +42,7 @@ export function advanceMissions(save: SaveData, run: RunStats): string[] {
     const progress = MISSIONS[id].add ? m.progress + gained[id] : Math.max(m.progress, gained[id]);
     if (progress < goal) return { ...m, progress };
     a.coins += reward(m.tier);
-    done.push(`${MISSIONS[id].text(goal)}  +${reward(m.tier)} 🪙`);
+    done.push(`${MISSIONS[id].text(goal)}  +${reward(m.tier)} ◈`);
     return { id, progress: 0, tier: m.tier + 1 };
   });
   return done;

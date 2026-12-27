@@ -5,41 +5,46 @@ import { INFO, KINDS, makeTask, type Kind, type Task } from '../src/arcade/tasks
 import { createRng } from '../src/engine/rng';
 import { defaults } from '../src/services/storage';
 
-const shapeOf = (t: Task, i: number) => t.choices[i]!.art![0]!.shape;
 const each = (kind: Kind, check: (t: Task) => void) => {
   for (let seed = 1; seed <= 600; seed++) check(makeTask(kind, createRng(seed), (seed % 3) / 2));
 };
 /** Indices a player following the prompt would accept. */
 const solve = (t: Task): number[] => {
   const all = t.choices.map((_, i) => i);
-  const word = t.prompt.split(' ').pop()!.replace(/S?\?$/, '').toLowerCase();
+  const art = (i: number) => t.choices[i]!.art![0]!;
+  const words = t.prompt.replace(/S?\?$/, '').toLowerCase().split(' ');
+  const both = (a: { shape: string; hollow?: boolean }, fill: string, shape: string) => a.shape === shape && !!a.hollow === (fill === 'hollow');
+  const values = () => t.choices.map((c) => Number(c.text));
   switch (t.kind) {
-    case 'tap': return all.filter((i) => shapeOf(t, i) === word);
-    case 'not': return all.filter((i) => shapeOf(t, i) !== word);
-    case 'odd': return all.filter((i) => all.filter((j) => t.choices[j]!.art![0]!.rot === t.choices[i]!.art![0]!.rot).length === 1);
+    case 'tap': return all.filter((i) => both(art(i), words[0]!, words[1]!));
+    case 'not': return all.filter((i) => art(i).shape !== words[3] && !!art(i).hollow !== (words[1] === 'hollow'));
+    case 'odd': return all.filter((i) => all.filter((j) => art(j).rot === art(i).rot).length === 1);
     case 'arrow': {
       const shown = t.stimulus!.art![0]!.rot!;
-      const want = t.prompt === 'OPPOSITE!' ? (shown + 180) % 360 : shown;
-      return all.filter((i) => t.choices[i]!.art![0]!.rot === want);
+      return all.filter((i) => art(i).rot === (t.prompt === 'OPPOSITE' ? (shown + 180) % 360 : shown));
     }
-    case 'freeze': return t.prompt === 'DON’T TOUCH!' ? [] : all.filter((i) => shapeOf(t, i) === word);
-    case 'number': {
-      const values = t.choices.map((c) => Number(c.text));
-      const goal = t.prompt.startsWith('SMALL') ? Math.min(...values) : Math.max(...values);
-      return all.filter((i) => values[i] === goal);
+    case 'freeze': return t.prompt === 'DO NOT TOUCH' ? [] : all.filter((i) => both(art(i), words[1]!, words[2]!));
+    case 'number': return all.filter((i) => values()[i] === (t.prompt === 'SMALLEST' ? Math.min(...values()) : Math.max(...values())));
+    case 'logic': {
+      const above = t.stimulus!.text!.split('·').map((s) => {
+        const [x, op, y] = s.trim().split(' ');
+        return op === '>' ? [x!, y!] : [y!, x!];
+      });
+      const low = t.prompt.includes('LOWEST');
+      return all.filter((i) => !above.some((pair) => pair[low ? 0 : 1] === t.choices[i]!.text));
     }
     case 'read': {
       const goal = t.prompt.endsWith('SEE') ? t.stimulus!.art![0]!.shape : t.stimulus!.text!.toLowerCase();
-      return all.filter((i) => shapeOf(t, i) === goal);
+      return all.filter((i) => art(i).shape === goal);
     }
     case 'count': {
-      const n = t.stimulus!.art!.filter((a) => a.shape === word).length;
-      return all.filter((i) => Number(t.choices[i]!.text) === n);
+      const n = t.stimulus!.art!.filter((a) => both(a, words[2]!, words[3]!)).length;
+      return all.filter((i) => values()[i] === n);
     }
     case 'math': {
-      const [a, op, b] = t.prompt.split(' ');
-      const n = op === '+' ? Number(a) + Number(b) : Number(a) - Number(b);
-      return all.filter((i) => Number(t.choices[i]!.text) === n);
+      const e = t.prompt.split(' ');
+      const n = e[1] === '×' ? Number(e[0]) * Number(e[2]) - Number(e[4]) : Number(e[0]) + Number(e[2]) * Number(e[4]);
+      return all.filter((i) => values()[i] === n);
     }
   }
 };
@@ -51,6 +56,7 @@ describe('arcade tasks', () => {
       each(kind, (t) => {
         expect(t.choices.length).toBeGreaterThanOrEqual(3);
         expect(t.answer).toEqual(solve(t));
+        expect(new Set(t.choices.map((c) => c.text)).size === t.choices.length || !t.choices[0]!.text).toBe(true);
       });
     });
   }

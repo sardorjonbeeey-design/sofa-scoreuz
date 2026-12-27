@@ -29,9 +29,9 @@ export class Music {
       const root = [110, 87.3, 130.8, 98][Math.floor(this.step / 16) % 4]!;
       const at = this.nextAt;
       if (s % 4 === 0) this.note(150, at, 0.12, 0.16, 'sine', 45);
-      if (s % 2 === 1) this.note(6000, at, 0.025, 0.012, 'square');
+      if (s % 2 === 1) this.note(7000, at, 0.018, 0.006, 'square');
       if ([0, 3, 6, 8, 11, 14].includes(s)) this.note(root, at, eighth * 0.9, 0.06, 'triangle');
-      if (this.fever || s % 4 === 2) this.note(root * [4, 5, 6, 8][s % 4]!, at, eighth * 0.8, 0.022, 'square');
+      if (this.fever) this.note(root * [4, 6, 8, 6][s % 4]!, at, eighth * 0.8, 0.018, 'sine');
       this.nextAt += eighth;
     }
   }

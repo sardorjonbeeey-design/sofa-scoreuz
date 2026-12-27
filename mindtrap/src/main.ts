@@ -1,5 +1,6 @@
-import '@fontsource/fredoka/latin-500.css';
-import '@fontsource/fredoka/latin-700.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-500.css';
+import '@fontsource/space-grotesk/latin-700.css';
 import './ui/styles.css';
 import { t } from './i18n';
 import { track } from './services/analytics';

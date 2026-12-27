@@ -2,7 +2,7 @@ import type { Color, Shape } from '../engine/types';
 
 export type Point = [number, number];
 
-export const COLORS: Record<Color, string> = { lime: '#10b565', cyan: '#2185ff', amber: '#ff7417', white: '#4a35a8' };
+export const COLORS: Record<Color, string> = { lime: '#ece8df', cyan: '#ece8df', amber: '#ece8df', white: '#ece8df' };
 
 const ring = (n: number, radius: (i: number) => number, offset = -90): Point[] =>
   Array.from({ length: n }, (_, i) => {

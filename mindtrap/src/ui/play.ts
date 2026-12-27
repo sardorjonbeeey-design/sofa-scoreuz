@@ -304,7 +304,7 @@ export class PlayController {
       h('div', { class: `verdict ${outcome.correct ? 'good' : 'bad'}` }, h('span', { 'aria-hidden': 'true' }, icon), h('h1', {}, title)),
     ];
     if (points) nodes.push(h('p', { class: 'points' }, `+${points}`));
-    if (this.session.streak >= 2) nodes.push(h('p', { class: 'combo' }, `🔥 ${t('combo', { n: this.session.streak })}`));
+    if (this.session.streak >= 2) nodes.push(h('p', { class: 'combo' }, t('combo', { n: this.session.streak })));
     if (!outcome.correct || practice) {
       nodes.push(h('p', {}, runner.puzzle.explanation), h('p', { class: 'muted' }, `${t('explain')}: ${runner.def.explanation}`));
     }

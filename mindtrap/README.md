@@ -33,7 +33,7 @@ Release signing: create a keystore with `keytool -genkeypair -v -keystore mindtr
 
 ## Implemented
 
-Main game (`src/arcade`): 40-level map with stars and bosses, endless Rush, nine one-tap trap types, combo and fever, lives and coin revive, missions, daily gift, unlockable looks, procedural music and effects. Coins are earned in play only; nothing is sold.
+Main game (`src/arcade`): 40-level map with stars and bosses, endless Rush, ten one-tap trap types, combo and flow, lives and credit revive, missions, daily bonus, unlockable accents, procedural music and effects. Coins are earned in play only; nothing is sold.
 
 Classic puzzles: Quick Trap, Practice, Endless Focus, local Daily Trap (UTC date seed), scoring, results and sharing, guest profile, XP, titles, avatar frames, achievements, unlockable themes, playtest report (Settings), device-only records, settings (sound, haptics, reduced motion), data deletion, privacy and terms screens, offline play, pause on backgrounding.
 
