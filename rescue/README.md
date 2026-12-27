@@ -1,6 +1,8 @@
 # Pip's Line
 
-Draw one line to get Pip to the flag. 20 levels in four worlds, offline.
+Draw one line to get Pip to the flag. 60 levels in six worlds, offline.
+
+Levels 21-60 are built by `npx vitest run tools/generate.test.ts --dir tools` (then `tools/pool.test.ts`).
 
     npm install
     npm run dev            # play in a browser

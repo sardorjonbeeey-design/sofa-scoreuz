@@ -11,8 +11,11 @@ export const WORLDS = [
   { name: 'Sunset Cliffs', sky: ['#6c4bd8', '#ff7fa8', '#ffd08a'], far: '#c46aa6', near: '#8d4f98', top: '#ffb347', edge: '#e0762f', soil: ['#a8505a', '#5c2c4c'], orb: '#ffe39a', night: false },
   { name: 'Moon Valley', sky: ['#0d1446', '#2b3a86', '#6a62b8'], far: '#353f8c', near: '#232c68', top: '#4fd8c4', edge: '#2a9a98', soil: ['#51468c', '#2a2252'], orb: '#f2f4ff', night: true },
   { name: 'Candy Peaks', sky: ['#ff9ecb', '#ffd3e6', '#d6f3ff'], far: '#c9a7f0', near: '#a98ae0', top: '#fff0f7', edge: '#ff7fb6', soil: ['#b9744f', '#7a4332'], orb: '#ffffff', night: false },
+  { name: 'Coral Deep', sky: ['#04617a', '#0fa3a8', '#8be8d0'], far: '#17808f', near: '#0f5f77', top: '#ffd9a0', edge: '#e8a15c', soil: ['#c96f6a', '#6e3357'], orb: '#dffcff', night: false },
+  { name: 'Ember Peak', sky: ['#2a0f2e', '#7d1f3f', '#f0663c'], far: '#5c1d3d', near: '#3f142f', top: '#ffb03a', edge: '#e2601f', soil: ['#5a3a48', '#271724'], orb: '#ffd08a', night: true },
 ] as const;
-export const worldOf = (level: number) => WORLDS[Math.floor(level / 5) % WORLDS.length]!;
+export const PER_WORLD = 10;
+export const worldOf = (level: number) => WORLDS[Math.floor(level / PER_WORLD) % WORLDS.length]!;
 
 const circle = (c: Ctx, x: number, y: number, r: number, fill: string | CanvasGradient) => {
   c.beginPath();
@@ -334,11 +337,92 @@ function rock(c: Ctx, x: number, y: number, r: number, a: number): void {
   c.restore();
 }
 
+function gem(c: Ctx, x: number, y: number, t: number): void {
+  const lift = Math.sin(t / 14 + x) * 2.5;
+  circle(c, x, y + lift, 15, '#ffffff38');
+  c.save();
+  c.translate(x, y + lift);
+  c.beginPath();
+  c.moveTo(0, 11);
+  c.lineTo(-10, -2);
+  c.lineTo(-5, -9);
+  c.lineTo(5, -9);
+  c.lineTo(10, -2);
+  c.closePath();
+  c.fillStyle = vertical(c, -9, 11, '#c9fbff', '#2bd0ff', '#2a7bff');
+  c.fill();
+  c.lineWidth = 2;
+  c.strokeStyle = INK;
+  c.stroke();
+  c.fillStyle = '#ffffffcc';
+  c.fillRect(-5, -6, 4, 3);
+  c.restore();
+}
+
+function spring(c: Ctx, [x, y, w, h]: Rect): void {
+  c.strokeStyle = INK;
+  c.lineWidth = 3;
+  c.beginPath();
+  for (let i = 0; i <= 4; i++) c.lineTo(x + (i % 2 ? w - 6 : 6), y + h - (i * h) / 5);
+  c.stroke();
+  c.fillStyle = vertical(c, y - 6, y + 4, '#d7a6ff', '#8f4fe0');
+  c.beginPath();
+  c.roundRect(x - 2, y - 5, w + 4, 8, 4);
+  c.fill();
+  c.lineWidth = 2;
+  c.stroke();
+}
+
+function fan(c: Ctx, [x, y, w, h]: Rect, t: number): void {
+  const g = c.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, '#ffffff00');
+  g.addColorStop(1, '#ffffff66');
+  c.fillStyle = g;
+  c.fillRect(x, y, w, h);
+  c.strokeStyle = '#ffffffcc';
+  c.lineWidth = 3;
+  c.lineCap = 'round';
+  for (let i = 0; i < 12; i++) {
+    const py = y + h - ((t * 3 + i * 53) % h);
+    const px = x + 8 + ((i * 29) % (w - 16));
+    c.beginPath();
+    c.moveTo(px - 4, py + 8);
+    c.lineTo(px, py);
+    c.lineTo(px + 4, py + 8);
+    c.stroke();
+  }
+}
+
+function blob(c: Ctx, x: number, y: number, t: number): void {
+  const squash = Math.sin(t / 6) * 1.4;
+  c.beginPath();
+  c.ellipse(x, y + squash * 0.5, 13 + squash * 0.5, 12 - squash * 0.5, 0, 0, Math.PI * 2);
+  c.fillStyle = vertical(c, y - 12, y + 12, '#9d6bff', '#4b22a8');
+  c.fill();
+  c.lineWidth = 2.2;
+  c.strokeStyle = INK;
+  c.stroke();
+  for (const s of [-1, 1]) {
+    circle(c, x + s * 4.5, y - 2, 3.4, '#fff');
+    circle(c, x + s * 4, y - 1.4, 1.9, INK);
+    c.beginPath();
+    c.moveTo(x + s * 9, y - 9);
+    c.lineTo(x + s * 1.5, y - 5);
+    c.stroke();
+  }
+  c.beginPath();
+  c.moveTo(x - 5, y + 6);
+  for (let i = 1; i <= 4; i++) c.lineTo(x - 5 + i * 2.5, y + 6 + (i % 2 ? -2.5 : 0));
+  c.stroke();
+}
+
 export function scene(c: Ctx, level: Level, index: number, sim: Sim, color: string, t: number): void {
   backdrop(c, index, t);
   for (const r of level.lava ?? []) lava(c, r, t);
   for (const r of level.ground) land(c, r, index);
   for (const r of level.spikes ?? []) spikes(c, r);
+  for (const r of level.fans ?? []) fan(c, r, t);
+  for (const r of level.springs ?? []) spring(c, r);
   flag(c, level.goal[0], level.goal[1], t);
   if (sim.line) lineBody(c, sim);
   for (const [x, y] of level.nails ?? []) {
@@ -354,8 +438,20 @@ export function scene(c: Ctx, level: Level, index: number, sim: Sim, color: stri
   }
   if (sim.state === 'draw') (level.rocks ?? []).forEach(([x, y, r]) => rock(c, x, y + Math.sin(t / 18 + x) * 2, r, 0));
   else sim.rocks.forEach((b) => rock(c, b.position.x, b.position.y, b.circleRadius!, b.angle));
-  const p = sim.state === 'draw' ? { x: level.hero[0], y: level.hero[1] } : sim.hero.position;
-  hero(c, p.x, p.y, color, sim.state === 'won' ? 'happy' : sim.state === 'lost' ? 'sad' : 'calm', sim.state === 'run' ? sim.ticks : 0);
+  level.gems?.forEach(([x, y], i) => {
+    if (!sim.got[i]) gem(c, x, y, t);
+  });
+  if (sim.state === 'draw') (level.blobs ?? []).forEach(([x, y]) => blob(c, x, y, t));
+  else sim.blobs.forEach((b) => !b.gone && blob(c, b.body.position.x, b.body.position.y, t));
+  const mood: Mood = sim.state === 'won' ? 'happy' : sim.state === 'lost' ? 'sad' : 'calm';
+  const starts = [level.hero, ...(level.pal ? [level.pal] : [])];
+  starts.forEach(([x, y], i) => {
+    const w = sim.walkers[i]!;
+    let p = sim.state === 'draw' ? { x, y } : w.body.position;
+    // Friends who arrived cheer beside the flag.
+    if (w.done) p = { x: level.goal[0] + (i ? 16 : -16), y: level.goal[1] - Math.abs(Math.sin(Date.now() / 180 + i)) * (sim.state === 'won' ? 16 : 3) };
+    hero(c, p.x, p.y, i ? (color === '#ff6fa5' ? '#6cb8ff' : '#ff6fa5') : color, w.done ? 'happy' : mood, sim.state === 'run' ? sim.ticks : 0);
+  });
 }
 
 /** Living backdrop for the menu. */

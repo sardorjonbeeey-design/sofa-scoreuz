@@ -1,11 +1,10 @@
 // Plays every level by drawing with the mouse in a real browser.
 import { createRequire } from 'node:module';
 import { mkdirSync, readFileSync } from 'node:fs';
-import { preview, transformWithOxc } from 'vite';
+import { preview } from 'vite';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
-const src = readFileSync(new URL('../src/levels.ts', import.meta.url), 'utf8');
-const { LEVELS } = await import(`data:text/javascript,${encodeURIComponent((await transformWithOxc(src, 'levels.ts')).code)}`);
+const LEVELS = JSON.parse(readFileSync(new URL('../src/levels.data.json', import.meta.url), 'utf8'));
 const shots = new URL('../artifacts/screens/', import.meta.url).pathname;
 mkdirSync(shots, { recursive: true });
 const server = await preview({ build: { outDir: 'dist-test' }, preview: { port: 4321, strictPort: true } });
@@ -47,7 +46,7 @@ await page.getByTestId('again').click();
 
 for (const [i, level] of LEVELS.entries()) {
   await draw(level.solution);
-  if ([0, 6, 12, 17].includes(i)) {
+  if ([0, 12, 22, 27, 33, 44, 53].includes(i)) {
     await page.waitForTimeout(1300);
     await page.screenshot({ path: `${shots}level-${i + 1}-run.png` });
   }
@@ -56,7 +55,7 @@ for (const [i, level] of LEVELS.entries()) {
   if (i === 0) await page.screenshot({ path: `${shots}win.png` });
   if (r.state !== 'won') break;
   await page.getByTestId('next').click();
-  if (i === 8 || i === 19) await page.screenshot({ path: `${shots}level-${i + 1}-after.png` });
+  if (i === 59) await page.screenshot({ path: `${shots}level-${i + 1}-after.png` });
 }
 const save = await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')));
 check(save.stars.filter(Boolean).length === LEVELS.length && save.coins > 100, `save ${JSON.stringify(save)}`);
@@ -64,8 +63,8 @@ await page.reload();
 await page.getByTestId('skin-berry').click();
 check((await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')).skin)) === 'berry', 'skin');
 await page.getByTestId('daily').click();
-await draw(LEVELS[0].solution);
-await settle();
+await draw((await pip()).solution);
+check((await settle()).state === 'won', 'daily mirror');
 
 await browser.close();
 await server.close();

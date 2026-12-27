@@ -1,3 +1,4 @@
+import data from './levels.data.json';
 /** World is 360 × 640 units. Rects are [x, y, width, height] from the top-left corner. */
 export type Rect = [number, number, number, number];
 export type Point = [number, number];
@@ -15,12 +16,23 @@ export interface Level {
   rocks?: [number, number, number, number][];
   /** one known winning stroke: used by the hint and proven by the tests */
   solution: Point[];
+  /** optional stars to walk through */
+  gems?: Point[];
+  /** a second friend who must also reach the flag */
+  pal?: Point;
+  /** bounce pads */
+  springs?: Rect[];
+  /** columns of rising air */
+  fans?: Rect[];
+  /** x, y, starting direction: walking pests */
+  blobs?: [number, number, number][];
 }
 
 const lava: Rect = [-40, 600, 440, 80];
 const cliff = (x: number, y: number, w: number): Rect => [x, y, w, 640 - y];
 
-export const LEVELS: Level[] = [
+/** Hand-made layouts; tools/generate.test.ts turns these into the first twenty played levels. */
+export const BASE: Level[] = [
   // 1-4: bridges
   { ink: 260, hero: [40, 386], goal: [320, 386], ground: [cliff(-20, 400, 130), cliff(250, 400, 130)], lava: [lava], solution: [[102,382],[278,378]] },
   { ink: 300, hero: [40, 386], goal: [325, 336], ground: [cliff(-20, 400, 130), cliff(250, 350, 130)], lava: [lava], solution: [[74,375],[126,392],[261,327],[266,341]] },
@@ -47,3 +59,27 @@ export const LEVELS: Level[] = [
   { ink: 360, hero: [40, 456], goal: [320, 346], ground: [cliff(-20, 470, 130), cliff(220, 415, 50), cliff(285, 360, 95)], lava: [lava], solution: [[89, 451], [231, 404], [291, 345], [324, 354]] },
   { ink: 380, hero: [40, 386], goal: [325, 356], ground: [cliff(-20, 400, 90), cliff(160, 430, 40), cliff(290, 370, 90)], spikes: [[162, 416, 36, 14]], lava: [lava], solution: [[66,371],[198,341],[310,348],[334,338]] },
 ];
+
+export const LEVELS = data as unknown as Level[];
+
+/** The same puzzle, left to right swapped: used for the daily challenge. */
+export function mirror(level: Level): Level {
+  const p = ([x, y]: Point): Point => [360 - x, y];
+  const r = ([x, y, w, h]: Rect): Rect => [360 - x - w, y, w, h];
+  return {
+    ...level,
+    hero: p(level.hero),
+    goal: p(level.goal),
+    pal: level.pal && p(level.pal),
+    ground: level.ground.map(r),
+    lava: level.lava?.map(r),
+    spikes: level.spikes?.map(r),
+    springs: level.springs?.map(r),
+    fans: level.fans?.map(r),
+    nails: level.nails?.map(p),
+    gems: level.gems?.map(p),
+    rocks: level.rocks?.map(([x, y, radius, vx]) => [360 - x, y, radius, -vx]),
+    blobs: level.blobs?.map(([x, y, dir]) => [360 - x, y, -dir]),
+    solution: level.solution.map(p),
+  };
+}

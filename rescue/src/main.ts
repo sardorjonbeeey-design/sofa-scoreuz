@@ -6,7 +6,8 @@ import { Capacitor } from '@capacitor/core';
 import { LEVELS } from './levels';
 import { Game } from './game';
 import { dailyIndex, load, SKINS, store } from './save';
-import { hero, menuScene, WORLDS } from './draw';
+import { hero, menuScene, PER_WORLD, worldOf } from './draw';
+import { music } from './sound';
 import { button, h } from './dom';
 
 const root = document.getElementById('app')!;
@@ -36,7 +37,7 @@ function banner(color: string): HTMLCanvasElement {
   const paint = () => {
     if (game || !c.isConnected) return;
     ctx.setTransform(2, 0, 0, 2, 0, -660);
-    menuScene(ctx, color, t++, Math.floor(save.level / 5) * 5);
+    menuScene(ctx, color, t++, Math.floor(save.level / PER_WORLD) * PER_WORLD);
     loop = requestAnimationFrame(paint);
   };
   cancelAnimationFrame(loop);
@@ -55,13 +56,16 @@ function menu(): void {
   root.replaceChildren(h('section', { class: 'menu' },
     h('div', { class: 'stage' }, banner(color),
       h('div', { class: 'bar' }, h('span', { class: 'chip', 'data-testid': 'coins' }, `🪙 ${save.coins}`), h('span', { class: 'chip' }, `⭐ ${stars}/${LEVELS.length * 3}`),
-        button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); menu(); }, 'chip', { 'aria-label': 'Sound', 'aria-pressed': String(save.sound) })),
+        button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); menu(); }, 'chip', { 'aria-label': 'Sound', 'aria-pressed': String(save.sound) })),
       h('h1', { class: 'logo' }, h('span', {}, 'Pip’s'), h('span', {}, 'Line'))),
     h('div', { class: 'actions' },
       button(`▶  Level ${save.level + 1}`, () => play(save.level), 'big', { 'data-testid': 'play' }),
-      button(save.daily === today ? '📅 Daily done ✓' : '🎁 Daily level  +50 🪙', () => play(dailyIndex(today), today), 'daily', { 'data-testid': 'daily' })),
-    ...WORLDS.map((w, k) => h('div', { class: 'world', style: `--a:${w.sky[0]};--b:${w.sky[1]}` },
-      h('h2', {}, w.name), ...[0, 1, 2, 3, 4].map((n) => node(k * 5 + n)))),
+      button(save.daily === today ? '📅 Daily done ✓' : '🎁 Daily mirror  +50 🪙', () => play(dailyIndex(today), today), 'daily', { 'data-testid': 'daily' })),
+    ...Array.from({ length: Math.ceil(LEVELS.length / PER_WORLD) }, (_, k) => {
+      const w = worldOf(k * PER_WORLD);
+      return h('div', { class: 'world', style: `--a:${w.sky[0]};--b:${w.sky[1]}` },
+        h('h2', {}, w.name), ...Array.from({ length: PER_WORLD }, (_, n) => node(k * PER_WORLD + n)));
+    }),
     h('div', { class: 'friends' }, h('h2', {}, 'Friends'),
       h('div', { class: 'skins' }, ...SKINS.map((s) => {
         const owned = save.owned.includes(s.id);
@@ -77,8 +81,12 @@ function menu(): void {
           } }, face(s.color, 48), h('small', {}, owned ? (save.skin === s.id ? '✓' : ' ') : `🪙${s.cost}`));
       }))),
   ));
+  if (save.level > 2) requestAnimationFrame(() => root.querySelector('.lv.here')?.scrollIntoView({ block: 'center' }));
 }
 
+// Audio may only start after a touch, and stays quiet in the background.
+addEventListener('pointerdown', () => music(save.sound));
+document.addEventListener('visibilitychange', () => music(!document.hidden && save.sound));
 if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (game ? menu() : void CapApp.exitApp()));
 if (import.meta.env.MODE === 'test') Object.assign(window, { __pip: () => game?.debug() ?? null });
 menu();

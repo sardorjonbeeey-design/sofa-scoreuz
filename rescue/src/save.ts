@@ -1,4 +1,5 @@
 import { LEVELS } from './levels';
+import { DAILY_POOL } from './daily';
 
 export const SKINS = [
   { id: 'sunny', color: '#ffd23f', cost: 0 },
@@ -38,11 +39,11 @@ export function store(save: Save): void {
 /** Unlock the next level; pay only for stars not earned before. */
 export function win(save: Save, index: number, stars: number): number {
   const before = save.stars[index] ?? 0;
-  const coins = 5 + Math.max(0, stars - before) * 10;
+  const coins = (before ? 0 : 5) + Math.max(0, stars - before) * 5;
   save.stars[index] = Math.max(before, stars);
   save.level = Math.max(save.level, Math.min(LEVELS.length - 1, index + 1));
   save.coins += coins;
   return coins;
 }
 
-export const dailyIndex = (day: string): number => [...day].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7) % LEVELS.length;
+export const dailyIndex = (day: string): number => DAILY_POOL[([...day].reduce((n, c) => (n * 31 + c.charCodeAt(0)) >>> 0, 7)) % DAILY_POOL.length]!;

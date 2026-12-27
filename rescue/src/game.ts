@@ -1,4 +1,4 @@
-import { LEVELS, type Point } from './levels';
+import { LEVELS, mirror, type Level, type Point } from './levels';
 import { extend, length, Sim, starsFor, STEP } from './sim';
 import { scene, stroke as paint, worldOf } from './draw';
 import { SKINS, store, win, type Save } from './save';
@@ -14,12 +14,25 @@ export const HINT_COST = 0;
 export const SKIP_AFTER = 3;
 const fails = new Map<number, number>();
 
+/** One short line the first time something new appears. */
+function tip(index: number): string | null {
+  const first = (has: (l: Level) => unknown) => LEVELS.findIndex((l) => has(l)) === index;
+  if (index === 0) return '✏️ Draw a line. Grab the 💎 on the way!';
+  if (first((l) => l.nails)) return '📌 A line touching a red nail stays in the air.';
+  if (first((l) => l.pal)) return '👭 Two friends! Both must reach the flag.';
+  if (first((l) => l.springs)) return '🟣 Springs make you bounce.';
+  if (first((l) => l.blobs)) return '👾 Don’t touch the grumpy blob.';
+  if (first((l) => l.fans)) return '💨 The wind lifts you up.';
+  return null;
+}
+
 export class Game {
   private sim: Sim;
   private points: Point[] = [];
   private drawing = false;
   private hint = false;
   private used = 0;
+  private gems = 0;
   private canvas = h('canvas', { class: 'board', 'aria-label': 'Draw one line to help Pip reach the flag' });
   private ctx = this.canvas.getContext('2d')!;
   private ink = h('i');
@@ -33,7 +46,7 @@ export class Game {
   private over = false;
 
   constructor(private deps: GameDeps, readonly index: number) {
-    this.sim = new Sim(LEVELS[index]!);
+    this.sim = new Sim(deps.daily ? mirror(LEVELS[index]!) : LEVELS[index]!);
     deps.root.replaceChildren(h('section', { class: 'game' },
       this.canvas,
       h('header', {},
@@ -41,8 +54,7 @@ export class Game {
         h('div', { class: 'title' }, h('b', {}, deps.daily ? 'Daily' : `Level ${index + 1}`), h('small', {}, worldOf(index).name), h('div', { class: 'ink', role: 'img', 'aria-label': 'Ink left' }, this.ink)),
         button('💡', () => { this.hint = true; }, 'round', { 'aria-label': 'Hint', 'data-testid': 'hint' }),
         button('↻', () => this.retry(), 'round', { 'aria-label': 'Restart', 'data-testid': 'retry' })),
-      ...(index === 0 && !deps.save.stars[0] ? [h('p', { class: 'coach' }, '✏️ Draw a line. Pip walks on it!')] : []),
-      ...(index === 8 && !deps.save.stars[8] ? [h('p', { class: 'coach' }, 'A line touching a red nail stays in the air.')] : []),
+      ...(tip(index) && !deps.save.stars[index] ? [h('p', { class: 'coach' }, tip(index)!)] : []),
       this.overlay));
     this.canvas.addEventListener('pointerdown', this.down);
     this.canvas.addEventListener('pointermove', this.move);
@@ -94,6 +106,7 @@ export class Game {
     this.drawing = false;
     this.over = false;
     this.bits = [];
+    this.gems = 0;
     this.overlay.hidden = true;
   }
 
@@ -119,6 +132,8 @@ export class Game {
       this.sim.step();
     }
     if (!this.over && (this.sim.state === 'won' || this.sim.state === 'lost')) this.finish(this.sim.state === 'won');
+    if (this.sim.collected > this.gems) sound('gem', this.deps.save.sound);
+    this.gems = this.sim.collected;
     this.resize();
     const color = SKINS.find((s) => s.id === this.deps.save.skin)?.color ?? SKINS[0].color;
     scene(this.ctx, this.sim.level, this.index, this.sim, color, this.t);
@@ -152,7 +167,7 @@ export class Game {
     if (won) {
       fails.delete(this.index);
       for (let i = 0; i < 70; i++) this.bits.push({ x, y, vx: (Math.random() - 0.5) * 8, vy: -Math.random() * 8, life: 60 + Math.random() * 30, color: ['#ffd23f', '#ff4d7d', '#4fe0b0', '#6cb8ff'][i % 4]! });
-      const stars = starsFor(this.sim.level, this.used);
+      const stars = starsFor(this.sim.collected);
       let coins = daily ? 0 : win(save, this.index, stars);
       if (daily && save.daily !== daily) {
         save.daily = daily;
@@ -168,12 +183,12 @@ export class Game {
         !daily && next < LEVELS.length
           ? button('Next ▶', () => this.deps.onPlay(next), 'big', { 'data-testid': 'next' })
           : button('Menu', () => this.deps.onMenu(), 'big', { 'data-testid': 'next' }),
-        button(stars < 3 ? 'Use less ink ↻' : 'Play again ↻', () => this.retry(), 'soft'),
+        button(stars < 3 ? 'Get all 💎 ↻' : 'Play again ↻', () => this.retry(), 'soft'),
       ];
     } else {
       const n = (fails.get(this.index) ?? 0) + 1;
       fails.set(this.index, n);
-      const why = { lava: 'Hot! 🔥', spikes: 'Ouch! 📌', rock: 'Bonk! 🪨', fall: 'Whoa! 🕳️', stuck: 'Stuck! 🧱' }[this.sim.cause!];
+      const why = { lava: 'Hot! 🔥', spikes: 'Ouch! 📌', rock: 'Bonk! 🪨', blob: 'Chomp! 👾', fall: 'Whoa! 🕳️', stuck: 'Stuck! 🧱' }[this.sim.cause!];
       nodes = [
         h('h1', {}, why),
         button('Try again ↻', () => this.retry(), 'big', { 'data-testid': 'again' }),
@@ -193,6 +208,6 @@ export class Game {
   }
 
   debug() {
-    return { state: this.sim.state, cause: this.sim.cause, level: this.index, view: this.view };
+    return { state: this.sim.state, cause: this.sim.cause, level: this.index, view: this.view, solution: this.sim.level.solution, gems: this.sim.collected };
   }
 }

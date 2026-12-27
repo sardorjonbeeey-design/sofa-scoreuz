@@ -1,31 +1,47 @@
 import { describe, expect, it } from 'vitest';
-import { LEVELS, type Point } from '../src/levels';
-import { extend, length, Sim, simplify } from '../src/sim';
+import { LEVELS, mirror, type Level, type Point } from '../src/levels';
+import { extend, length, Sim, simplify, starsFor } from '../src/sim';
 
-/** Draw the stroke the way a finger would, so walls and ink limits apply. */
-const draw = (i: number, path: Point[]) => {
+function play(level: Level, path: Point[]) {
   const stroke: Point[] = [];
-  for (const p of path) extend(LEVELS[i]!, stroke, p);
-  return stroke;
-};
+  for (const p of path) extend(level, stroke, p);
+  const sim = new Sim(level);
+  expect(sim.release(stroke)).toBe(true);
+  sim.run();
+  return { sim, stroke };
+}
 
-describe('levels', () => {
-  LEVELS.forEach((level, i) => {
-    it(`${i + 1}: the known line can be drawn and wins`, () => {
-      const stroke = draw(i, level.solution);
-      expect(stroke[stroke.length - 1]).toEqual(level.solution.at(-1));
-      expect(length(stroke)).toBeLessThanOrEqual(level.ink);
-      const sim = new Sim(level);
-      expect(sim.release(stroke)).toBe(true);
-      expect([sim.run(), sim.cause]).toEqual(['won', null]);
-    });
-    it(`${i + 1}: a useless scribble does not win`, () => {
-      const sim = new Sim(level);
-      sim.release([[340, 40], [356, 40]]);
-      expect(sim.run()).toBe('lost');
-    });
+describe.each(LEVELS.map((level, i) => [i + 1, level] as const))('level %i', (_, level) => {
+  it('is won with every gem by its known line, within the ink', () => {
+    const { sim, stroke } = play(level, level.solution);
+    expect(length(stroke)).toBeLessThanOrEqual(level.ink);
+    expect([sim.state, sim.cause, sim.collected]).toEqual(['won', null, 2]);
   });
-  it('simplifies jittery strokes', () => {
-    expect(simplify(Array.from({ length: 100 }, (_, x) => [x, 0] as Point)).length).toBeLessThan(10);
+  it('is also won when the line arrives in small finger moves', () => {
+    const fine = level.solution.flatMap((p, i) => {
+      const a = level.solution[i - 1];
+      return a ? Array.from({ length: 6 }, (_, k) => [a[0] + ((p[0] - a[0]) * (k + 1)) / 6, a[1] + ((p[1] - a[1]) * (k + 1)) / 6] as Point) : [p];
+    });
+    expect(play(level, fine).sim.state).toBe('won');
   });
+  it('is lost by a useless scribble', () => {
+    expect(play(level, [[340, 40], [356, 40]]).sim.state).toBe('lost');
+  });
+});
+
+it('has sixty levels with every mechanic', () => {
+  expect(LEVELS).toHaveLength(60);
+  for (const key of ['pal', 'springs', 'fans', 'blobs', 'nails', 'rocks', 'spikes'] as const) expect(LEVELS.some((l) => l[key])).toBe(true);
+});
+
+it('mirroring twice gives the level back', () => {
+  expect(mirror(mirror(LEVELS[0]!))).toEqual(expect.objectContaining({ hero: LEVELS[0]!.hero, solution: LEVELS[0]!.solution }));
+});
+
+it('gives a star for the rescue and one per gem', () => {
+  expect([0, 1, 2].map(starsFor)).toEqual([1, 2, 3]);
+});
+
+it('evens out a stroke', () => {
+  expect(simplify(Array.from({ length: 101 }, (_, x) => [x, 0] as Point)).length).toBeLessThan(10);
 });

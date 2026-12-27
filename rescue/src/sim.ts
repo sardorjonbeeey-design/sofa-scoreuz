@@ -8,9 +8,11 @@ export const HERO_R = 14;
 export const LINE_W = 9;
 const WALK = 1.5;
 const WALK_AFTER = 48;
+export const BLOB_R = 12;
+const SPRING_V = 8.5;
 
 export type State = 'draw' | 'run' | 'won' | 'lost';
-export type Cause = 'lava' | 'spikes' | 'fall' | 'rock' | 'stuck' | null;
+export type Cause = 'lava' | 'spikes' | 'fall' | 'rock' | 'blob' | 'stuck' | null;
 
 export const solids = (l: Level): Rect[] => l.ground;
 const inRect = (p: Point, r: Rect, pad = 0) => p[0] >= r[0] - pad && p[0] <= r[0] + r[2] + pad && p[1] >= r[1] - pad && p[1] <= r[1] + r[3] + pad;
@@ -20,7 +22,8 @@ export const length = (points: Point[]): number => points.reduce((n, p, i) => (i
 export function free(level: Level, p: Point): boolean {
   if (p[0] < 0 || p[0] > 360 || p[1] < 0 || p[1] > 640) return false;
   if (Math.hypot(p[0] - level.hero[0], p[1] - level.hero[1]) < HERO_R + 4) return false;
-  return ![...level.ground, ...(level.spikes ?? [])].some((r) => inRect(p, r, 2));
+  if (level.pal && Math.hypot(p[0] - level.pal[0], p[1] - level.pal[1]) < HERO_R + 4) return false;
+  return ![...level.ground, ...(level.spikes ?? []), ...(level.springs ?? [])].some((r) => inRect(p, r, 2));
 }
 
 /** Extend a stroke towards `to`, stopping at walls and when the ink runs out. */
@@ -64,24 +67,46 @@ export function simplify(points: Point[], gap = 14): Point[] {
   return out;
 }
 
+export interface Walker { body: Matter.Body; dir: number; done: boolean; best: number; bestAt: number }
+export interface Blob { body: Matter.Body; dir: number; last: number; still: number; gone: boolean }
+
 export class Sim {
   readonly engine = Engine.create();
   state: State = 'draw';
   cause: Cause = null;
   ticks = 0;
-  readonly hero: Matter.Body;
+  readonly walkers: Walker[];
+  readonly blobs: Blob[];
   readonly rocks: Matter.Body[];
+  readonly got: boolean[];
   line: Matter.Body | null = null;
   fixed = false;
-  private best = Infinity;
-  private bestAt = 0;
 
   constructor(readonly level: Level) {
     this.engine.positionIterations = 10;
-    this.hero = Bodies.circle(level.hero[0], level.hero[1], HERO_R, { friction: 0, frictionStatic: 0, frictionAir: 0.005, density: 0.001 });
-    Body.setInertia(this.hero, Infinity);
+    const walker = ([x, y]: Point): Walker => {
+      // Friends pass through each other.
+      const body = Bodies.circle(x, y, HERO_R, { friction: 0, frictionStatic: 0, frictionAir: 0.005, density: 0.001, collisionFilter: { group: -1 } });
+      Body.setInertia(body, Infinity);
+      return { body, dir: Math.sign(level.goal[0] - x) || 1, done: false, best: Infinity, bestAt: 0 };
+    };
+    this.walkers = [walker(level.hero), ...(level.pal ? [walker(level.pal)] : [])];
+    this.blobs = (level.blobs ?? []).map(([x, y, dir]) => {
+      const body = Bodies.circle(x, y, BLOB_R, { friction: 0, frictionStatic: 0, density: 0.002 });
+      Body.setInertia(body, Infinity);
+      return { body, dir, last: x, still: 0, gone: false };
+    });
     this.rocks = (level.rocks ?? []).map(([x, y, r]) => Bodies.circle(x, y, r, { density: 0.004, friction: 0.2 }));
+    this.got = (level.gems ?? []).map(() => false);
     Composite.add(this.engine.world, level.ground.map(([x, y, w, h]) => Bodies.rectangle(x + w / 2, y + h / 2, w, h, { isStatic: true })));
+  }
+
+  get hero(): Matter.Body {
+    return this.walkers[0]!.body;
+  }
+
+  get collected(): number {
+    return this.got.filter(Boolean).length;
   }
 
   /** Turn the stroke into a body and start the run. */
@@ -100,7 +125,7 @@ export class Sim {
     this.fixed = (this.level.nails ?? []).some((n) => stroke.some((p) => Math.hypot(p[0] - n[0], p[1] - n[1]) < 16));
     if (this.fixed) Body.setStatic(this.line, true);
     this.state = 'run';
-    Composite.add(this.engine.world, [this.line, this.hero, ...this.rocks]);
+    Composite.add(this.engine.world, [this.line, ...this.walkers.map((w) => w.body), ...this.blobs.map((b) => b.body), ...this.rocks]);
     this.rocks.forEach((r, i) => Body.setVelocity(r, { x: this.level.rocks![i]![3], y: 0 }));
     return true;
   }
@@ -108,24 +133,59 @@ export class Sim {
   step(): void {
     if (this.state !== 'run') return;
     this.ticks++;
-    const h = this.hero;
     const [gx, gy] = this.level.goal;
-    if (this.ticks > WALK_AFTER) Body.setVelocity(h, { x: WALK * Math.sign(gx - this.level.hero[0]), y: h.velocity.y });
-    else Body.setVelocity(h, { x: 0, y: h.velocity.y });
-    Engine.update(this.engine, STEP);
-    const { x, y } = h.position;
-    if (Math.hypot(x - gx, y - gy) < HERO_R + 14) return this.end('won', null);
-    if (y > 680 || x < -40 || x > 400) return this.end('lost', 'fall');
-    const hit = (r: Rect) => inRect([x, y], r, HERO_R - 5);
-    if (this.level.lava?.some(hit)) return this.end('lost', 'lava');
-    if (this.level.spikes?.some(hit)) return this.end('lost', 'spikes');
-    if (Query.collides(h, this.rocks).length) return this.end('lost', 'rock');
-    const d = Math.abs(gx - x);
-    if (d < this.best - 2) {
-      this.best = d;
-      this.bestAt = this.ticks;
+    const walking = this.ticks > WALK_AFTER;
+    for (const w of this.walkers) {
+      if (!w.done) Body.setVelocity(w.body, { x: walking ? WALK * w.dir : 0, y: w.body.velocity.y });
     }
-    if (this.ticks > WALK_AFTER + 30 && this.ticks - this.bestAt > 150) this.end('lost', 'stuck');
+    for (const b of this.blobs) {
+      if (b.gone) continue;
+      if (walking) {
+        // Turn around when something is in the way.
+        b.still = Math.abs(b.body.position.x - b.last) < 0.25 ? b.still + 1 : 0;
+        if (b.still > 6) {
+          b.dir *= -1;
+          b.still = 0;
+        }
+        b.last = b.body.position.x;
+        Body.setVelocity(b.body, { x: 0.9 * b.dir, y: b.body.velocity.y });
+      }
+    }
+    Engine.update(this.engine, STEP);
+    for (const b of this.blobs) {
+      const { x, y } = b.body.position;
+      if (!b.gone && (y > 680 || this.level.lava?.some((r) => inRect([x, y], r)))) {
+        b.gone = true;
+        Composite.remove(this.engine.world, b.body);
+      }
+    }
+    for (const w of this.walkers) {
+      if (w.done) continue;
+      const { x, y } = w.body.position;
+      const hit = (r: Rect, pad = HERO_R - 5) => inRect([x, y], r, pad);
+      this.level.gems?.forEach((g, i) => {
+        if (Math.hypot(x - g[0], y - g[1]) < HERO_R + 8) this.got[i] = true;
+      });
+      if (Math.hypot(x - gx, y - gy) < HERO_R + 14) {
+        w.done = true;
+        Composite.remove(this.engine.world, w.body);
+        continue;
+      }
+      if (y > 680 || x < -40 || x > 400) return this.end('lost', 'fall');
+      if (this.level.lava?.some((r) => hit(r))) return this.end('lost', 'lava');
+      if (this.level.spikes?.some((r) => hit(r))) return this.end('lost', 'spikes');
+      if (this.level.springs?.some((r) => hit(r, HERO_R)) && w.body.velocity.y > -1) Body.setVelocity(w.body, { x: w.body.velocity.x, y: -SPRING_V });
+      if (this.level.fans?.some((r) => hit(r, 0))) Body.setVelocity(w.body, { x: w.body.velocity.x, y: Math.max(-2.6, w.body.velocity.y - 0.5) });
+      if (Query.collides(w.body, this.rocks).length) return this.end('lost', 'rock');
+      if (this.blobs.some((b) => !b.gone && Math.hypot(x - b.body.position.x, y - b.body.position.y) < HERO_R + BLOB_R + 1.5)) return this.end('lost', 'blob');
+      const d = Math.abs(gx - x);
+      if (d < w.best - 2) {
+        w.best = d;
+        w.bestAt = this.ticks;
+      }
+      if (this.ticks > WALK_AFTER + 30 && this.ticks - w.bestAt > 180) return this.end('lost', 'stuck');
+    }
+    if (this.walkers.every((w) => w.done)) this.end('won', null);
     else if (this.ticks > 1200) this.end('lost', 'stuck');
   }
 
@@ -140,7 +200,5 @@ export class Sim {
   }
 }
 
-export function starsFor(level: Level, used: number): number {
-  const best = length(level.solution);
-  return used <= best * 1.12 ? 3 : used <= best * 1.4 ? 2 : 1;
-}
+/** One star for the rescue, one more for each of the two gems. */
+export const starsFor = (collected: number): number => Math.min(3, 1 + collected);
