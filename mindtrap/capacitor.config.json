@@ -1,0 +1,8 @@
+{
+  "appId": "uz.sofascore.mindtrap",
+  "appName": "MINDTRAP",
+  "webDir": "dist",
+  "backgroundColor": "#0B1020",
+  "android": { "allowMixedContent": false },
+  "plugins": { "SystemBars": { "style": "DARK" } }
+}
