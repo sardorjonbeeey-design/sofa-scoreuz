@@ -1,0 +1,6 @@
+{
+  "appId": "app.brainmix.game",
+  "appName": "Brain Mix",
+  "webDir": "dist",
+  "backgroundColor": "#0f1226"
+}

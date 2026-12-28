@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Brain Mix</string>
+    <string name="title_activity_main">Brain Mix</string>
+    <string name="package_name">app.brainmix.game</string>
+    <string name="custom_url_scheme">app.brainmix.game</string>
+    <!-- Google test app ID; see ADS.md -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
+</resources>
