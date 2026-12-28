@@ -34,3 +34,18 @@ Source: quran.com, Uzbek translation id 55 (quran.uz), pages read in full:
 - 21:69 https://quran.com/al-anbiya/69/translations/uz?translations=55 — «Biz: «Ey olov, sen Ibrohimga salqin va salomatlik bo`l!» – dedik.» Arabic: قلنا يا نار كوني بردا وسلاما على ابراهيم
 - 21:70 https://quran.com/al-anbiya/70/translations/uz?translations=55 — «Ular u(Ibrohim)ga yomonlik iroda qilgan edilar. Biz ularni eng ziyonkorlar qilib qo`ydik.»
 Only these three verses are on screen, verbatim; the only own words are «Bu qissani bir insonga yuboring.» and the tag line. The Prophet is shown only as a symbolic point of light (no figure). Music: original, synthesized locally (no third-party audio).
+
+## 2026-12-28 · reel-dec28 (Tahrim 66:11) — scraped 2026-12-28
+- Source: quran.com Uzbek translation id 55 https://quran.com/at-tahrim/11/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ only):
+  «Alloh iymon keltirganlarga Fir'avnning xotinini misol qilib ko`rsatdi. U (xotin): «Robbim, menga O`z huzuringda, jannatda bir uy bino qilgin. Menga Fir'avndan va uning ishidan najot bergin va zolim qavmlardan najot bergin», deb aytdi.»
+- Arabic on screen (first part of the dua) matches the page: رب ابن لي عندك بيتا في الجنة.
+- Old stored caption/voice («Rabbim, Oʻz huzuringda, jannatda men uchun bir uy qur.» / «Eri zolim edi. Lekin yuragi Allohga bogʻliq edi.») was my own wording and an unsupported claim; replaced. Series label changed from "Nikoh oyatlari" to "Qurʼondan duolar" because the verse is a parable for believers, not a marriage ruling. Name "Osiya" removed (not in the verse text).
+
+## 2026-12-28 · stories for 2026-12-29 — scraped 2026-12-28
+- story-dec29-1: «Bas, albatta, qiyinchilik bilan osonchilik bordir. Albatta, qiyinchilik bilan osonchilik bordir.» — quran.com Uzbek id 55, https://quran.com/ash-sharh/5/translations/uz?translations=55 and /6/ ; copied exactly.
+- story-dec29-3: «Ey Robbim, mening qalbimni keng qil. Mening ishimni oson qil.» — quran.com Uzbek id 55, https://quran.com/ta-ha/25/translations/uz?translations=55 (source reads «U: «Ey Robbim, mening qalbimni keng qil.» — the leading "U:" is dropped, the quoted du'a is verbatim) and /26/ («Mening ishimni oson qil.»).
+- story-dec29-2: plain question (Uyingizda kim koʻproq charchaydi? Bugun bitta ishni oʻzingiz qiling.), no verse, no source needed.
+- Replaced: story-dec29-1 (my paraphrase of Baqara 2:228) and story-dec29-3 (Taha 20:114 paraphrase).
+
+## STOP-SHIP: series part 4 (Dec 29, Baqara 2:228) — decided 2026-12-28
+quran.com page for 2:228 is a DIVORCE (iddah) verse: «Taloq qilingan ayollar uch qur'u kutarlar... Va yaxshilik ila ularning burchlari muqobilida haqlari ham bordir. Va erkaklarga ulardan ustun daraja bordir.» Quoting only the last two sentences under a "marriage rights" hook strips the context and can mislead. Do NOT post the stored part-4 reel. Replace it with a verified marriage/spouse verse that is not in the 30-day no-repeat window (candidate: Niso 4:1 first sentence; open the quran.com uz page, copy verbatim, rebuild voice) or skip the day and say why.

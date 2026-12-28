@@ -98,3 +98,6 @@ Known fixes for the stock series (checked Dec 26, apply when that day comes):
 - Caption source line: surah:ayah or hadith collection + number, plus "Tarjima: <translator or site>" when known.
 - Append an entry to reels/SOURCES.md for every reel and story set: date, exact text, translator/publisher, URL, date checked. Commit and push it; also upload SOURCES.md to the Drive folder.
 - Open the source page (firecrawl_scrape) and copy the line from the page itself, not from a search excerpt or a social-media repost.
+
+## STOP-SHIP (added 2026-12-28): series part 4 (Dec 29) must NOT use Baqara 2:228
+Baqara 2:228 is a divorce (iddah) verse; its last two sentences ("haqlari ham bordir... erkaklarga ustun daraja bordir") must not be posted alone as a marriage-rights message. Replace the Dec 29 reel with a verified spouse/marriage verse not posted in the last 30 days (see SOURCES.md), or skip and report. Stories for Dec 29 were already rebuilt (Sharh 94:5-6, Taha 20:25-26). Series parts 5-7: re-check the same way (context of each verse/hadith must be fully read before using a fragment).
