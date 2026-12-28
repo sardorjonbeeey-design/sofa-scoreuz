@@ -27,3 +27,10 @@ Each entry: date posted, text used, translator/publisher, URL, how it was verifi
 - story-dec28-1: «Robbim, menga Oʻz huzuringda, jannatda bir uy bino qilgin.» - quran.com Uzbek https://quran.com/at-tahrim/11/translations/uz?translations=55 (quoted du'a inside the verse; ` -> ʻ), scraped 2026-12-27. Replaced my paraphrase «Rabbim, Oʻz huzuringda, jannatda men uchun bir uy qur.»
 - story-dec28-3: «Ey Robbimiz, bizni hidoyat qilganingdan soʻng qalblarimizni ogʻdirmagin va bizga Oʻz huzuringdan rahmat ato qilgin.» - quran.com Uzbek https://quran.com/ali-imran/8/translations/uz?translations=55 (first sentence of the verse), scraped 2026-12-27. Replaced my paraphrase.
 - story-dec28-2: plain question, no verse/hadith, no source needed.
+
+## qissa-ibrohim (silent story reel, music only) — scraped 2026-12-28
+Source: quran.com, Uzbek translation id 55 (quran.uz), pages read in full:
+- 21:68 https://quran.com/al-anbiya/68/translations/uz?translations=55 — «Ular: «Uni kuydiringlar! Agar (bir ish) qiladigan bo`lsangiz, xudolaringizga yordam bering!» – dedilar.» (backtick shown as ʻ)
+- 21:69 https://quran.com/al-anbiya/69/translations/uz?translations=55 — «Biz: «Ey olov, sen Ibrohimga salqin va salomatlik bo`l!» – dedik.» Arabic: قلنا يا نار كوني بردا وسلاما على ابراهيم
+- 21:70 https://quran.com/al-anbiya/70/translations/uz?translations=55 — «Ular u(Ibrohim)ga yomonlik iroda qilgan edilar. Biz ularni eng ziyonkorlar qilib qo`ydik.»
+Only these three verses are on screen, verbatim; the only own words are «Bu qissani bir insonga yuboring.» and the tag line. The Prophet is shown only as a symbolic point of light (no figure). Music: original, synthesized locally (no third-party audio).
