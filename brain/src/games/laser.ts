@@ -79,7 +79,7 @@ export function makeLaser(level: number): LaserLevel {
 }
 
 export const laser: Puzzle = {
-  id: 'laser', name: 'Mirror Beam', icon: 'beam', color: '#ff5d8f', rule: 'Turn the mirrors so the beam reaches the gem.',
+  id: 'laser', name: 'Mirror Beam', icon: 'beam', color: '#ff5d8f', rule: 'Turn mirrors to hit the gem',
   mount(level, host) {
     const data = makeLaser(level);
     const mirrors = { ...data.mirrors };

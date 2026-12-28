@@ -10,7 +10,7 @@ export function makeMemory(level: number): { cells: number[]; showMs: number } {
 }
 
 export const memory: Puzzle = {
-  id: 'memory', name: 'Flash Memory', icon: 'memory', color: '#b88cff', rule: 'Memorise the numbers, then tap them in order.',
+  id: 'memory', name: 'Flash Memory', icon: 'memory', color: '#b88cff', rule: 'Remember, then tap',
   mount(level, host) {
     const data = makeMemory(level);
     let at = 0;

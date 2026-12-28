@@ -8,8 +8,8 @@ import { affordable, buy, DEN_H, DEN_W, ITEMS, paintDen } from './den';
 import { button, h } from './dom';
 import { chestsReady, CHEST_EVERY, loseHeart, MAX_HEARTS, openChest, PRIZES, regen, spin, spinsUsed, SPINS_PER_DAY, waitText } from './economy';
 import type { Board } from './games/types';
-import { icon } from './icons';
-import { BOSS_SECONDS, modifier, PER_WORLD, STEPS, stepAt, worldOf } from './journey';
+import { icon, ui } from './icons';
+import { BOSS_SECONDS, modifier, STEPS, stepAt, worldOf } from './journey';
 import { comeback, load, nextStep, record, store } from './save';
 import { confetti, pip } from './scenes';
 import { music, sound } from './sound';
@@ -44,13 +44,19 @@ function sheet(...nodes: HTMLElement[]): HTMLElement {
   return el;
 }
 
+/** A button or pill made of an icon and an optional short label. */
+function art(el: HTMLElement, name: string, label = '', size = 26): HTMLElement {
+  el.replaceChildren(ui(name, size), ...(label ? [h('span', {}, label)] : []));
+  return el;
+}
+
 function hud(): HTMLElement {
   regen(save, Date.now());
   return h('header', { class: 'hud' },
-    button(`❤ ${save.hearts}`, () => heartsSheet(), 'pill', { 'data-testid': 'hearts', 'aria-label': `${save.hearts} hearts` }),
-    h('span', { class: 'pill', 'data-testid': 'coins' }, `◈ ${save.coins}`),
-    h('span', { class: 'pill' }, `💡 ${save.hints}`),
-    button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); map(); }, 'pill', { 'aria-label': 'Sound' }));
+    art(button('', () => heartsSheet(), 'pill', { 'data-testid': 'hearts', 'aria-label': `${save.hearts} hearts` }), 'heart', String(save.hearts)),
+    art(h('span', { class: 'pill', 'data-testid': 'coins' }), 'coin', String(save.coins)),
+    h('span', { class: 'grow' }),
+    art(button('', () => { save.sound = !save.sound; store(save); music(save.sound); map(); }, 'pill round', { 'aria-label': 'Sound' }), save.sound ? 'sound' : 'mute'));
 }
 
 function heartsSheet(then?: () => void): void {
@@ -76,10 +82,10 @@ function chestSheet(): void {
     store(save);
     sound('win', save.sound);
     el.remove();
-    const done = sheet(h('p', { class: 'huge' }, golden ? '🏆' : '🎁'), h('h2', {}, `+${coins} ◈${golden ? ' and a 💡' : ''}`), button('Great!', map, 'big', { 'data-testid': 'ok' }));
+    const done = sheet(h('p', { class: 'huge' }, ui(golden ? 'trophy' : 'gift', 96)), h('h2', {}, `+${coins} ◈${golden ? ' and a 💡' : ''}`), button('Great!', map, 'big', { 'data-testid': 'ok' }));
     done.append(confetti());
   };
-  const el = sheet(h('p', { class: 'huge' }, '🎁'), h('h2', {}, 'Treasure chest!'),
+  const el = sheet(h('p', { class: 'huge' }, ui('gift', 96)), h('h2', {}, 'Treasure chest!'),
     button('▶ Golden: 200 ◈ + 💡', () => void video('chest').then((ok) => ok && open(true)), 'big', { 'data-testid': 'golden' }),
     button('Open small: 40 ◈', () => open(false), 'soft', { 'data-testid': 'small' }));
 }
@@ -127,22 +133,25 @@ function map(): void {
     const x = Math.round(Math.sin(i * 0.9) * 90);
     if ((i + 1) % CHEST_EVERY === 0) {
       const ready = done >= i + 1 && save.chests < Math.floor((i + 1) / CHEST_EVERY);
-      nodes.push(h('div', { class: 'row chestrow' }, button(ready ? '🎁' : done >= i + 1 ? '✔' : '🎁', () => ready && chestSheet(), `chest${ready ? ' ready' : ''}`, { style: `left:${-x}px`, 'aria-label': ready ? 'Open chest' : 'Chest', ...(ready ? { 'data-testid': 'chest' } : {}) })));
+      const chest = art(button('', () => ready && chestSheet(), `chest${ready ? ' ready' : ''}${!ready && done >= i + 1 ? ' opened' : ''}`, { style: `left:${-x}px`, 'aria-label': ready ? 'Open chest' : 'Chest', ...(ready ? { 'data-testid': 'chest' } : {}) }), 'gift', '', 40);
+      nodes.push(h('div', { class: 'row chestrow' }, chest));
     }
     const node = h('button', { type: 'button', class: `node${locked ? ' locked' : ''}${i === current ? ' here' : ''}${mod ? ` ${mod}` : ''}`, style: `left:${x}px;--c:${game.color}`, disabled: locked, 'data-testid': `step-${i + 1}`, 'aria-label': `Step ${i + 1}, ${game.name}${locked ? ', locked' : ''}`, onclick: () => play(i) },
-      icon(game.icon), h('small', {}, got ? '★'.repeat(got) : mod === 'boss' ? 'BOSS' : mod === 'gold' ? '×2' : String(i + 1)));
+      locked ? ui('lock', 30) : h('b', {}, String(i + 1)),
+      h('span', { class: 'badge' }, mod === 'boss' ? ui('trophy', 28) : icon(game.icon)),
+      ...(got ? [h('small', {}, ...Array.from({ length: got }, () => ui('star', 18)))] : []));
     nodes.push(h('div', { class: 'row' }, node, ...(i === current ? [h('div', { class: 'guide', style: `left:${x + (x > 0 ? -78 : 78)}px` }, pip(PIP, 70, 'happy'))] : [])));
   }
   const world = worldOf(current);
   const next = stepAt(current);
   root.replaceChildren(h('section', { class: 'map', style: `--a:${world.sky[0]};--b:${world.sky[1]};--h:${world.hill}` },
     hud(),
-    h('div', { class: 'banner' }, h('b', {}, world.name), h('small', {}, `World ${Math.floor(current / PER_WORLD) + 1}${bonus ? ` · day ${save.streak}: +${bonus} ◈` : ''}`)),
+    h('div', { class: 'banner' }, h('b', {}, world.name), ...(bonus ? [h('small', {}, `Day ${save.streak} · +${bonus}`)] : [])),
     h('div', { class: 'path' }, ...nodes),
     h('nav', {},
-      button(`🏠 Den${affordable(save) ? ' •' : ''}`, den, 'tab', { 'data-testid': 'den' }),
-      button(`▶ ${next.game.name}`, () => play(current), 'big', { 'data-testid': 'play' }),
-      button(spinsUsed(save, today()) ? '🎡 Spin' : '🎡 Free!', wheelSheet, 'tab', { 'data-testid': 'wheel' })),
+      art(button('', den, `tab${affordable(save) ? ' dot' : ''}`, { 'data-testid': 'den', 'aria-label': 'Den' }), 'home', 'Den', 32),
+      art(button('', () => play(current), 'big', { 'data-testid': 'play', 'aria-label': `Play ${next.game.name}` }), 'play', 'PLAY'),
+      art(button('', wheelSheet, `tab${spinsUsed(save, today()) ? '' : ' dot'}`, { 'data-testid': 'wheel', 'aria-label': 'Lucky wheel' }), 'wheel', 'Spin', 32)),
   ));
   root.querySelector('.here')?.scrollIntoView({ block: 'center' });
 }
@@ -162,7 +171,7 @@ function den(): void {
     requestAnimationFrame(paint);
   };
   root.replaceChildren(h('section', { class: 'denview' },
-    h('header', { class: 'hud' }, button('‹', map, 'pill', { 'aria-label': 'Back', 'data-testid': 'back' }), h('b', {}, `Pip’s den ${save.den.length}/${ITEMS.length}`), h('span', { class: 'pill' }, `◈ ${save.coins}`)),
+    h('header', { class: 'hud' }, art(button('', map, 'pill round', { 'aria-label': 'Back', 'data-testid': 'back' }), 'back'), h('b', { class: 'title' }, `Den ${save.den.length}/${ITEMS.length}`), art(h('span', { class: 'pill' }), 'coin', String(save.coins))),
     room,
     h('div', { class: 'shop' }, ...ITEMS.slice().sort((a, b) => (a.videos ?? 0) - (b.videos ?? 0) || a.cost - b.cost).reverse().sort((a, b) => Number(!!b.videos) - Number(!!a.videos) || a.cost - b.cost).map((item) => {
       const owned = save.den.includes(item.id);
@@ -192,12 +201,11 @@ function play(step: number): void {
   const mod = modifier(step);
   const world = worldOf(step);
   const area = h('div', { class: 'area' });
-  const mascot = h('div', { class: 'mascot' }, pip(PIP, 64, 'calm'));
   const timer = h('span', { class: 'timer', hidden: mod !== 'boss' }, `⏱ ${BOSS_SECONDS}`);
   let ended = false;
   let asking = false;
-  const hintLabel = () => (save.hints > 0 ? `💡 ${save.hints}` : '💡 ▶');
-  const hintButton = button(hintLabel(), () => void askHint(), 'pill', { 'aria-label': 'Hint', 'data-testid': 'hint' });
+  const hintLabel = () => (save.hints > 0 ? String(save.hints) : '▶');
+  const hintButton = art(button('', () => void askHint(), 'pill', { 'aria-label': 'Hint', 'data-testid': 'hint' }), 'bulb', hintLabel());
   async function askHint(): Promise<void> {
     if (asking || ended) return;
     if (save.hints > 0) save.hints--;
@@ -209,10 +217,9 @@ function play(step: number): void {
     }
     store(save);
     board?.hint();
-    hintButton.textContent = hintLabel();
+    art(hintButton, 'bulb', hintLabel());
   }
   const end = (mood: 'happy' | 'sad', nodes: HTMLElement[], party: boolean) => {
-    mascot.replaceChildren(pip(PIP, 64, mood));
     setTimeout(() => {
       if (!area.isConnected) return;
       const el = sheet(pip(PIP, 100, mood), ...nodes);
@@ -248,10 +255,10 @@ function play(step: number): void {
     ], false);
   };
   root.replaceChildren(h('section', { class: `play ${game.id}`, style: `--c:${game.color};--a:${world.sky[0]};--b:${world.sky[1]};--h:${world.hill}` },
-    h('header', { class: 'hud' }, button('‹', map, 'pill', { 'aria-label': 'Back', 'data-testid': 'back' }),
-      h('div', { class: 'title' }, h('b', {}, game.name), h('small', {}, `${mod === 'boss' ? 'BOSS · ' : mod === 'gold' ? 'Gold ×2 · ' : ''}Step ${step + 1}`)),
-      hintButton, button('↻', () => play(step), 'pill', { 'aria-label': 'Restart' })),
-    h('p', { class: 'rule' }, game.rule), timer, h('div', { class: 'frame' }, area), mascot));
+    h('header', { class: 'hud' }, art(button('', map, 'pill round', { 'aria-label': 'Back', 'data-testid': 'back' }), 'back'),
+      h('b', { class: 'title' }, `${mod === 'boss' ? 'BOSS' : mod === 'gold' ? 'GOLD' : 'Level'} ${step + 1}`),
+      hintButton, art(button('', () => play(step), 'pill round', { 'aria-label': 'Restart' }), 'restart')),
+    h('p', { class: 'rule' }, game.rule), timer, h('div', { class: 'frame' }, area)));
   board = game.mount(level, {
     el: area,
     tone: (k) => sound(k, save.sound),
@@ -279,7 +286,7 @@ function play(step: number): void {
       const last = step + 1 >= STEPS;
       const chest = chestsReady(save, save.stars.journey?.length ?? 0) > 0;
       end('happy', [
-        h('p', { class: 'stars', 'aria-label': `${earned} of 3 stars` }, '★'.repeat(earned) + '☆'.repeat(3 - earned)),
+        h('p', { class: 'stars', 'aria-label': `${earned} of 3 stars` }, ...[0, 1, 2].map((i) => { const star = ui('star', i === 1 ? 72 : 56); if (i >= earned) star.className = 'empty'; return star; })),
         h('h2', {}, mod === 'boss' ? 'Boss beaten!' : earned === 3 ? 'Brilliant!' : 'Solved!'),
         ...(coins ? [double] : []),
         button(chest ? '🎁 Open chest' : last ? 'Map' : `Next: ${stepAt(step + 1).game.name} ▶`, () => void leaveLevel(chest ? () => { map(); chestSheet(); } : last ? map : () => play(step + 1)), 'big', { 'data-testid': 'next' }),

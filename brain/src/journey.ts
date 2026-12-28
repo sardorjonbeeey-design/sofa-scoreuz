@@ -11,10 +11,10 @@ export const GAMES: Puzzle[] = [shadow, arrows, line, laser, water, memory];
 export const STEPS = GAMES.length * LEVELS_PER_GAME;
 export const PER_WORLD = 30;
 export const WORLDS = [
-  { name: 'Lantern Woods', sky: ['#2a2f7a', '#7b4fa8'], hill: '#3f8f6a' },
-  { name: 'Coral Shore', sky: ['#0a86a8', '#8fe0d0'], hill: '#e9b06a' },
-  { name: 'Sunset Mesa', sky: ['#7a3fb0', '#ff9f7a'], hill: '#c96a4a' },
-  { name: 'Frost Peaks', sky: ['#3b6fd1', '#d8f1ff'], hill: '#eef6ff' },
+  { name: 'Green Hills', sky: ['#59c2ff', '#c9efff'], hill: '#6fd44e' },
+  { name: 'Coral Shore', sky: ['#35c6d8', '#d5fbf0'], hill: '#ffd27a' },
+  { name: 'Sunset Mesa', sky: ['#ff8a7a', '#ffe0a8'], hill: '#e8794f' },
+  { name: 'Frost Peaks', sky: ['#7f9cff', '#e8f1ff'], hill: '#ffffff' },
 ];
 export const worldOf = (step: number) => WORLDS[Math.floor(step / PER_WORLD) % WORLDS.length]!;
 

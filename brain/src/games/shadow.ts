@@ -64,7 +64,7 @@ const s = (tag: string, attrs: Record<string, string | number> = {}) => {
 const FOX = '<g stroke="#2b1d4a" stroke-width="2" stroke-linejoin="round"><ellipse cx="-14" cy="-9" rx="11" ry="6" fill="#ff8a2a" transform="rotate(-28 -14 -9)"/><ellipse cx="-5" cy="-2" rx="5" ry="3" fill="#6b3b2a"/><ellipse cx="7" cy="-2" rx="5" ry="3" fill="#6b3b2a"/><ellipse cx="0" cy="-10" rx="9" ry="9" fill="#ff8a2a"/><path d="M-10-28L-13-43L-2-34ZM11-28L15-43L4-34Z" fill="#ff8a2a"/><ellipse cx="1" cy="-25" rx="13" ry="11" fill="#ff9a3d"/><ellipse cx="4" cy="-20" rx="8" ry="5.5" fill="#fff6ea" stroke="none"/><circle cx="-3" cy="-28" r="2.4" fill="#2b1d4a"/><circle cx="8" cy="-28" r="2.4" fill="#2b1d4a"/><circle cx="5" cy="-22" r="2" fill="#2b1d4a"/><path d="M-9-14h18" stroke="#2f86ff" stroke-width="5"/></g>';
 
 export const shadow: Puzzle = {
-  id: 'shadow', name: 'Shadow Bridges', icon: 'shadow', color: '#ffd76a', rule: 'Shadows are solid! Drag what glows, then press GO.',
+  id: 'shadow', name: 'Shadow Bridges', icon: 'shadow', color: '#ffd76a', rule: 'Cover the gap, then GO',
   mount(level, host) {
     const data = makeShadow(level);
     const lamp = { ...data.lamp };

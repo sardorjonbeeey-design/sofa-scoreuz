@@ -109,7 +109,7 @@ export function makeArrows(level: number): ArrowLevel {
 }
 
 export const arrows: Puzzle = {
-  id: 'arrows', name: 'Arrow Escape', icon: 'arrow', color: '#ffb547', rule: 'Free every block. ⟳ blocks turn their neighbours as they leave!',
+  id: 'arrows', name: 'Arrow Escape', icon: 'arrow', color: '#ffb547', rule: 'Tap blocks out. ⟳ turns neighbours',
   mount(level, host) {
     const data = makeArrows(level);
     const turners = new Set(data.turners);
