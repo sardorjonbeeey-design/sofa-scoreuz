@@ -1,0 +1,85 @@
+{
+  "id": "daily-dec28-tahrim",
+  "scene": "land",
+  "scene_t": 8.58,
+  "duration": 26.52,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "رَبِّ ابْنِ لِي عِندَكَ بَيْتًا فِي الْجَنَّةِ",
+    "arabic_highlight": "بَيْتًا",
+    "translation": "«Fir'avnning xotini duosi»",
+    "reference": "Tahrim surasi · 66:11",
+    "arabic_size": 44,
+    "series": "Qurʼondan duolar",
+    "highlight_at": 13.64,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.69,
+      "text": "Fir'avnning xotini Allohdan nima soʻragan edi?",
+      "highlight": [
+        "nima"
+      ]
+    },
+    {
+      "start": 2.76,
+      "end": 8.51,
+      "text": "Alloh iymon keltirganlarga\nFir'avnning xotinini misol\nqilib koʻrsatdi."
+    },
+    {
+      "start": 8.58,
+      "end": 21.24,
+      "text": "U (xotin): «Robbim, menga\nOʻz huzuringda, jannatda\nbir uy bino qilgin. Menga\nFir'avndan va uning ishidan\nnajot bergin va zolim\nqavmlardan najot bergin»,\ndeb aytdi.",
+      "highlight": [
+        "jannatda"
+      ]
+    },
+    {
+      "start": 21.31,
+      "end": 23.71,
+      "text": "Bu duoni charchagan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 23.81,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_palms",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 54,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
