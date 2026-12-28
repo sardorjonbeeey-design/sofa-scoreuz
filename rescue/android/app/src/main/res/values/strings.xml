@@ -4,4 +4,6 @@
     <string name="title_activity_main">Pip’s Line</string>
     <string name="package_name">app.pipline.game</string>
     <string name="custom_url_scheme">app.pipline.game</string>
+    <!-- Google test app ID; see ADS.md -->
+    <string name="admob_app_id">ca-app-pub-3940256099942544~3347511713</string>
 </resources>

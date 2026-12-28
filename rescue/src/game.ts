@@ -5,13 +5,12 @@ import { scene, stroke as paint, worldOf } from './draw';
 import { SKINS, store, win, type Save } from './save';
 import { button, h } from './dom';
 import { sound } from './sound';
+import { betweenLevels, rewarded } from './ads';
 
 interface Bit { x: number; y: number; vx: number; vy: number; life: number; color: string }
 
 export interface GameDeps { root: HTMLElement; save: Save; daily: string; onMenu(): void; onPlay(index: number): void }
 
-/** Hints are free for now; this is where a rewarded ad would be asked for. */
-export const HINT_COST = 0;
 export const SKIP_AFTER = 3;
 const fails = new Map<number, number>();
 
@@ -32,6 +31,8 @@ export class Game {
   private lag = 0;
   private t = 0;
   private view = { scale: 1, x: 0, y: 0 };
+  private hintButton!: HTMLButtonElement;
+  private asking = false;
   private over = false;
 
   constructor(private deps: GameDeps, readonly index: number) {
@@ -41,7 +42,7 @@ export class Game {
       h('header', {},
         button('‹', () => deps.onMenu(), 'round', { 'aria-label': 'Menu' }),
         h('div', { class: 'title' }, h('b', {}, deps.daily ? 'Daily' : `Level ${index + 1}`), h('small', {}, worldOf(index).name), h('div', { class: 'ink', role: 'img', 'aria-label': 'Ink left' }, this.ink)),
-        button('💡', () => { this.hint = true; }, 'round', { 'aria-label': 'Hint', 'data-testid': 'hint' }),
+        (this.hintButton = button(this.hintLabel(), () => void this.askHint(), 'round', { 'aria-label': 'Hint', 'data-testid': 'hint' })),
         button('↻', () => this.retry(), 'round', { 'aria-label': 'Restart', 'data-testid': 'retry' })),
       h('p', { class: 'coach' }, goalText(this.sim.level)),
       this.overlay));
@@ -88,6 +89,46 @@ export class Game {
     this.drawing = false;
     this.points = [];
   };
+
+  private hintLabel(): string {
+    return this.deps.save.hints > 0 ? `💡${this.deps.save.hints}` : '💡▶';
+  }
+
+  /** A few hints are free; after that, watching an ad earns one. Once shown it stays for this level. */
+  private async askHint(): Promise<void> {
+    if (this.hint || this.asking) return;
+    const { save } = this.deps;
+    if (save.hints > 0) save.hints--;
+    else {
+      this.asking = true;
+      const result = await rewarded('hint');
+      this.asking = false;
+      if (result === 'closed') return;
+    }
+    store(save);
+    this.hint = true;
+    this.hintButton.textContent = this.hintLabel();
+  }
+
+  private async skip(): Promise<void> {
+    if (this.asking) return;
+    this.asking = true;
+    const result = await rewarded('skip');
+    this.asking = false;
+    if (result === 'closed') return;
+    const { save } = this.deps;
+    save.level = Math.max(save.level, this.index + 1);
+    store(save);
+    this.deps.onPlay(this.index + 1);
+  }
+
+  private async next(go: () => void): Promise<void> {
+    if (this.asking) return;
+    this.asking = true;
+    await betweenLevels(this.deps.save.noAds);
+    this.asking = false;
+    go();
+  }
 
   retry(): void {
     this.sim = new Sim(this.sim.level);
@@ -168,13 +209,20 @@ export class Game {
       }
       store(save);
       const next = this.index + 1;
+      const double = button(`▶ Double it: +${coins} 🪙`, () => void rewarded('double').then((r) => {
+        if (r !== 'rewarded' || double.disabled) return;
+        double.disabled = true;
+        save.coins += coins;
+        store(save);
+        double.textContent = `+${coins * 2} 🪙 ✓`;
+      }), 'daily', { 'data-testid': 'double' });
       nodes = [
         h('div', { class: 'stars', role: 'img', 'aria-label': `${stars} of 3 stars` }, ...[1, 2, 3].map((i) => h('span', { class: i <= stars ? 'on' : '' }, '★'))),
         h('h1', {}, this.sim.level.kind === 'shield' ? 'Safe!' : this.sim.level.kind === 'roll' ? 'Yum!' : 'Rescued!'),
-        h('p', {}, coins ? `+${coins} 🪙` : 'Daily already claimed'),
+        coins ? double : h('p', {}, daily ? 'Daily already claimed' : 'Already rescued'),
         !daily && next < LEVELS.length
-          ? button('Next ▶', () => this.deps.onPlay(next), 'big', { 'data-testid': 'next' })
-          : button('Menu', () => this.deps.onMenu(), 'big', { 'data-testid': 'next' }),
+          ? button('Next ▶', () => void this.next(() => this.deps.onPlay(next)), 'big', { 'data-testid': 'next' })
+          : button('Menu', () => void this.next(() => this.deps.onMenu()), 'big', { 'data-testid': 'next' }),
         button(stars === 3 ? 'Play again ↻' : this.sim.level.kind === 'shield' ? 'Use less ink ↻' : 'Get all 💎 ↻', () => this.retry(), 'soft'),
       ];
     } else {
@@ -184,9 +232,9 @@ export class Game {
       nodes = [
         h('h1', {}, why),
         button('Try again ↻', () => this.retry(), 'big', { 'data-testid': 'again' }),
-        button('💡 Show me a way', () => { this.hint = true; this.retry(); }, 'soft'),
+        button(`${this.hintLabel()} Show me a way`, () => { this.retry(); void this.askHint(); }, 'soft'),
         ...(n >= SKIP_AFTER && !daily && this.index + 1 < LEVELS.length
-          ? [button('Skip level ⏭', () => { save.level = Math.max(save.level, this.index + 1); store(save); this.deps.onPlay(this.index + 1); }, 'soft', { 'data-testid': 'skip' })]
+          ? [button('▶ Skip level ⏭', () => void this.skip(), 'soft', { 'data-testid': 'skip' })]
           : []),
       ];
     }

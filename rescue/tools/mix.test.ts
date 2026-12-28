@@ -131,5 +131,6 @@ it('mix', () => {
     if (!picked.includes(l)) picked.push(l);
   }
   const levels = picked.flatMap((w, i) => [w, make('roll', i), make('shield', i)]);
-  writeFileSync(new URL('../src/levels.data.json', import.meta.url), JSON.stringify(levels));
+  writeFileSync(new URL('../src/levels.data.json', import.meta.url), // Ink is tight enough that a scribble over everything no longer works.
+  JSON.stringify(levels.map((l) => ({ ...l, ink: Math.ceil(length(l.solution) * 1.35) }))));
 }, 3_000_000);

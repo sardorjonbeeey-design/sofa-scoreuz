@@ -13,5 +13,5 @@ Levels are built by `tools/generate.test.ts`, then `tools/mix.test.ts`, then `to
     npm run build:single   # artifacts/pip-line.html
     npm run build && npx cap sync android && (cd android && ./gradlew assembleDebug)
 
-Not included: real ads, purchases, analytics, release signing. Hints are free.
+Ads use Google test units; see ADS.md. Not included: purchases, analytics, release signing.
 Not yet tested on an Android device.

@@ -5,9 +5,10 @@ import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { LEVELS } from './levels';
 import { Game } from './game';
-import { dailyIndex, load, SKINS, store } from './save';
+import { comeback, dailyIndex, load, SKINS, store } from './save';
 import { hero, menuScene, PER_WORLD, worldOf } from './draw';
 import { music } from './sound';
+import { adLog, initAds } from './ads';
 import { button, h } from './dom';
 
 const root = document.getElementById('app')!;
@@ -49,6 +50,8 @@ function menu(): void {
   game?.dispose();
   game = null;
   const today = new Date().toISOString().slice(0, 10);
+  const bonus = comeback(save, today);
+  if (bonus) store(save);
   const color = SKINS.find((s) => s.id === save.skin)?.color ?? SKINS[0].color;
   const stars = save.stars.reduce((n, s) => n + (s ?? 0), 0);
   const node = (i: number) => h('button', { type: 'button', class: `lv${i === save.level ? ' here' : ''}${save.stars[i] ? ' done' : ''}`, style: `--x:${Math.round(Math.sin(i * 1.25) * 34)}%`, disabled: i > save.level, 'data-testid': `level-${i + 1}`, 'aria-label': `Level ${i + 1}${i > save.level ? ', locked' : ''}`, onclick: () => play(i) },
@@ -59,6 +62,7 @@ function menu(): void {
         button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); menu(); }, 'chip', { 'aria-label': 'Sound', 'aria-pressed': String(save.sound) })),
       h('h1', { class: 'logo' }, h('span', {}, 'Pip’s'), h('span', {}, 'Line'))),
     h('div', { class: 'actions' },
+      ...(bonus ? [h('p', { class: 'chip', 'data-testid': 'bonus' }, `🔥 Day ${save.streak}: +${bonus} 🪙`)] : []),
       button(`▶  Level ${save.level + 1}`, () => play(save.level), 'big', { 'data-testid': 'play' }),
       button(save.daily === today ? '📅 Daily done ✓' : '🎁 Daily mirror  +50 🪙', () => play(dailyIndex(today), today), 'daily', { 'data-testid': 'daily' })),
     ...Array.from({ length: Math.ceil(LEVELS.length / PER_WORLD) }, (_, k) => {
@@ -88,5 +92,6 @@ function menu(): void {
 addEventListener('pointerdown', () => music(save.sound));
 document.addEventListener('visibilitychange', () => music(!document.hidden && save.sound));
 if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (game ? menu() : void CapApp.exitApp()));
-if (import.meta.env.MODE === 'test') Object.assign(window, { __pip: () => game?.debug() ?? null });
+if (import.meta.env.MODE === 'test') Object.assign(window, { __pip: () => game?.debug() ?? null, __ads: adLog });
 menu();
+void initAds();

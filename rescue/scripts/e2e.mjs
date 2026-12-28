@@ -33,6 +33,7 @@ const settle = async () => {
   return pip();
 };
 
+check((await page.getByTestId('bonus').count()) === 1, 'no daily bonus');
 // Failing offers a retry, and a skip after three tries.
 await page.getByTestId('play').click();
 await page.screenshot({ path: `${shots}level-1-empty.png` });
@@ -43,6 +44,15 @@ for (let i = 0; i < 3; i++) {
 }
 check((await page.getByTestId('skip').count()) === 1, 'no skip after three fails');
 await page.getByTestId('again').click();
+for (let i = 0; i < 3; i++) {
+  await page.getByTestId('hint').click();
+  await page.getByTestId('retry').click();
+  await page.getByTestId('play').count();
+  await page.getByRole('button', { name: 'Menu' }).click();
+  await page.getByTestId('play').click();
+}
+await page.getByTestId('hint').click();
+check((await page.evaluate(() => window.__ads)).includes('rewarded:hint'), 'fourth hint should ask for an ad');
 
 for (const [i, level] of LEVELS.entries()) {
   await draw(level.solution);
@@ -54,9 +64,17 @@ for (const [i, level] of LEVELS.entries()) {
   check(r.state === 'won', `level ${i + 1}: ${r.state} ${r.cause}`);
   if (i === 0) await page.screenshot({ path: `${shots}win.png` });
   if (r.state !== 'won') break;
+  if (i === 0) {
+    const before = await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')).coins);
+    await page.getByTestId('double').click();
+    await page.waitForTimeout(100);
+    check((await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')).coins)) > before, 'double coins');
+  }
   await page.getByTestId('next').click();
   if (i === 59) await page.screenshot({ path: `${shots}level-${i + 1}-after.png` });
 }
+const ads = await page.evaluate(() => window.__ads);
+check(ads.includes('interstitial') && ads.filter((a) => a === 'interstitial').length < 5, `interstitials ${ads}`);
 const save = await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')));
 check(save.stars.filter(Boolean).length === LEVELS.length && save.coins > 100, `save ${JSON.stringify(save)}`);
 await page.reload();
