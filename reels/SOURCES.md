@@ -49,3 +49,5 @@ Only these three verses are on screen, verbatim; the only own words are «Bu qis
 
 ## STOP-SHIP: series part 4 (Dec 29, Baqara 2:228) — decided 2026-12-28
 quran.com page for 2:228 is a DIVORCE (iddah) verse: «Taloq qilingan ayollar uch qur'u kutarlar... Va yaxshilik ila ularning burchlari muqobilida haqlari ham bordir. Va erkaklarga ulardan ustun daraja bordir.» Quoting only the last two sentences under a "marriage rights" hook strips the context and can mislead. Do NOT post the stored part-4 reel. Replace it with a verified marriage/spouse verse that is not in the 30-day no-repeat window (candidate: Niso 4:1 first sentence; open the quran.com uz page, copy verbatim, rebuild voice) or skip the day and say why.
+
+## POSTED 2026-12-28 20:30 Tashkent — reel-dec28 (Tahrim 66:11), Instagram media id 17963679192332105. Text/caption exactly as logged above.
