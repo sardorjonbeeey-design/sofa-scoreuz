@@ -22,10 +22,11 @@ export interface Save {
   noAds: boolean;
   seen: string;
   streak: number;
+  den: string[];
 }
 
 const KEY = 'pip.save';
-export const fresh = (): Save => ({ level: 0, stars: [], coins: 0, skin: 'sunny', owned: ['sunny'], sound: true, daily: '', hints: ADS.freeHints, noAds: false, seen: '', streak: 0 });
+export const fresh = (): Save => ({ level: 0, stars: [], coins: 0, skin: 'sunny', owned: ['sunny'], sound: true, daily: '', hints: ADS.freeHints, noAds: false, seen: '', streak: 0, den: [] });
 
 export function load(): Save {
   try {

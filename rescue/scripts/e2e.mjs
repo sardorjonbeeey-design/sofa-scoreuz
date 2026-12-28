@@ -80,6 +80,21 @@ check(save.stars.filter(Boolean).length === LEVELS.length && save.coins > 100, `
 await page.reload();
 await page.getByTestId('skin-berry').click();
 check((await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')).skin)) === 'berry', 'skin');
+await page.getByTestId('den').click();
+await page.getByTestId('item-rug').click();
+await page.getByTestId('item-window').click();
+check((await page.evaluate(() => JSON.parse(localStorage.getItem('pip.save')).den.length)) === 2, 'den purchase');
+// A full den, to look at.
+await page.evaluate(() => {
+  const s = JSON.parse(localStorage.getItem('pip.save'));
+  s.den = ['window', 'lights', 'shelf', 'picture', 'fireplace', 'rug', 'bed', 'lamp', 'plant', 'cake', 'telescope', 'trophy'];
+  localStorage.setItem('pip.save', JSON.stringify(s));
+});
+await page.reload();
+await page.getByTestId('den').click();
+await page.waitForTimeout(500);
+await page.screenshot({ path: `${shots}den.png` });
+await page.getByTestId('back').click();
 await page.getByTestId('daily').click();
 await draw((await pip()).solution);
 check((await settle()).state === 'won', 'daily mirror');

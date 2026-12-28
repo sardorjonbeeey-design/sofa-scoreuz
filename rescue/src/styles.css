@@ -50,6 +50,14 @@ button:focus-visible { outline: 3px solid #ffd23f; outline-offset: 3px; }
 .stars span:nth-child(2) { transform: translateY(-10px) scale(1.15); }
 .stars .on { color: #ffc21f; -webkit-text-stroke: 3px #2b1d4a; animation: pop 0.45s cubic-bezier(0.2, 2, 0.4, 1) backwards; }
 .stars .on:nth-child(2) { animation-delay: 0.15s; } .stars .on:nth-child(3) { animation-delay: 0.3s; }
+.home { background: linear-gradient(#ffb3cf, #ff6fa5); }
+.room { display: block; width: 100%; aspect-ratio: 360 / 300; }
+.count { color: #fff; font-size: 22px; }
+.shop { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 0 14px; }
+.item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 68px; padding: 6px; }
+.item b { font-size: 14px; }
+.item:disabled { opacity: 0.55; }
+.item.owned { opacity: 1; background: linear-gradient(#b8f7a0, #6fdc7f); }
 @keyframes bob { 50% { transform: translateY(-7px); } }
 @keyframes pulse { 50% { box-shadow: 0 5px 0 #2b1d4a, 0 0 0 12px #ffffff66; } }
 @keyframes pop { from { transform: scale(0.3); opacity: 0; } }

@@ -7,9 +7,10 @@ import { LEVELS } from './levels';
 import { Game } from './game';
 import { comeback, dailyIndex, load, SKINS, store } from './save';
 import { hero, menuScene, PER_WORLD, worldOf } from './draw';
-import { music } from './sound';
+import { music, sound } from './sound';
 import { adLog, initAds } from './ads';
 import { button, h } from './dom';
+import { affordable, buy, DEN_H, DEN_W, ITEMS, paintDen } from './den';
 
 const root = document.getElementById('app')!;
 const save = load();
@@ -24,6 +25,7 @@ function face(color: string, size: number, mood: 'calm' | 'happy' = 'happy'): HT
 }
 
 function play(index: number, daily = ''): void {
+  inDen = false;
   game?.dispose();
   game = new Game({ root, save, daily, onMenu: menu, onPlay: (i) => play(i) }, index);
 }
@@ -46,7 +48,45 @@ function banner(color: string): HTMLCanvasElement {
   return c;
 }
 
+let inDen = false;
+
+function den(): void {
+  game?.dispose();
+  game = null;
+  inDen = true;
+  const color = SKINS.find((s) => s.id === save.skin)?.color ?? SKINS[0].color;
+  const room = h('canvas', { class: 'room', width: DEN_W * 2, height: DEN_H * 2, role: 'img', 'aria-label': `Pip’s den with ${save.den.length} of ${ITEMS.length} things` });
+  const ctx = room.getContext('2d')!;
+  let t = 0;
+  const paint = () => {
+    if (!inDen || !room.isConnected) return;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    paintDen(ctx, save.den, color, t++);
+    loop = requestAnimationFrame(paint);
+  };
+  cancelAnimationFrame(loop);
+  requestAnimationFrame(paint);
+  root.replaceChildren(h('section', { class: 'menu den' },
+    h('div', { class: 'stage' }, room,
+      h('div', { class: 'bar' }, button('‹', menu, 'chip', { 'aria-label': 'Menu', 'data-testid': 'back' }), h('span', { class: 'chip', 'data-testid': 'coins' }, `🪙 ${save.coins}`))),
+    h('h2', { class: 'count' }, save.den.length === ITEMS.length ? 'Den complete! 🎉' : `Pip’s den  ${save.den.length}/${ITEMS.length}`),
+    h('div', { class: 'shop' }, ...ITEMS.slice().sort((a, b) => a.cost - b.cost).map((item) => {
+      const owned = save.den.includes(item.id);
+      return h('button', { type: 'button', class: `item${owned ? ' owned' : ''}`, disabled: owned || save.coins < item.cost, 'data-testid': `item-${item.id}`,
+        onclick: () => {
+          if (buy(save, item.id)) {
+            store(save);
+            sound('win', save.sound);
+            den();
+          }
+        } }, h('b', {}, item.name), h('small', {}, owned ? '✓' : `🪙 ${item.cost}`));
+    })),
+  ));
+  window.scrollTo(0, 0);
+}
+
 function menu(): void {
+  inDen = false;
   game?.dispose();
   game = null;
   const today = new Date().toISOString().slice(0, 10);
@@ -64,6 +104,7 @@ function menu(): void {
     h('div', { class: 'actions' },
       ...(bonus ? [h('p', { class: 'chip', 'data-testid': 'bonus' }, `🔥 Day ${save.streak}: +${bonus} 🪙`)] : []),
       button(`▶  Level ${save.level + 1}`, () => play(save.level), 'big', { 'data-testid': 'play' }),
+      button(`🏠 Pip’s den ${save.den.length}/${ITEMS.length}${affordable(save) ? '  • NEW' : ''}`, den, 'soft home', { 'data-testid': 'den' }),
       button(save.daily === today ? '📅 Daily done ✓' : '🎁 Daily mirror  +50 🪙', () => play(dailyIndex(today), today), 'daily', { 'data-testid': 'daily' })),
     ...Array.from({ length: Math.ceil(LEVELS.length / PER_WORLD) }, (_, k) => {
       const w = worldOf(k * PER_WORLD);
@@ -91,7 +132,7 @@ function menu(): void {
 // Audio may only start after a touch, and stays quiet in the background.
 addEventListener('pointerdown', () => music(save.sound));
 document.addEventListener('visibilitychange', () => music(!document.hidden && save.sound));
-if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (game ? menu() : void CapApp.exitApp()));
+if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (game || inDen ? menu() : void CapApp.exitApp()));
 if (import.meta.env.MODE === 'test') Object.assign(window, { __pip: () => game?.debug() ?? null, __ads: adLog });
 menu();
 void initAds();
