@@ -1,6 +1,7 @@
 import math, random, sys, json
 random.seed(11)
 OUT = sys.argv[1] if len(sys.argv) > 1 else "qissa-ibrohim.html"
+FULL = len(sys.argv) > 2 and sys.argv[2] == "full"
 TOT = 35.6
 # ---- beats (start, end, html) ----
 Q = "\u02bb"  # ʻ
@@ -46,26 +47,30 @@ hot = "".join(flame(x, h, w, "gHot", d) for x, h, w, d in [(-52, .8, .9, .2), (-
 cool = "".join(flame(x, h * .72, w * .9, "gCool", d) for x, h, w, d in [(-46, .8, .9, .3), (-20, 1.1, 1.0, .1), (0, 1.35, 1.1, .6), (22, 1.1, 1.0, .0), (48, .8, .9, .45)])
 embers = "".join('<circle class="em" style="--x:%d;--p:%.1fs;--o:%.1fs" cx="320" cy="430" r="%.1f"/>' % (random.randint(-90, 90), 2.6 + random.random() * 1.8, random.random() * 2.4, 1.6 + random.random() * 1.6) for _ in range(16))
 sparks = "".join('<circle class="sp" style="--x:%d;--p:%.1fs;--o:%.1fs" cx="320" cy="430" r="%.1f"/>' % (random.randint(-80, 80), 4.2 + random.random() * 2, random.random() * 4, 1.4 + random.random() * 1.4) for _ in range(14))
-stars = "".join('<circle class="tw" style="--p:%.1fs;--o:%.1fs" cx="%d" cy="%d" r="%.1f" fill="#fff"/>' % (1.6 + random.random() * 2.6, random.random() * 2.5, random.randint(10, 630), random.randint(8, 300), .8 + random.random() * 1.2) for _ in range(46))
+stars = "".join('<circle class="tw" style="--p:%.1fs;--o:%.1fs" cx="%d" cy="%d" r="%.1f" fill="#fff"/>' % (1.6 + random.random() * 2.6, random.random() * 2.5, random.randint(10, 630), random.randint(8, 640 if FULL else 300), .8 + random.random() * 1.2) for _ in range(46))
 rip = "".join('<circle class="rp" style="--o:%.1fs" cx="320" cy="405" r="18"/>' % (14.5 + i * 1.4) for i in range(5))
-SCENE = f'''<svg viewBox="0 0 640 560" width="640" height="560"><defs>
+VB = (640, 1138) if FULL else (640, 560)
+MT = "translate(-420,190) scale(1.15)" if FULL else ""
+TR = "translate(-24,300) scale(1.2)" if FULL else ""
+SCENE = f'''<svg viewBox="0 0 {VB[0]} {VB[1]}" width="{VB[0]}" height="{VB[1]}"><defs>
 <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050818"/><stop offset=".6" stop-color="#121A45"/><stop offset="1" stop-color="#232C66"/></linearGradient>
 <linearGradient id="gDawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9A0" stop-opacity="0"/><stop offset=".55" stop-color="#F4B974" stop-opacity=".55"/><stop offset="1" stop-color="#F9E2B0" stop-opacity=".95"/></linearGradient>
 <linearGradient id="gHot" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A8"/><stop offset=".35" stop-color="#FF9B2F"/><stop offset=".8" stop-color="#E5391B"/><stop offset="1" stop-color="#9E1F12" stop-opacity="0"/></linearGradient>
 <linearGradient id="gCool" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#F2FFFF"/><stop offset=".4" stop-color="#8EE7E8"/><stop offset=".85" stop-color="#3C9FD0" stop-opacity=".7"/><stop offset="1" stop-color="#3C9FD0" stop-opacity="0"/></linearGradient>
+<linearGradient id="gDawnF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7D9A0" stop-opacity="0"/><stop offset=".5" stop-color="#F7D9A0" stop-opacity="0"/><stop offset=".72" stop-color="#F4B974" stop-opacity=".5"/><stop offset="1" stop-color="#F9E2B0" stop-opacity=".95"/></linearGradient>
 <radialGradient id="rHot"><stop offset="0" stop-color="#FF9B2F" stop-opacity=".85"/><stop offset=".5" stop-color="#E5391B" stop-opacity=".3"/><stop offset="1" stop-color="#E5391B" stop-opacity="0"/></radialGradient>
 <radialGradient id="rCool"><stop offset="0" stop-color="#BFF3F2" stop-opacity=".85"/><stop offset=".5" stop-color="#5CC7DA" stop-opacity=".3"/><stop offset="1" stop-color="#5CC7DA" stop-opacity="0"/></radialGradient>
 <radialGradient id="rOrb"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".25" stop-color="#FFE9A8"/><stop offset=".6" stop-color="#FFD27A" stop-opacity=".5"/><stop offset="1" stop-color="#FFD27A" stop-opacity="0"/></radialGradient>
 <radialGradient id="rSun"><stop offset="0" stop-color="#FFF3CC"/><stop offset=".5" stop-color="#FFD98A"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="640" height="560" fill="url(#gSky)"/>
-<g class="cam"><g>{stars}
-<g class="moon"><path d="M520 70a34 34 0 1 0 22 52a28 28 0 1 1 -22 -52z" fill="#F6E7B8" opacity=".95"/></g>
+<rect width="640" height="{VB[1]}" fill="url(#gSky)"/>
+<g class="cam"><g>{stars}</g><g transform="{TR}">
+<g class="moon"><g transform="{MT}"><path d="M520 70a34 34 0 1 0 22 52a28 28 0 1 1 -22 -52z" fill="#F6E7B8" opacity=".95"/></g></g>
 <circle class="sun" cx="320" cy="470" r="90" fill="url(#rSun)"/>
-<rect class="dawn" x="0" y="250" width="640" height="310" fill="url(#gDawn)"/>
-<path d="M0 420C90 380 170 400 260 392C360 384 450 372 640 410V560H0Z" fill="#0F1538"/>
+<rect class="dawn" x="0" y="{-300 if FULL else 250}" width="640" height="{1200 if FULL else 310}" fill="url(#{"gDawnF" if FULL else "gDawn"})"/>
+<path d="M0 420C90 380 170 400 260 392C360 384 450 372 640 410V900H0Z" fill="#0F1538"/>
 <circle class="gh" cx="320" cy="405" r="190" fill="url(#rHot)"/><circle class="gc" cx="320" cy="405" r="170" fill="url(#rCool)"/>
-<path d="M0 448C120 440 220 452 320 446C430 440 520 450 640 444V560H0Z" fill="#090D26"/>
+<path d="M0 448C120 440 220 452 320 446C430 440 520 450 640 444V900H0Z" fill="#090D26"/>
 <g class="crowdg" fill="#8F98D1" stroke="#8F98D1" stroke-width="3.2" stroke-linecap="round">{crowd}</g>
 <g stroke-linecap="round" stroke-width="5.5">{sticks}</g>
 <g class="hotw"><g class="grow">{hot}</g>{embers}</g>
@@ -87,7 +92,7 @@ html,body{width:720px;height:1280px;overflow:hidden;background:var(--bg);font-fa
 .beat .ar{font-family:NN,serif;font-weight:600;font-size:34px;direction:rtl;line-height:1.5}
 .beat .r{font-size:15px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
 #card{position:absolute;left:40px;top:470px;width:640px;height:560px;border-radius:34px;overflow:hidden;box-shadow:0 16px 40px rgba(59,53,44,.28)}
-.cam{transform-origin:320px 420px;animation:push 36s linear both}
+.cam{transform-origin:320px 760px;animation:push 36s linear both}
 @keyframes push{from{transform:scale(1)}to{transform:scale(1.08)}}
 .tw{animation:tw var(--p) ease-in-out infinite alternate var(--o)}@keyframes tw{from{opacity:.15}to{opacity:1}}
 .moon{animation:mv 14s ease-in-out infinite alternate}@keyframes mv{from{transform:translate(-8px,4px)}to{transform:translate(10px,-6px)}}
@@ -131,8 +136,15 @@ END = ('<div class="end" style="--es:%.2fs"><div class="ics">' % END_S
   + ic("M21.5 3.5L10 14M21.5 3.5l-6.5 17-4.5-7-7-4.5z", .25, "Ulash")
   + ic("M21 11.5a8.5 8.5 0 01-12.5 7.5L3 20.5l1.5-5A8.5 8.5 0 1121 11.5z", .5, "Comment")
   + '</div><div class="s">@18.sakinat</div></div>')
-html = ('<!doctype html><html><head><meta charset="utf-8"><style>' + CSS + kf + '</style></head><body>'
-        '<div id="tag"><i></i>Qur\u02bcon qissasi · Ibrohim<i></i></div><div id="tx">' + bhtml + '</div>'
-        '<div id="card">' + SCENE + '</div>' + END + '</body></html>')
+FCSS = '''
+html,body{background:#070B1C}
+#tag{color:#E8D9A8;top:190px}
+.beat .t{color:#F7F1DC;text-shadow:0 2px 14px rgba(0,0,0,.65)}.beat .ar{color:#FFE9A8;text-shadow:0 2px 12px rgba(0,0,0,.6)}.beat .r{color:#CFC6A6}
+#tx{top:240px;height:230px}
+#card{left:0;top:0;width:720px;height:1280px;border-radius:0;box-shadow:none}
+#card svg{width:720px;height:1280px}
+''' if FULL else ''
+html = ('<!doctype html><html><head><meta charset="utf-8"><style>' + CSS + FCSS + kf + '</style></head><body>'
+        '<div id="card">' + SCENE + '</div>' '<div id="tag"><i></i>Qur\u02bcon qissasi · Ibrohim<i></i></div><div id="tx">' + bhtml + '</div>' + END + '</body></html>')
 open(OUT, "w").write(html)
 print("wrote", OUT, len(html))
