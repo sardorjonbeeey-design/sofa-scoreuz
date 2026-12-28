@@ -5,7 +5,7 @@ export interface Host {
   tone(kind: 'draw' | 'gem' | 'lose'): void;
 }
 export interface Board {
-  /** data-testid values which, tapped in order, finish the level. */
+  /** data-testid values to tap (or `drag:id:x:y`) which, in order, finish the level. */
   solution(): string[];
   hint(): void;
   dispose?(): void;

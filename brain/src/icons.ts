@@ -1,5 +1,6 @@
 /** Original line icons for the five games. */
 const PATHS: Record<string, string> = {
+  shadow: '<circle cx="7" cy="6" r="3" fill="currentColor"/><path d="M11 12h8M9 19h12"/><path d="M9 9l4 3M5 9.5L9 19" opacity=".55"/>',
   line: '<path d="M5 6h14v6H5v6h14"/><circle cx="5" cy="6" r="2.2" fill="currentColor"/>',
   arrow: '<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h8M12.5 8l4 4-4 4"/>',
   beam: '<path d="M3 17h9V7h9"/><path d="M8.5 20.5l7-7M8.5 10.5l7-7" opacity=".55"/>',

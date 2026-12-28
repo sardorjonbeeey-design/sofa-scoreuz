@@ -4,62 +4,152 @@ import './styles.css';
 import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { adLog, betweenLevels, initAds, rewarded } from './ads';
-import { button, h } from './dom';
 import { affordable, buy, DEN_H, DEN_W, ITEMS, paintDen } from './den';
+import { button, h } from './dom';
+import { chestsReady, CHEST_EVERY, loseHeart, MAX_HEARTS, openChest, PRIZES, regen, spin, spinsUsed, SPINS_PER_DAY, waitText } from './economy';
+import type { Board } from './games/types';
 import { icon } from './icons';
+import { BOSS_SECONDS, modifier, PER_WORLD, STEPS, stepAt, worldOf } from './journey';
+import { comeback, load, nextStep, record, store } from './save';
 import { confetti, pip } from './scenes';
-import { arrows } from './games/arrows';
-import { laser } from './games/laser';
-import { line } from './games/line';
-import { memory } from './games/memory';
-import { LEVELS_PER_GAME, type Board, type Puzzle } from './games/types';
-import { water } from './games/water';
-import { finishDaily, load, mixNext, nextLevel, record, store } from './save';
 import { music, sound } from './sound';
 
 const PIP = '#ff8a2a';
-const GAMES: Puzzle[] = [line, arrows, laser, water, memory];
-const byId = (id: string) => GAMES.find((g) => g.id === id)!;
 const root = document.getElementById('app')!;
 const save = load();
 let board: Board | null = null;
-let playing = false;
+let screen: 'map' | 'play' | 'den' = 'map';
+let clock: ReturnType<typeof setInterval> | undefined;
 
 const today = () => new Date().toISOString().slice(0, 10);
-/** Three different games, the same for everyone on a given day. */
-export function dailySet(day: string): [Puzzle, number][] {
-  const n = Math.floor(Date.parse(day) / 86_400_000);
-  return [0, 1, 2].map((k) => [GAMES[(n + k * 2) % GAMES.length]!, 4 + ((n * 7 + k * 5) % 24)]);
-}
 
 function leave(): void {
   board?.dispose?.();
   board = null;
+  clearInterval(clock);
 }
 
-function menu(): void {
+/** A video the player chose to watch. Counts toward the video-only treasures. */
+async function video(place: string): Promise<boolean> {
+  const got = await rewarded(place);
+  if (got === 'closed') return false;
+  save.videos++;
+  store(save);
+  return true;
+}
+
+function sheet(...nodes: HTMLElement[]): HTMLElement {
+  const el = h('div', { class: 'overlay' }, h('div', { class: 'sheet', role: 'dialog' }, ...nodes));
+  root.append(el);
+  return el;
+}
+
+function hud(): HTMLElement {
+  regen(save, Date.now());
+  return h('header', { class: 'hud' },
+    button(`❤ ${save.hearts}`, () => heartsSheet(), 'pill', { 'data-testid': 'hearts', 'aria-label': `${save.hearts} hearts` }),
+    h('span', { class: 'pill', 'data-testid': 'coins' }, `◈ ${save.coins}`),
+    h('span', { class: 'pill' }, `💡 ${save.hints}`),
+    button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); map(); }, 'pill', { 'aria-label': 'Sound' }));
+}
+
+function heartsSheet(then?: () => void): void {
+  regen(save, Date.now());
+  const full = save.hearts >= MAX_HEARTS;
+  const el = sheet(
+    pip(PIP, 100, save.hearts ? 'happy' : 'sad'),
+    h('h2', {}, save.hearts ? `${save.hearts} of ${MAX_HEARTS} hearts` : 'Out of hearts'),
+    h('p', {}, full ? 'You are ready to go.' : `Next heart in ${waitText(save, Date.now())}`),
+    ...(full ? [] : [button('▶ Watch: fill all hearts', () => void video('hearts').then((ok) => {
+      if (!ok) return;
+      save.hearts = MAX_HEARTS;
+      store(save);
+      el.remove();
+      (then ?? map)();
+    }), 'big', { 'data-testid': 'refill' })]),
+    button('Close', () => el.remove(), 'soft'));
+}
+
+function chestSheet(): void {
+  const open = (golden: boolean) => {
+    const coins = openChest(save, golden);
+    store(save);
+    sound('win', save.sound);
+    el.remove();
+    const done = sheet(h('p', { class: 'huge' }, golden ? '🏆' : '🎁'), h('h2', {}, `+${coins} ◈${golden ? ' and a 💡' : ''}`), button('Great!', map, 'big', { 'data-testid': 'ok' }));
+    done.append(confetti());
+  };
+  const el = sheet(h('p', { class: 'huge' }, '🎁'), h('h2', {}, 'Treasure chest!'),
+    button('▶ Golden: 200 ◈ + 💡', () => void video('chest').then((ok) => ok && open(true)), 'big', { 'data-testid': 'golden' }),
+    button('Open small: 40 ◈', () => open(false), 'soft', { 'data-testid': 'small' }));
+}
+
+function wheelSheet(): void {
+  const used = spinsUsed(save, today());
+  const colors = ['#ff5d8f', '#ffb547', '#4fe3c1', '#5aa9ff', '#b88cff', '#ff8a2a', '#35c46a', '#ffd23f'];
+  const wheel = h('div', { class: 'wheel', style: `background:conic-gradient(${colors.map((c, i) => `${c} ${i * 45}deg ${(i + 1) * 45}deg`).join(',')})` },
+    ...PRIZES.map((p, i) => h('span', { style: `transform:rotate(${i * 45 + 22.5}deg)` }, p.label)));
+  const result = h('h2', {}, used ? `${SPINS_PER_DAY - used} spins left today` : 'Daily free spin!');
+  let busy = false;
+  const turn = async () => {
+    const taken = spinsUsed(save, today());
+    if (busy || taken >= SPINS_PER_DAY || (taken > 0 && !(await video('wheel')))) return;
+    busy = true;
+    const index = spin(save, today(), Math.random());
+    store(save);
+    sound('draw', save.sound);
+    wheel.style.transform = `rotate(${360 * 5 * (taken + 1) - (index * 45 + 22.5)}deg)`;
+    setTimeout(() => {
+      busy = false;
+      sound('win', save.sound);
+      result.textContent = `You won ${PRIZES[index]!.label}!`;
+      go.textContent = taken + 1 >= SPINS_PER_DAY ? 'Come back tomorrow' : '▶ Watch: spin again';
+    }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 2600);
+  };
+  const go = button(used >= SPINS_PER_DAY ? 'Come back tomorrow' : used ? '▶ Watch: spin again' : 'SPIN', () => void turn(), 'big', { 'data-testid': 'spin' });
+  sheet(result, h('div', { class: 'wheelbox' }, h('b', {}, '▼'), wheel), go, button('Close', map, 'soft', { 'data-testid': 'close' }));
+}
+
+function map(): void {
   leave();
-  playing = false;
-  const next = byId(mixNext(save, GAMES.map((g) => g.id)));
-  const done = save.daily === today();
-  root.replaceChildren(h('section', { class: 'menu' },
-    h('header', {}, h('span', { class: 'chip', 'data-testid': 'coins' }, `◈ ${save.coins}`), h('span', { class: 'chip' }, `🔥 ${save.streak}`),
-      button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); menu(); }, 'chip', { 'aria-label': 'Sound' })),
-    h('div', { class: 'title' }, pip(PIP, 96, 'happy'), h('h1', {}, 'Pip’s', h('em', {}, 'Brain Mix'))),
-    button(`▶  Play: ${next.name}`, () => start(next, nextLevel(save, next.id)), 'big', { 'data-testid': 'play' }),
-    button(done ? 'Daily workout done ✓' : 'Daily workout · 3 puzzles', () => daily(0), 'daily', { 'data-testid': 'daily' }),
-    button(`🏠 Pip’s den ${save.den.length}/${ITEMS.length}${affordable(save) ? ' • NEW' : ''}`, den, 'den', { 'data-testid': 'den' }),
-    h('div', { class: 'games' }, ...GAMES.map((g) => {
-      const list = save.stars[g.id] ?? [];
-      return h('button', { type: 'button', class: 'card', style: `--c:${g.color}`, 'data-testid': `game-${g.id}`, onclick: () => levels(g) },
-        icon(g.icon), h('b', {}, g.name), h('small', {}, `${list.length}/${LEVELS_PER_GAME} · ★${list.reduce((a, b) => a + (b ?? 0), 0)}`));
-    })),
+  screen = 'map';
+  const current = nextStep(save);
+  const done = save.stars.journey?.length ?? 0;
+  const bonus = comeback(save, today());
+  if (bonus) store(save);
+  const first = Math.max(0, current - 4);
+  const nodes: HTMLElement[] = [];
+  for (let i = Math.min(STEPS - 1, current + 8); i >= first; i--) {
+    const { game } = stepAt(i);
+    const mod = modifier(i);
+    const locked = i > current;
+    const got = save.stars.journey?.[i] ?? 0;
+    const x = Math.round(Math.sin(i * 0.9) * 90);
+    if ((i + 1) % CHEST_EVERY === 0) {
+      const ready = done >= i + 1 && save.chests < Math.floor((i + 1) / CHEST_EVERY);
+      nodes.push(h('div', { class: 'row chestrow' }, button(ready ? '🎁' : done >= i + 1 ? '✔' : '🎁', () => ready && chestSheet(), `chest${ready ? ' ready' : ''}`, { style: `left:${-x}px`, 'aria-label': ready ? 'Open chest' : 'Chest', ...(ready ? { 'data-testid': 'chest' } : {}) })));
+    }
+    const node = h('button', { type: 'button', class: `node${locked ? ' locked' : ''}${i === current ? ' here' : ''}${mod ? ` ${mod}` : ''}`, style: `left:${x}px;--c:${game.color}`, disabled: locked, 'data-testid': `step-${i + 1}`, 'aria-label': `Step ${i + 1}, ${game.name}${locked ? ', locked' : ''}`, onclick: () => play(i) },
+      icon(game.icon), h('small', {}, got ? '★'.repeat(got) : mod === 'boss' ? 'BOSS' : mod === 'gold' ? '×2' : String(i + 1)));
+    nodes.push(h('div', { class: 'row' }, node, ...(i === current ? [h('div', { class: 'guide', style: `left:${x + (x > 0 ? -78 : 78)}px` }, pip(PIP, 70, 'happy'))] : [])));
+  }
+  const world = worldOf(current);
+  const next = stepAt(current);
+  root.replaceChildren(h('section', { class: 'map', style: `--a:${world.sky[0]};--b:${world.sky[1]};--h:${world.hill}` },
+    hud(),
+    h('div', { class: 'banner' }, h('b', {}, world.name), h('small', {}, `World ${Math.floor(current / PER_WORLD) + 1}${bonus ? ` · day ${save.streak}: +${bonus} ◈` : ''}`)),
+    h('div', { class: 'path' }, ...nodes),
+    h('nav', {},
+      button(`🏠 Den${affordable(save) ? ' •' : ''}`, den, 'tab', { 'data-testid': 'den' }),
+      button(`▶ ${next.game.name}`, () => play(current), 'big', { 'data-testid': 'play' }),
+      button(spinsUsed(save, today()) ? '🎡 Spin' : '🎡 Free!', wheelSheet, 'tab', { 'data-testid': 'wheel' })),
   ));
+  root.querySelector('.here')?.scrollIntoView({ block: 'center' });
 }
 
 function den(): void {
   leave();
-  playing = true;
+  screen = 'den';
   const room = h('canvas', { class: 'room', width: DEN_W * 2, height: DEN_H * 2, role: 'img', 'aria-label': `Pip’s den with ${save.den.length} of ${ITEMS.length} things` });
   const ctx = room.getContext('2d')!;
   let t = 0;
@@ -71,136 +161,150 @@ function den(): void {
     paintDen(ctx, save.den, PIP, t++);
     requestAnimationFrame(paint);
   };
-  root.replaceChildren(h('section', { class: 'menu' },
-    h('header', {}, button('‹', menu, 'chip', { 'aria-label': 'Back', 'data-testid': 'back' }), h('b', {}, `Pip’s den ${save.den.length}/${ITEMS.length}`), h('span', { class: 'chip' }, `◈ ${save.coins}`)),
+  root.replaceChildren(h('section', { class: 'denview' },
+    h('header', { class: 'hud' }, button('‹', map, 'pill', { 'aria-label': 'Back', 'data-testid': 'back' }), h('b', {}, `Pip’s den ${save.den.length}/${ITEMS.length}`), h('span', { class: 'pill' }, `◈ ${save.coins}`)),
     room,
-    h('div', { class: 'shop' }, ...ITEMS.slice().sort((a, b) => a.cost - b.cost).map((item) => {
+    h('div', { class: 'shop' }, ...ITEMS.slice().sort((a, b) => (a.videos ?? 0) - (b.videos ?? 0) || a.cost - b.cost).reverse().sort((a, b) => Number(!!b.videos) - Number(!!a.videos) || a.cost - b.cost).map((item) => {
       const owned = save.den.includes(item.id);
-      return h('button', { type: 'button', class: `item${owned ? ' owned' : ''}`, disabled: owned || save.coins < item.cost, 'data-testid': `item-${item.id}`,
+      const needs = !owned && (item.videos ?? 0) > save.videos;
+      return h('button', { type: 'button', class: `item${owned ? ' owned' : ''}${item.videos ? ' special' : ''}`, disabled: owned || (!needs && save.coins < item.cost), 'data-testid': `item-${item.id}`,
         onclick: () => {
+          if (needs) {
+            void video('den').then((ok) => ok && den());
+            return;
+          }
           if (!buy(save, item.id)) return;
           store(save);
           sound('win', save.sound);
           den();
-        } }, h('b', {}, item.name), h('small', {}, owned ? '✓' : `◈ ${item.cost}`));
+        } }, h('b', {}, item.name), h('small', {}, owned ? '✓' : needs ? `▶ ${save.videos}/${item.videos} videos` : item.videos ? 'Claim!' : `◈ ${item.cost}`));
     })),
   ));
   paint();
   window.scrollTo(0, 0);
 }
 
-function levels(g: Puzzle): void {
+function play(step: number): void {
+  if (regen(save, Date.now()) <= 0) return heartsSheet(() => play(step));
   leave();
-  playing = true;
-  const open = nextLevel(save, g.id);
-  root.replaceChildren(h('section', { class: 'menu', style: `--c:${g.color}` },
-    h('header', {}, button('‹', menu, 'chip', { 'aria-label': 'Back' }), h('b', {}, g.name), h('span', {})),
-    h('div', { class: 'levels' }, ...Array.from({ length: LEVELS_PER_GAME }, (_, i) => h('button', { type: 'button', class: 'lv', disabled: i > open, 'data-testid': `level-${i + 1}`, onclick: () => start(g, i) },
-      h('b', {}, String(i + 1)), h('small', {}, '★'.repeat(save.stars[g.id]?.[i] ?? 0))))),
-  ));
-  window.scrollTo(0, 0);
-}
-
-function daily(step: number): void {
-  const [g, level] = dailySet(today())[step]!;
-  start(g, level, step);
-}
-
-function start(g: Puzzle, level: number, step = -1): void {
-  leave();
-  playing = true;
+  screen = 'play';
+  const { game, level } = stepAt(step);
+  const mod = modifier(step);
+  const world = worldOf(step);
   const area = h('div', { class: 'area' });
-  const overlay = h('div', { class: 'overlay', hidden: true });
+  const mascot = h('div', { class: 'mascot' }, pip(PIP, 64, 'calm'));
+  const timer = h('span', { class: 'timer', hidden: mod !== 'boss' }, `⏱ ${BOSS_SECONDS}`);
   let ended = false;
   let asking = false;
-  const hintLabel = () => (save.hints > 0 ? `💡${save.hints}` : '💡▶');
-  const hintButton = button(hintLabel(), () => void askHint(), 'chip', { 'aria-label': 'Hint', 'data-testid': 'hint' });
+  const hintLabel = () => (save.hints > 0 ? `💡 ${save.hints}` : '💡 ▶');
+  const hintButton = button(hintLabel(), () => void askHint(), 'pill', { 'aria-label': 'Hint', 'data-testid': 'hint' });
   async function askHint(): Promise<void> {
     if (asking || ended) return;
     if (save.hints > 0) save.hints--;
     else {
       asking = true;
-      const got = await rewarded('hint');
+      const ok = await video('hint');
       asking = false;
-      if (got === 'closed') return;
+      if (!ok) return;
     }
     store(save);
     board?.hint();
     hintButton.textContent = hintLabel();
   }
-  const end = (nodes: HTMLElement[]) => setTimeout(() => {
-    overlay.prepend(h('div', { class: 'sheet', role: 'dialog' }, ...nodes));
-    overlay.hidden = false;
-  }, 550);
+  const end = (mood: 'happy' | 'sad', nodes: HTMLElement[], party: boolean) => {
+    mascot.replaceChildren(pip(PIP, 64, mood));
+    setTimeout(() => {
+      if (!area.isConnected) return;
+      const el = sheet(pip(PIP, 100, mood), ...nodes);
+      if (party) el.append(confetti());
+    }, 550);
+  };
   const leaveLevel = async (go: () => void) => {
     if (asking) return;
     asking = true;
     await betweenLevels(save.noAds);
     go();
   };
-  root.replaceChildren(h('section', { class: 'play', style: `--c:${g.color}` },
-    h('header', {}, button('‹', menu, 'chip', { 'aria-label': 'Back', 'data-testid': 'back' }),
-      h('b', {}, step >= 0 ? `Daily ${step + 1}/3 · ${g.name}` : `${g.name} · ${level + 1}`),
-      h('span', { class: 'tools' }, hintButton, button('↻', () => start(g, level, step), 'chip', { 'aria-label': 'Restart' }))),
-    h('p', { class: 'rule' }, g.rule), area, overlay));
-  board = g.mount(level, {
+  const fail = (reason: string) => {
+    if (ended) return;
+    ended = true;
+    clearInterval(clock);
+    sound('lose', save.sound);
+    loseHeart(save, Date.now());
+    store(save);
+    end('sad', [
+      h('h2', {}, reason),
+      h('p', {}, `−1 ❤  (${save.hearts} left)`),
+      // Watching keeps the heart and gives a hint for the retry.
+      button('▶ Keep my heart + hint', () => void video('revive').then((ok) => {
+        if (!ok) return;
+        save.hearts = Math.min(MAX_HEARTS, save.hearts + 1);
+        save.hints++;
+        store(save);
+        play(step);
+      }), 'big', { 'data-testid': 'revive' }),
+      button('Try again ↻', () => play(step), 'soft', { 'data-testid': 'again' }),
+      button('Map', map, 'soft'),
+    ], false);
+  };
+  root.replaceChildren(h('section', { class: `play ${game.id}`, style: `--c:${game.color};--a:${world.sky[0]};--b:${world.sky[1]};--h:${world.hill}` },
+    h('header', { class: 'hud' }, button('‹', map, 'pill', { 'aria-label': 'Back', 'data-testid': 'back' }),
+      h('div', { class: 'title' }, h('b', {}, game.name), h('small', {}, `${mod === 'boss' ? 'BOSS · ' : mod === 'gold' ? 'Gold ×2 · ' : ''}Step ${step + 1}`)),
+      hintButton, button('↻', () => play(step), 'pill', { 'aria-label': 'Restart' })),
+    h('p', { class: 'rule' }, game.rule), timer, h('div', { class: 'frame' }, area), mascot));
+  board = game.mount(level, {
     el: area,
     tone: (k) => sound(k, save.sound),
+    lose: fail,
     win: (earned) => {
       if (ended) return;
       ended = true;
+      clearInterval(clock);
       sound('win', save.sound);
       navigator.vibrate?.(30);
-      let coins: number;
-      let go: () => void;
-      let label = 'Next ▶';
-      if (step >= 0) {
-        coins = step === 2 ? finishDaily(save, today()) : 0;
-        go = step < 2 ? () => daily(step + 1) : menu;
-        if (step === 2) label = 'Done';
-      } else {
-        coins = record(save, g.id, level, earned);
-        // Keep it fresh: the next puzzle is from a different game.
-        const other = byId(mixNext(save, GAMES.map((x) => x.id)));
-        go = () => start(other, nextLevel(save, other.id));
-        label = `Next: ${other.name} ▶`;
+      let coins = record(save, 'journey', step, earned);
+      if (mod) {
+        const extra = coins * (mod === 'boss' ? 2 : 1);
+        save.coins += extra;
+        coins += extra;
       }
       store(save);
-      const double = button(`▶ Double: +${coins} ◈`, () => void rewarded('double').then((got) => {
-        if (got !== 'rewarded' || double.disabled) return;
+      const double = button(`▶ Watch: +${coins} ◈ more`, () => void video('double').then((ok) => {
+        if (!ok || double.disabled) return;
         double.disabled = true;
         save.coins += coins;
         store(save);
         double.textContent = `+${coins * 2} ◈ ✓`;
-      }), 'soft');
-      setTimeout(() => overlay.append(confetti()), 600);
-      end([
-        pip(PIP, 110, 'happy'),
+      }), 'gold');
+      const last = step + 1 >= STEPS;
+      const chest = chestsReady(save, save.stars.journey?.length ?? 0) > 0;
+      end('happy', [
         h('p', { class: 'stars', 'aria-label': `${earned} of 3 stars` }, '★'.repeat(earned) + '☆'.repeat(3 - earned)),
-        h('h2', {}, earned === 3 ? 'Brilliant!' : 'Solved!'),
+        h('h2', {}, mod === 'boss' ? 'Boss beaten!' : earned === 3 ? 'Brilliant!' : 'Solved!'),
         ...(coins ? [double] : []),
-        button(label, () => void leaveLevel(go), 'big', { 'data-testid': 'next' }),
-        button('Menu', () => void leaveLevel(menu), 'soft'),
-      ]);
-    },
-    lose: (reason) => {
-      if (ended) return;
-      ended = true;
-      sound('lose', save.sound);
-      end([pip(PIP, 110, 'sad'), h('h2', {}, reason), button('Try again ↻', () => start(g, level, step), 'big', { 'data-testid': 'again' }), button('Menu', menu, 'soft')]);
+        button(chest ? '🎁 Open chest' : last ? 'Map' : `Next: ${stepAt(step + 1).game.name} ▶`, () => void leaveLevel(chest ? () => { map(); chestSheet(); } : last ? map : () => play(step + 1)), 'big', { 'data-testid': 'next' }),
+        button('Map', () => void leaveLevel(map), 'soft', { 'data-testid': 'tomap' }),
+      ], true);
     },
   });
+  if (mod === 'boss') {
+    let left = BOSS_SECONDS;
+    clock = setInterval(() => {
+      timer.textContent = `⏱ ${--left}`;
+      if (left <= 0) fail('Time is up');
+    }, 1000);
+  }
   // First visit to a game: point at the first move.
-  if (level === 0 && g.id !== 'memory' && !save.stars[g.id]?.length) {
-    const [first, second] = board.solution();
-    for (const id of g.id === 'water' ? [first, second] : [first]) area.querySelector(`[data-testid="${id}"]`)?.classList.add('hinted');
+  if (level === 0 && game.id !== 'memory' && game.id !== 'shadow' && !save.stars.journey?.[step]) {
+    const [a, b] = board.solution();
+    for (const id of game.id === 'water' ? [a, b] : [a]) area.querySelector(`[data-testid="${id}"]`)?.classList.add('hinted');
     area.addEventListener('pointerup', () => area.querySelectorAll('.hinted').forEach((el) => el.classList.remove('hinted')), { once: true });
   }
 }
 
 addEventListener('pointerdown', () => music(save.sound));
 document.addEventListener('visibilitychange', () => music(!document.hidden && save.sound));
-if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (playing ? menu() : void CapApp.exitApp()));
+if (Capacitor.isNativePlatform()) void CapApp.addListener('backButton', () => (screen === 'map' ? void CapApp.exitApp() : map()));
 if (import.meta.env.MODE === 'test') Object.assign(window, { __solve: () => board?.solution() ?? [], __ads: adLog });
-menu();
+map();
 void initAds();

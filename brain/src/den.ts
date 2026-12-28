@@ -22,7 +22,7 @@ const box = (c: Ctx, x: number, y: number, w: number, h: number, r: number, fill
 const disc = (c: Ctx, x: number, y: number, r: number, fill: string, line = 2) => shape(c, fill, () => c.arc(x, y, r, 0, Math.PI * 2), line);
 const oval = (c: Ctx, x: number, y: number, rx: number, ry: number, fill: string, line = 2) => shape(c, fill, () => c.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2), line);
 
-export interface Item { id: string; name: string; cost: number; draw(c: Ctx, t: number): void }
+export interface Item { id: string; name: string; cost: number; /** unlocked only by watching this many videos */ videos?: number; draw(c: Ctx, t: number): void }
 
 /** Listed back to front, which is also the painting order. */
 export const ITEMS: Item[] = [
@@ -128,17 +128,29 @@ export const ITEMS: Item[] = [
     c.fillText('✦', 72, 60);
     c.globalAlpha = 1;
   } },
+  { id: 'dragon', name: 'Baby dragon', cost: 0, videos: 5, draw: (c, t) => {
+    const y = 150 + Math.sin(t / 18) * 9;
+    for (const s of [-1, 1]) shape(c, '#9b6bff', () => { c.moveTo(150, y); c.quadraticCurveTo(150 + s * 30, y - 34 + Math.sin(t / 5) * 8, 150 + s * 34, y + 4); c.closePath(); });
+    oval(c, 150, y + 6, 14, 15, '#5fe0a0');
+    disc(c, 150, y - 12, 13, '#5fe0a0');
+    for (const s of [-1, 1]) disc(c, 150 + s * 5, y - 14, 2.6, INK, 0);
+    oval(c, 150, y + 9, 7, 9, '#fff3b0', 0);
+  } },
+  { id: 'crown', name: 'Star crown', cost: 0, videos: 15, draw: (c) => {
+    shape(c, '#ffd23f', () => { c.moveTo(232, 40); c.lineTo(232, 18); c.lineTo(245, 30); c.lineTo(256, 12); c.lineTo(267, 30); c.lineTo(280, 18); c.lineTo(280, 40); c.closePath(); });
+    disc(c, 256, 31, 4, '#ff5d8f', 1.2);
+  } },
 ];
 
 export function buy(save: Save, id: string): boolean {
   const item = ITEMS.find((i) => i.id === id);
-  if (!item || save.den.includes(id) || save.coins < item.cost) return false;
+  if (!item || save.den.includes(id) || save.coins < item.cost || (item.videos ?? 0) > save.videos) return false;
   save.coins -= item.cost;
   save.den.push(id);
   return true;
 }
 
-export const affordable = (save: Save): boolean => ITEMS.some((i) => !save.den.includes(i.id) && save.coins >= i.cost);
+export const affordable = (save: Save): boolean => ITEMS.some((i) => !save.den.includes(i.id) && save.coins >= i.cost && (i.videos ?? 0) <= save.videos);
 
 export function paintDen(c: Ctx, owned: string[], color: string, t: number): void {
   const wall = c.createLinearGradient(0, 0, 0, 200);

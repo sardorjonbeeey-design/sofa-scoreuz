@@ -1,13 +1,15 @@
-# Pip’s Brain Mix
+# Pip's Brain Mix
 
-Five puzzle games, 40 generated levels each, one app: One Line, Arrow Escape,
-Mirror Beam, Colour Sort, Flash Memory. A daily workout mixes three of them;
-coins furnish Pip’s den.
+An adventure path of 240 steps through six puzzle games (Shadow Bridges, Arrow
+Escape, One Line, Mirror Beam, Colour Sort, Flash Memory), never the same game
+twice in a row. Hearts, chests, a lucky wheel, boss and gold steps, Pip's den.
 
     npm install
     npm run dev
-    npm test               # every level of every game is solvable
-    npm run e2e            # FULL=1 plays all 200 levels in Chromium
+    npm test               # every level is solvable
+    npm run e2e            # FULL=1 plays all 240 steps in Chromium
     npm run build:single   # artifacts/brain-mix.html
 
+Videos the player can choose to watch: hint, keep a heart, refill hearts,
+golden chest, extra spins, extra coins, and two video-only den treasures.
 Ads use Google test units (see ../rescue/ADS.md). Not tested on an Android device.

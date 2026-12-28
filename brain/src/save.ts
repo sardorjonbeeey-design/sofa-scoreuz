@@ -1,5 +1,4 @@
 import { ADS } from './ads.config';
-import { LEVELS_PER_GAME } from './games/types';
 
 export interface Save {
   stars: Record<string, number[]>;
@@ -11,9 +10,15 @@ export interface Save {
   streak: number;
   last: string;
   den: string[];
+  hearts: number;
+  heartAt: number;
+  chests: number;
+  spins: number;
+  spinDay: string;
+  videos: number;
 }
 const KEY = 'brainmix.save';
-export const fresh = (): Save => ({ stars: {}, coins: 0, hints: ADS.freeHints, noAds: false, sound: true, daily: '', streak: 0, last: '', den: [] });
+export const fresh = (): Save => ({ stars: {}, coins: 0, hints: ADS.freeHints, noAds: false, sound: true, daily: '', streak: 0, last: '', den: [], hearts: 5, heartAt: 0, chests: 0, spins: 0, spinDay: '', videos: 0 });
 
 export function load(): Save {
   try {
@@ -28,8 +33,6 @@ export function store(save: Save): void {
   } catch { /* play without saving */ }
 }
 
-export const nextLevel = (save: Save, game: string): number => Math.min(LEVELS_PER_GAME - 1, save.stars[game]?.length ?? 0);
-
 export function record(save: Save, game: string, level: number, earned: number): number {
   const list = (save.stars[game] ??= []);
   const before = list[level] ?? 0;
@@ -40,17 +43,16 @@ export function record(save: Save, game: string, level: number, earned: number):
   return coins;
 }
 
-/** "Play" picks the least finished game that was not just played, so it keeps changing. */
-export function mixNext(save: Save, ids: string[]): string {
-  return ids.filter((id) => id !== save.last).sort((a, b) => (save.stars[a]?.length ?? 0) - (save.stars[b]?.length ?? 0))[0]!;
-}
+/** The first step of the path not yet solved. */
+export const nextStep = (save: Save): number => Math.min(239, save.stars.journey?.length ?? 0);
 
-const dayBefore = (day: string) => new Date(Date.parse(day) - 86_400_000).toISOString().slice(0, 10);
-export function finishDaily(save: Save, today: string): number {
+/** Coins for coming back: more for each day in a row, up to seven. */
+export function comeback(save: Save, today: string): number {
   if (save.daily === today) return 0;
-  save.streak = save.daily === dayBefore(today) ? save.streak + 1 : 1;
+  const yesterday = new Date(Date.parse(today) - 86_400_000).toISOString().slice(0, 10);
+  save.streak = save.daily === yesterday ? save.streak + 1 : 1;
   save.daily = today;
-  const coins = 50 + 10 * Math.min(7, save.streak);
+  const coins = 10 * Math.min(7, save.streak);
   save.coins += coins;
   return coins;
 }
