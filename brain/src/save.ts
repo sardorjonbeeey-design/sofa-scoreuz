@@ -10,9 +10,10 @@ export interface Save {
   daily: string;
   streak: number;
   last: string;
+  den: string[];
 }
 const KEY = 'brainmix.save';
-export const fresh = (): Save => ({ stars: {}, coins: 0, hints: ADS.freeHints, noAds: false, sound: true, daily: '', streak: 0, last: '' });
+export const fresh = (): Save => ({ stars: {}, coins: 0, hints: ADS.freeHints, noAds: false, sound: true, daily: '', streak: 0, last: '', den: [] });
 
 export function load(): Save {
   try {

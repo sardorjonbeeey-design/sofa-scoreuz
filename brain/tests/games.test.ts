@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { clear, makeArrows } from '../src/games/arrows';
+import { clear, luck, makeArrows, remove, solveArrows } from '../src/games/arrows';
+import { buy } from '../src/den';
 import { makeLaser, trace } from '../src/games/laser';
 import { adjacent, makeLine } from '../src/games/line';
 import { makeMemory } from '../src/games/memory';
@@ -14,13 +15,14 @@ describe.each(Array.from({ length: LEVELS_PER_GAME }, (_, i) => i))('level %i', 
     path.slice(1).forEach((c, i) => expect(adjacent(w, c, path[i]!)).toBe(true));
   });
   it('arrows: every block can leave in the stored order', () => {
-    const { n, dirs, order } = makeArrows(level);
-    const left = dirs.slice();
+    const { n, dirs, turners, order } = makeArrows(level);
+    let left = dirs.slice();
     for (const i of order) {
       expect(clear(n, left, i)).toBe(true);
-      left[i] = null;
+      left = remove(n, left, turners, i);
     }
     expect(left.every((d) => d === null)).toBe(true);
+    expect(solveArrows(n, dirs, turners)).not.toBeNull();
   });
   it('mirrors: the answer reaches the gem and the start does not', () => {
     const l = makeLaser(level);
@@ -49,4 +51,15 @@ it('never suggests the game just played', () => {
   record(save, 'line', 0, 3);
   expect(mixNext(save, ['line', 'arrows'])).toBe('arrows');
   expect(save.coins).toBe(25);
+});
+
+it('arrows punishes careless tapping on later levels', () => {
+  const later = Array.from({ length: 25 }, (_, i) => luck(makeArrows(i + 15), 60));
+  expect(later.reduce((a, b) => a + b) / later.length).toBeLessThan(0.45);
+});
+
+it('the den takes coins', () => {
+  const save = { ...fresh(), coins: 50 };
+  expect(buy(save, 'rug')).toBe(true);
+  expect(save.coins).toBe(10);
 });

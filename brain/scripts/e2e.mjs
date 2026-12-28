@@ -26,10 +26,11 @@ async function solveLevel(name) {
   }
   await page.locator('.sheet').waitFor({ timeout: 5000 }).catch(() => problems.push(`${name} not solved`));
   if (!(await page.getByTestId('next').count())) problems.push(`${name} has no win screen`);
+  if (name === 'arrows 20') { await page.waitForTimeout(500); await page.screenshot({ path: `${shots}win.png` }); }
 }
 
 for (const game of Object.keys(full)) {
-  for (const level of [1, 20, 40]) {
+  for (const level of process.env.FULL ? Array.from({ length: 40 }, (_, i) => i + 1) : [1, 20, 40]) {
     await page.evaluate((s) => localStorage.setItem('brainmix.save', s), JSON.stringify({ stars: full, sound: false }));
     await page.reload();
     await page.getByTestId(`game-${game}`).click();
@@ -41,6 +42,12 @@ for (const game of Object.keys(full)) {
     await solveLevel(`${game} ${level}`);
   }
 }
+await page.evaluate(() => localStorage.setItem('brainmix.save', JSON.stringify({ coins: 100, sound: false })));
+await page.reload();
+await page.getByTestId('den').click();
+await page.getByTestId('item-rug').click();
+if ((await page.evaluate(() => JSON.parse(localStorage.getItem('brainmix.save')).den.length)) !== 1) problems.push('den purchase');
+await page.screenshot({ path: `${shots}den.png` });
 await page.evaluate(() => localStorage.clear());
 await page.reload();
 await page.getByTestId('daily').click();

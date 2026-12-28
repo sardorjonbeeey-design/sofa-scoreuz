@@ -26,7 +26,7 @@ export function makeLine(level: number): LineLevel {
 }
 
 export const line: Puzzle = {
-  id: 'line', name: 'One Line', icon: '〰️', color: '#4fe3c1', rule: 'Fill every tile with one line. Swipe from the dot.',
+  id: 'line', name: 'One Line', icon: 'line', color: '#4fe3c1', rule: 'Fill every tile with one line. Swipe from the dot.',
   mount(level, host) {
     const data = makeLine(level);
     const open = new Set(data.path);

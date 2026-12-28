@@ -66,7 +66,7 @@ export function makeWater(level: number): { tubes: Tubes; moves: Move[] } {
 }
 
 export const water: Puzzle = {
-  id: 'water', name: 'Colour Sort', icon: '🧪', color: '#5aa9ff', rule: 'Tap a tube, then another, until each holds one colour.',
+  id: 'water', name: 'Colour Sort', icon: 'tube', color: '#5aa9ff', rule: 'Tap a tube, then another, until each holds one colour.',
   mount(level, host) {
     const data = makeWater(level);
     let tubes = data.tubes;

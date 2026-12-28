@@ -5,6 +5,9 @@ import { App as CapApp } from '@capacitor/app';
 import { Capacitor } from '@capacitor/core';
 import { adLog, betweenLevels, initAds, rewarded } from './ads';
 import { button, h } from './dom';
+import { affordable, buy, DEN_H, DEN_W, ITEMS, paintDen } from './den';
+import { icon } from './icons';
+import { confetti, pip } from './scenes';
 import { arrows } from './games/arrows';
 import { laser } from './games/laser';
 import { line } from './games/line';
@@ -14,6 +17,7 @@ import { water } from './games/water';
 import { finishDaily, load, mixNext, nextLevel, record, store } from './save';
 import { music, sound } from './sound';
 
+const PIP = '#ff8a2a';
 const GAMES: Puzzle[] = [line, arrows, laser, water, memory];
 const byId = (id: string) => GAMES.find((g) => g.id === id)!;
 const root = document.getElementById('app')!;
@@ -41,15 +45,48 @@ function menu(): void {
   root.replaceChildren(h('section', { class: 'menu' },
     h('header', {}, h('span', { class: 'chip', 'data-testid': 'coins' }, `◈ ${save.coins}`), h('span', { class: 'chip' }, `🔥 ${save.streak}`),
       button(save.sound ? '🔊' : '🔇', () => { save.sound = !save.sound; store(save); music(save.sound); menu(); }, 'chip', { 'aria-label': 'Sound' })),
-    h('h1', {}, 'Brain', h('em', {}, 'Mix')),
+    h('div', { class: 'title' }, pip(PIP, 96, 'happy'), h('h1', {}, 'Pip’s', h('em', {}, 'Brain Mix'))),
     button(`▶  Play: ${next.name}`, () => start(next, nextLevel(save, next.id)), 'big', { 'data-testid': 'play' }),
     button(done ? 'Daily workout done ✓' : 'Daily workout · 3 puzzles', () => daily(0), 'daily', { 'data-testid': 'daily' }),
+    button(`🏠 Pip’s den ${save.den.length}/${ITEMS.length}${affordable(save) ? ' • NEW' : ''}`, den, 'den', { 'data-testid': 'den' }),
     h('div', { class: 'games' }, ...GAMES.map((g) => {
       const list = save.stars[g.id] ?? [];
       return h('button', { type: 'button', class: 'card', style: `--c:${g.color}`, 'data-testid': `game-${g.id}`, onclick: () => levels(g) },
-        h('i', {}, g.icon), h('b', {}, g.name), h('small', {}, `${list.length}/${LEVELS_PER_GAME} · ★${list.reduce((a, b) => a + (b ?? 0), 0)}`));
+        icon(g.icon), h('b', {}, g.name), h('small', {}, `${list.length}/${LEVELS_PER_GAME} · ★${list.reduce((a, b) => a + (b ?? 0), 0)}`));
     })),
   ));
+}
+
+function den(): void {
+  leave();
+  playing = true;
+  const room = h('canvas', { class: 'room', width: DEN_W * 2, height: DEN_H * 2, role: 'img', 'aria-label': `Pip’s den with ${save.den.length} of ${ITEMS.length} things` });
+  const ctx = room.getContext('2d')!;
+  let t = 0;
+  let shown = false;
+  const paint = () => {
+    shown ||= room.isConnected;
+    if (shown && !room.isConnected) return;
+    ctx.setTransform(2, 0, 0, 2, 0, 0);
+    paintDen(ctx, save.den, PIP, t++);
+    requestAnimationFrame(paint);
+  };
+  root.replaceChildren(h('section', { class: 'menu' },
+    h('header', {}, button('‹', menu, 'chip', { 'aria-label': 'Back', 'data-testid': 'back' }), h('b', {}, `Pip’s den ${save.den.length}/${ITEMS.length}`), h('span', { class: 'chip' }, `◈ ${save.coins}`)),
+    room,
+    h('div', { class: 'shop' }, ...ITEMS.slice().sort((a, b) => a.cost - b.cost).map((item) => {
+      const owned = save.den.includes(item.id);
+      return h('button', { type: 'button', class: `item${owned ? ' owned' : ''}`, disabled: owned || save.coins < item.cost, 'data-testid': `item-${item.id}`,
+        onclick: () => {
+          if (!buy(save, item.id)) return;
+          store(save);
+          sound('win', save.sound);
+          den();
+        } }, h('b', {}, item.name), h('small', {}, owned ? '✓' : `◈ ${item.cost}`));
+    })),
+  ));
+  paint();
+  window.scrollTo(0, 0);
 }
 
 function levels(g: Puzzle): void {
@@ -92,7 +129,7 @@ function start(g: Puzzle, level: number, step = -1): void {
     hintButton.textContent = hintLabel();
   }
   const end = (nodes: HTMLElement[]) => setTimeout(() => {
-    overlay.replaceChildren(h('div', { class: 'sheet', role: 'dialog' }, ...nodes));
+    overlay.prepend(h('div', { class: 'sheet', role: 'dialog' }, ...nodes));
     overlay.hidden = false;
   }, 550);
   const leaveLevel = async (go: () => void) => {
@@ -136,7 +173,9 @@ function start(g: Puzzle, level: number, step = -1): void {
         store(save);
         double.textContent = `+${coins * 2} ◈ ✓`;
       }), 'soft');
+      setTimeout(() => overlay.append(confetti()), 600);
       end([
+        pip(PIP, 110, 'happy'),
         h('p', { class: 'stars', 'aria-label': `${earned} of 3 stars` }, '★'.repeat(earned) + '☆'.repeat(3 - earned)),
         h('h2', {}, earned === 3 ? 'Brilliant!' : 'Solved!'),
         ...(coins ? [double] : []),
@@ -148,9 +187,15 @@ function start(g: Puzzle, level: number, step = -1): void {
       if (ended) return;
       ended = true;
       sound('lose', save.sound);
-      end([h('h2', {}, reason), button('Try again ↻', () => start(g, level, step), 'big', { 'data-testid': 'again' }), button('Menu', menu, 'soft')]);
+      end([pip(PIP, 110, 'sad'), h('h2', {}, reason), button('Try again ↻', () => start(g, level, step), 'big', { 'data-testid': 'again' }), button('Menu', menu, 'soft')]);
     },
   });
+  // First visit to a game: point at the first move.
+  if (level === 0 && g.id !== 'memory' && !save.stars[g.id]?.length) {
+    const [first, second] = board.solution();
+    for (const id of g.id === 'water' ? [first, second] : [first]) area.querySelector(`[data-testid="${id}"]`)?.classList.add('hinted');
+    area.addEventListener('pointerup', () => area.querySelectorAll('.hinted').forEach((el) => el.classList.remove('hinted')), { once: true });
+  }
 }
 
 addEventListener('pointerdown', () => music(save.sound));
