@@ -67,3 +67,5 @@ quran.com page for 2:228 is a DIVORCE (iddah) verse: «Taloq qilingan ayollar uc
 
 ## NOTE for the Dec 30 reel (series part 5, Muslim hadith)
 Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.» (not "solih ayoldir"). Do not cite a collection number unless a reliable Uzbek page gives it. Dec 31 (part 6, Muslim 1469) still has no reliable Uzbek page: find one or skip.
+
+## POSTED 2026-12-29 20:30 Tashkent — reel-dec29 (Nahl 16:72), Instagram media id 17945056791405613. Text/caption exactly as logged above.
