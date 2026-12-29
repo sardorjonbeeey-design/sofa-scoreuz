@@ -101,3 +101,8 @@ Known fixes for the stock series (checked Dec 26, apply when that day comes):
 
 ## STOP-SHIP (added 2026-12-28): series part 4 (Dec 29) must NOT use Baqara 2:228
 Baqara 2:228 is a divorce (iddah) verse; its last two sentences ("haqlari ham bordir... erkaklarga ustun daraja bordir") must not be posted alone as a marriage-rights message. Replace the Dec 29 reel with a verified spouse/marriage verse not posted in the last 30 days (see SOURCES.md), or skip and report. Stories for Dec 29 were already rebuilt (Sharh 94:5-6, Taha 20:25-26). Series parts 5-7: re-check the same way (context of each verse/hadith must be fully read before using a fragment).
+
+## 2026-12-29 notes
+- Dec 29 reel was replaced (Baqara 2:228 stopped): posted Nahl 16:72 verbatim (see SOURCES.md).
+- Part 5 (Dec 30): use muslim.uz wording «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.»; no collection number unless a reliable Uzbek page gives it.
+- Before building a story or reel, check Windsor captions for the last 30 days: Isro 17:24 (Dec 4), Furqon 25:74 (Dec 5), Rum 30:21 (Dec 3) are inside the window until Jan 2-4.

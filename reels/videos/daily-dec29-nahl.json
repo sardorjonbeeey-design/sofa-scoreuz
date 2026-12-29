@@ -1,0 +1,85 @@
+{
+  "id": "daily-dec29-nahl",
+  "scene": "land",
+  "scene_t": 6.56,
+  "duration": 18.68,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "وَاللَّهُ جَعَلَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا",
+    "arabic_highlight": "أَزْوَاجًا",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Nahl surasi · 16:72",
+    "arabic_size": 44,
+    "series": "Nikoh oyatlari · 4",
+    "highlight_at": 9.34,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.08,
+      "text": "Juftingizni sizga kim bergan?",
+      "highlight": [
+        "kim"
+      ]
+    },
+    {
+      "start": 2.4,
+      "end": 6.08,
+      "text": "Alloh sizlarga\noʻzlaringizdan\njuft(halol)lar qildi"
+    },
+    {
+      "start": 6.56,
+      "end": 13.52,
+      "text": "va sizlarga\njuftlaringizdan bolalar va\nnabiralar qildi hamda\nsizlarga pok rizqlarni\nberdi.",
+      "highlight": [
+        "juftlaringizdan"
+      ]
+    },
+    {
+      "start": 13.6,
+      "end": 15.92,
+      "text": "Bu oyatni\njuftingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 16.02,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_blossom",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 58,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

@@ -51,3 +51,19 @@ Only these three verses are on screen, verbatim; the only own words are «Bu qis
 quran.com page for 2:228 is a DIVORCE (iddah) verse: «Taloq qilingan ayollar uch qur'u kutarlar... Va yaxshilik ila ularning burchlari muqobilida haqlari ham bordir. Va erkaklarga ulardan ustun daraja bordir.» Quoting only the last two sentences under a "marriage rights" hook strips the context and can mislead. Do NOT post the stored part-4 reel. Replace it with a verified marriage/spouse verse that is not in the 30-day no-repeat window (candidate: Niso 4:1 first sentence; open the quran.com uz page, copy verbatim, rebuild voice) or skip the day and say why.
 
 ## POSTED 2026-12-28 20:30 Tashkent — reel-dec28 (Tahrim 66:11), Instagram media id 17963679192332105. Text/caption exactly as logged above.
+
+## 2026-12-29 · reel-dec29 (Nahl 16:72; replaces the stored Baqara 2:228 part 4 — STOP-SHIP) — scraped 2026-12-29
+- Source: quran.com Uzbek translation id 55 https://quran.com/an-nahl/72/translations/uz?translations=55 (page read in full). First sentence copied exactly (backtick -> ʻ only; footnote marker dropped):
+  «Alloh sizlarga o`zlaringizdan juft(halol)lar qildi va sizlarga juftlaringizdan bolalar va nabiralar qildi hamda sizlarga pok rizqlarni berdi.»
+- Second sentence of the verse (not used; it is a rebuke about disbelievers): «Botilga iymon keltiradilar-u, Allohning ne'matiga kufr keltiradilarmi?!». Trimming to the first full sentence is allowed by the rules; caption/story do not claim more than the sentence says.
+- Arabic on screen: وَاللَّهُ جَعَلَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا (matches the page's Arabic والله جعل لكم من انفسكم ازواجا; diacritics added).
+- Hook «Juftingizni sizga kim bergan?» and closing «Bu oyatni juftingizga yuboring.» are my own words (a question and a call to action, no religious claim).
+- 30-day check (Windsor captions): Nahl 16:72 not posted before. Baqara 2:228 stopped, never posted as a reel.
+
+## 2026-12-29 · stories for 2026-12-30 — scraped 2026-12-29
+- story-dec30-1: «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.» — muslim.uz (O'zbekiston musulmonlari idorasi) https://muslim.uz/uz/e/post/1144-qanday-qilib-allohning-tavfiqiga-loyiq-bo-la-olamiz-2-qism , scraped in full; text copied exactly. That page does not give the hadith collection number, so the story says only "Hadis · muslim.uz" (the number Muslim 1467 comes only from a social-media excerpt and is NOT verified). The Arabic line was removed from the story because the page says "soliha juft" while the Arabic I had says "al-mar'a al-salihah"; no unverified Arabic is shown.
+- story-dec30-2: plain question (Sizning eng katta boyligingiz nima? Uni bugun eslating.), no verse, no source needed.
+- story-dec30-3: «Ey Robbimiz, bizga Oʻz huzuringdan rahmat bergin va ishimizni oʻzing toʻgʻrilagin.» (Kahf 18:10, the quoted dua inside the verse) — quran.com Uzbek id 55 https://quran.com/al-kahf/10/translations/uz?translations=55 , scraped in full (backtick -> ʻ). Arabic ربنا آتنا من لدنك رحمة وهيئ لنا من أمرنا رشدا matches the page. Replaces Isro 17:24 (posted Dec 4, inside the 30-day no-repeat window).
+
+## NOTE for the Dec 30 reel (series part 5, Muslim hadith)
+Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.» (not "solih ayoldir"). Do not cite a collection number unless a reliable Uzbek page gives it. Dec 31 (part 6, Muslim 1469) still has no reliable Uzbek page: find one or skip.
