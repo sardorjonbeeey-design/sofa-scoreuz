@@ -1,0 +1,57 @@
+{
+ "tot": 23.0,
+ "end_s": 20.0,
+ "close_s": 17.6,
+ "hook": "Ichingizdagi ogʻirlikni <b>kimga</b> aytasiz?",
+ "close": "Bu oyatni ichi ogʻir insonga <b>yuboring.</b>",
+ "av": "D",
+ "name": "Doʻst",
+ "items": [
+  {
+   "kind": "msg",
+   "side": "in",
+   "s": 1.2,
+   "e": 6.9,
+   "top": 0,
+   "html": "Bugun ichim juda ogʻir…"
+  },
+  {
+   "kind": "typing",
+   "side": "out",
+   "s": 3.6,
+   "e": 5.0,
+   "top": 100
+  },
+  {
+   "kind": "msg",
+   "side": "out",
+   "s": 5.0,
+   "e": 6.9,
+   "top": 100,
+   "html": "Bir oyat yuboraman."
+  },
+  {
+   "kind": "verse",
+   "s": 6.7,
+   "top": 0,
+   "who": "Yaʼqub alayhissalom:",
+   "ar": "إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ",
+   "uz": "«Albatta, men dardu hasratimdan faqat Allohning Oʻziga shikoyat qilmoqdaman va Allohdan siz bilmagan narsani bilurman.»",
+   "ref": "Yusuf surasi · 12:86"
+  },
+  {
+   "kind": "typing",
+   "side": "in",
+   "s": 14.6,
+   "e": 15.9,
+   "top": 400
+  },
+  {
+   "kind": "msg",
+   "side": "in",
+   "s": 15.9,
+   "top": 400,
+   "html": "Rahmat. Yengil tortdim."
+  }
+ ]
+}

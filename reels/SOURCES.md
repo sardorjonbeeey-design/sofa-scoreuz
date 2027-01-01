@@ -79,3 +79,11 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - Hook «Janjaldan keyin kim birinchi yarashadi?» and closing «Bu oyatni juftingizga yuboring.» are my own words (no religious claim).
 
 ## MISSED DAYS (not posted, because the session was idle when the scheduled tasks fired): 2026-12-30 (reel part 5 + stories), 2026-12-31 (reel part 6 + stories), 2027-01-01 stories 1-3. Stored Dec 30/31 reels still contain unverified wording and must not be posted as-is.
+
+## 2027-01-01 · trial-chat (Yusuf 12:86, Trial Reel, silent + music) — scraped 2027-01-01; POSTED as Trial Reel ~21:10 Tashkent, media id 18109902998644561
+- Source: quran.com Uzbek translation id 55 https://quran.com/yusuf/86/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ; leading "U:" replaced by the label "Yaʼqub alayhissalom:"; the source's own closing quote is missing, we close it):
+  «Albatta, men dardu hasratimdan faqat Allohning O`ziga shikoyat qilmoqdaman va Allohdan siz bilmagan narsani bilurman.»
+- Arabic consonants checked against the page: قال انما اشكو بثي وحزني الى الله (shown vocalized: إِنَّمَا أَشْكُو بَثِّي وَحُزْنِي إِلَى اللَّهِ; harakat from standard print, not from the page).
+- 30-day check: Yusuf 12:86 not posted before.
+- Own words (no religious claim): hook «Ichingizdagi ogʻirlikni kimga aytasiz?», chat lines «Bugun ichim juda ogʻir…», «Bir oyat yuboraman.», «Rahmat. Yengil tortdim.», closing «Bu oyatni ichi ogʻir insonga yuboring.» No "sen/siz" mixing.
+- Audio: original ambient music generated locally (reels/qissa/trial_music.py), no third-party audio.

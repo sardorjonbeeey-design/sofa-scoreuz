@@ -106,3 +106,6 @@ Baqara 2:228 is a divorce (iddah) verse; its last two sentences ("haqlari ham bo
 - Dec 29 reel was replaced (Baqara 2:228 stopped): posted Nahl 16:72 verbatim (see SOURCES.md).
 - Part 5 (Dec 30): use muslim.uz wording «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.»; no collection number unless a reliable Uzbek page gives it.
 - Before building a story or reel, check Windsor captions for the last 30 days: Isro 17:24 (Dec 4), Furqon 25:74 (Dec 5), Rum 30:21 (Dec 3) are inside the window until Jan 2-4.
+
+## DAILY TRIAL REEL (user decision 2027-01-01: "regular concept + 1 trial video per day, but the trial is something different, new")
+- Every day: the regular reel (20:30, brand look, as above) PLUS one TRIAL reel. The trial is posted at **18:00 Asia/Tashkent** (task "Sakinat trial", runs 17:53)  [left out to save space] eady posted and check their results.
