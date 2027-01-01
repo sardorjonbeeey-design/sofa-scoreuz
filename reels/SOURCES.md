@@ -69,3 +69,13 @@ quran.com page for 2:228 is a DIVORCE (iddah) verse: «Taloq qilingan ayollar uc
 Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir matohdir, dunyoning eng yaxshi matohi esa soliha juftdir.» (not "solih ayoldir"). Do not cite a collection number unless a reliable Uzbek page gives it. Dec 31 (part 6, Muslim 1469) still has no reliable Uzbek page: find one or skip.
 
 ## POSTED 2026-12-29 20:30 Tashkent — reel-dec29 (Nahl 16:72), Instagram media id 17945056791405613. Text/caption exactly as logged above.
+
+## 2027-01-01 · reel-jan01 (Niso 4:128, series part 7) — scraped 2027-01-01; POSTED 2027-01-01 ~20:55 Tashkent, Instagram media id 18196404262405742
+- Source: quran.com Uzbek translation id 55 https://quran.com/an-nisa/128/translations/uz?translations=55 (page read in full). First two sentences copied exactly (backtick -> ʻ; footnote marker dropped):
+  «Agar ayol kishi o`z eridan nafrat va yuz o`girish sodir bo`lishidan qo`rqsa, ikkovlari o`zaro sulhga kelishishlarida gunoh yo`q. Sulh yaxshidir.»
+- Rest of the verse (not used): «Nafslar qizg`anishga hozirdir. Agar yaxshilik va taqvo qilsangiz, albatta, Alloh nima qilayotganingizdan xabardor Zotdir.»
+- The verse's context (wife fearing her husband's aversion) is kept in the quoted first sentence; the old stored wording «Sulh yaxshidir» alone + «Alloh er-xotinga yarashishni o'rgatgan» was removed.
+- Arabic وَالصُّلْحُ خَيْرٌ matches the page. 30-day check: Niso 4:128 not posted before.
+- Hook «Janjaldan keyin kim birinchi yarashadi?» and closing «Bu oyatni juftingizga yuboring.» are my own words (no religious claim).
+
+## MISSED DAYS (not posted, because the session was idle when the scheduled tasks fired): 2026-12-30 (reel part 5 + stories), 2026-12-31 (reel part 6 + stories), 2027-01-01 stories 1-3. Stored Dec 30/31 reels still contain unverified wording and must not be posted as-is.

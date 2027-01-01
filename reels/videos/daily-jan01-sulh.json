@@ -1,0 +1,85 @@
+{
+  "id": "daily-jan01-sulh",
+  "scene": "land",
+  "scene_t": 12.32,
+  "duration": 18.92,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "وَالصُّلْحُ خَيْرٌ",
+    "arabic_highlight": "الصُّلْحُ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Niso surasi · 4:128",
+    "arabic_size": 42,
+    "series": "Nikoh oyatlari · 7",
+    "highlight_at": 12.96,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.88,
+      "text": "Janjaldan keyin kim birinchi yarashadi?",
+      "highlight": [
+        "kim"
+      ]
+    },
+    {
+      "start": 2.96,
+      "end": 12.24,
+      "text": "Agar ayol kishi oʻz eridan\nnafrat va yuz oʻgirish sodir\nboʻlishidan qoʻrqsa,\nikkovlari oʻzaro sulhga\nkelishishlarida gunoh yoʻq."
+    },
+    {
+      "start": 12.32,
+      "end": 13.92,
+      "text": "Sulh yaxshidir.",
+      "highlight": [
+        "Sulh"
+      ]
+    },
+    {
+      "start": 14.0,
+      "end": 16.16,
+      "text": "Bu oyatni\njuftingizga\nyuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 16.26,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_pines",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 54,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}
