@@ -108,4 +108,17 @@ Baqara 2:228 is a divorce (iddah) verse; its last two sentences ("haqlari ham bo
 - Before building a story or reel, check Windsor captions for the last 30 days: Isro 17:24 (Dec 4), Furqon 25:74 (Dec 5), Rum 30:21 (Dec 3) are inside the window until Jan 2-4.
 
 ## DAILY TRIAL REEL (user decision 2027-01-01: "regular concept + 1 trial video per day, but the trial is something different, new")
-- Every day: the regular reel (20:30, brand look, as above) PLUS one TRIAL reel. The trial is posted at **18:00 Asia/Tashkent** (task "Sakinat trial", runs 17:53)  [left out to save space] eady posted and check their results.
+- Every day: the regular reel (20:30, brand look, as above) PLUS one TRIAL reel.
+- The trial is posted at **18:00 Asia/Tashkent** by the task "Sakinat trial" (it runs 17:53). It never replaces the regular reel and does not count toward the "Har kuni bir oyat" promise.
+- **Different and new:** the trial is NOT the regular look (cream background + framed night card + spoken voice). Each day use a format that has not been used in the last 7 days (see reels/TRIALS.md). Format menu, all silent + original music (reels/qissa/trial_music.py), so no Poyo voice credits:
+  1. Chat POV (built 2027-01-01: reels/html/trial_chat.py + trial_chat_spec_jan01.json): a friend texts, the verse arrives as a message.
+  2. Qissa silent story (reels/html/qissa_build.py): a prophet story as 4-6 text beats over a scene (no prophet figure: light only).
+  3. Quiz: a fact question about the Quran, answer revealed after 3s (only facts confirmed on quran.com).
+  4. Kinetic text: one verse, words appearing one at a time over slow motion.
+  5. Dua countdown: "3 ta qisqa duo" as a numbered list, each verbatim.
+  6. Night-sky / window / rain mood loop with one verse and a send-to line.
+  Keep each 15-25s. Hook on screen at 0s with NO fade-in. Text inside the iPhone safe area (top 190px free, bottom 250px free). End card: Like / Ulash / Comment + @18.sakinat.
+- Wording rules are identical to regular posts: verbatim from a reliable Uzbek source, logged in reels/SOURCES.md, no mixed sen/siz, no claims beyond the text. Not the same verse as the regular reel of the same day, and not a verse from the 30-day list.
+- Posting: Windsor instagram_upload_video -> curl link -> instagram_create_video_post with share_to_feed false and trial_params {"graduation_strategy": "MANUAL"}. Prebuilt files: reels/schedule/trial/reel-trial-<mon><dd>.mp4 + caption-trial-<mon><dd>.txt. If missing at 17:53, build it then (about 6 min) and post when ready. Never post the same trial twice (check get_action_history first).
+- Building tomorrow's trial is part of the "Sakinat reel" run (night step); upload the trial file and caption to Drive.
+- Results: the reel run (it already calls Windsor once) reads the trial posted the day before (~30h after posting; Windsor lags ~1 day; trials may undercount views) and appends views / skip rate / shares / verdict to reels/TRIALS.md. Winner rule is in TRIALS.md. A winner is rebuilt as a regular reel within 48h; a format that fails twice is dropped.
