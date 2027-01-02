@@ -1,0 +1,33 @@
+{
+ "tot": 28.0,
+ "end_s": 25.0,
+ "close_s": 22.6,
+ "hook": "Qaysi <b>3 ta</b> duoni bugun yodlaysiz?",
+ "close": "Bu duolarni <b>yaqiningizga</b> yuboring.",
+ "cards": [
+  {
+   "s": 2.6,
+   "e": 9.0,
+   "lab": "1 / 3 · Zulmatda aytilgan duo",
+   "ar": "لَا إِلَٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ",
+   "uz": "«Sendan oʻzga iloh yoʻq, Sen poksan, albatta, men zolimlardan boʻldim.»",
+   "ref": "Anbiyo surasi · 21:87"
+  },
+  {
+   "s": 9.0,
+   "e": 15.6,
+   "lab": "2 / 3 · Magʻfirat va rahm soʻrash",
+   "ar": "رَبِّ اغْفِرْ وَارْحَمْ وَأَنتَ خَيْرُ الرَّاحِمِينَ",
+   "uz": "«Ey Robbim, magʻfirat qil, rahim qil. Oʻzing rahim qilguvchilarning yaxshisisan.»",
+   "ref": "Muʼminun surasi · 23:118"
+  },
+  {
+   "s": 15.6,
+   "e": 22.2,
+   "lab": "3 / 3 · Ota-ona va moʻminlar uchun",
+   "ar": "رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ",
+   "uz": "«Ey Robbimiz, meni, ota-onamni va moʻminlarni hisob qilinadigan kuni magʻfirat aylagin.»",
+   "ref": "Ibrohim surasi · 14:41"
+  }
+ ]
+}

@@ -98,3 +98,13 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - Arabic from the same page (tafsir excerpt, vocalized): رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ (without the opening قَالَا).
 - 30-day check: A'rof 7:23 not posted before.
 - story-jan02-2 (question «Bugun kimga yaxshi gap aytdingiz?», media id 18044684396907423) has no verse and needs no source.
+
+## 2027-01-02 · trial-dua3 (3 duas, Trial Reel, silent + music) — scraped 2027-01-02; POSTED as Trial Reel 18:07 Tashkent, media id 18112834223208398
+- Source: quran.com Uzbek translation id 55, pages read in full. Copied exactly (backtick -> ʻ; the lead-ins «Zulmatlarda turib:» and «Sen: … deb ayt» and the closers «deb nido qildi» / «deb ayt» dropped; quote closed):
+  - 21:87 https://quran.com/al-anbiya/87/translations/uz?translations=55 — «Sendan o`zga iloh yo`q, Sen poksan, albatta, men zolimlardan bo`ldim»
+  - 23:118 https://quran.com/al-muminun/118/translations/uz?translations=55 — «Ey Robbim, mag`firat qil, rahim qil. O`zing rahim qilguvchilarning yaxshisisan»
+  - 14:41 https://quran.com/ibrahim/41/translations/uz?translations=55 — «Ey Robbimiz, meni, ota-onamni va mo`minlarni hisob qilinadigan kuni mag`firat aylagin»
+- Arabic consonants checked against the pages; vowel marks for 21:87 and 23:118 come from the vocalized excerpts on the same pages, for 14:41 from standard print.
+- Card labels are neutral descriptions (no claim beyond the text): «Zulmatda aytilgan duo» (the page says «Zulmatlarda turib»), «Magʻfirat va rahm soʻrash», «Ota-ona va moʻminlar uchun».
+- 30-day check: none of the three verses was posted before (Ibrohim 14:40 was posted Dec 23, a different verse).
+- First render used ʼ instead of ʻ in «moʻminlarni» (card 3 + caption); caught before posting and rebuilt.
