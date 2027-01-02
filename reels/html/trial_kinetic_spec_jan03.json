@@ -1,0 +1,11 @@
+{
+ "tot": 27.0, "start_s": 3.0, "end_s": 24.2, "close_s": 20.8, "fade_s": 20.2, "ref_s": 17.6,
+ "hook": "Sizga yomonlik qilganga <b>nima</b> qilasiz?",
+ "ref": "Fussilat surasi · 41:34",
+ "close": "Bu oyatni <b>xafa</b> yurgan insonga yuboring.",
+ "lines": [
+  {"words": ["Yaxshilik","bilan","yomonlik","barobar","boʻlmas."], "gap": 0.42, "pause": 0.9},
+  {"words": ["Sen","*yaxshilik","boʻlgan","narsa","ila","dafʼ","qil."], "gap": 0.42, "pause": 1.0},
+  {"words": ["Koʻribsanki,","sen","bilan","orasida","adovati","bor","kimsa","xuddi","*sodiq","*doʻstdek","boʻlur."], "gap": 0.40, "pause": 1.0}
+ ]
+}

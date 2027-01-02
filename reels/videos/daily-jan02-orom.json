@@ -1,0 +1,84 @@
+{
+  "id": "daily-jan02-orom",
+  "scene": "land",
+  "scene_t": 7.28,
+  "duration": 16.91,
+  "caption_y": 858,
+  "illustration_box": [
+    110,
+    320,
+    610,
+    820
+  ],
+  "palette": {
+    "ink": "#3B352C",
+    "muted": "#7A7265",
+    "faint": "#A79E90",
+    "highlight": "#F2D98B",
+    "gold": "#C9A227",
+    "bg": "#F1E4DA"
+  },
+  "header": {
+    "y": 242,
+    "arabic": "أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+    "arabic_highlight": "تَطْمَئِنُّ",
+    "translation": "«Alloh taolo aytadi»",
+    "reference": "Raʼd surasi · 13:28",
+    "arabic_size": 42,
+    "highlight_at": 8.88,
+    "translation_size": 22
+  },
+  "captions": [
+    {
+      "start": 0.0,
+      "end": 2.08,
+      "text": "Qalbingiz nega bezovta?",
+      "highlight": [
+        "bezovta?"
+      ]
+    },
+    {
+      "start": 2.12,
+      "end": 7.2,
+      "text": "Iymon keltirganlar va\nAllohning zikri ila\nqalblari orom topganlar."
+    },
+    {
+      "start": 7.28,
+      "end": 11.28,
+      "text": "Ayo, Allohning zikri ila\nqalblar orom topmasmi?",
+      "highlight": [
+        "orom"
+      ]
+    },
+    {
+      "start": 11.36,
+      "end": 14.16,
+      "text": "Bu oyatni bezovta yurgan\ninsonga yuboring.",
+      "highlight": [
+        "yuboring."
+      ]
+    }
+  ],
+  "end_card": {
+    "start": 14.26,
+    "icons": true,
+    "sub": "@18.sakinat"
+  },
+  "land": "b_bench",
+  "cap_css": ".ln{font-size:34px}",
+  "hook_big": true,
+  "hook_size": 54,
+  "hook_y": 560,
+  "card": {
+    "x": 155,
+    "y": 378,
+    "w": 410,
+    "h": 410,
+    "s0": 1.36,
+    "fy": 1.0
+  },
+  "safe": {
+    "left": 65,
+    "width": 520
+  }
+}

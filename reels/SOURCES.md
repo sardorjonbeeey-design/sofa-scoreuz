@@ -108,3 +108,18 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - Card labels are neutral descriptions (no claim beyond the text): «Zulmatda aytilgan duo» (the page says «Zulmatlarda turib»), «Magʻfirat va rahm soʻrash», «Ota-ona va moʻminlar uchun».
 - 30-day check: none of the three verses was posted before (Ibrohim 14:40 was posted Dec 23, a different verse).
 - First render used ʼ instead of ʻ in «moʻminlarni» (card 3 + caption); caught before posting and rebuilt.
+
+## 2027-01-02 · reel-jan02 (regular, Raʼd 13:28) — scraped 2027-01-02; posted 20:30 Tashkent
+- Source: quran.com Uzbek translation id 55 https://quran.com/ar-rad/28/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ not needed): «Iymon keltirganlar va Allohning zikri ila qalblari orom topganlar. Ayo, Allohning zikri ila qalblar orom topmasmi?» (the page's footnote marker "1" dropped).
+- Arabic: أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ (consonants match the page; vowel marks standard print).
+- Own words only: hook «Qalbingiz nega bezovta?» and closing «Bu oyatni bezovta yurgan insonga yuboring.» (no claim beyond the verse). 30-day check: 13:28 not posted before (13:23 was Dec 24).
+
+## 2027-01-03 stories (prebuilt on Jan 2) — scraped 2027-01-02
+- story-jan03-1: Toha 20:46 https://quran.com/ta-ha/46/translations/uz?translations=55 . Page text: «U zot: «Qo`rqmanglar! Albatta, Men sizlar bilanman, eshitaman va ko`raman.» ; lead-in «U zot:» dropped, inner quote copied exactly (` -> ʻ). Arabic lā takhāfā innanī maʿakumā asmaʿu wa arā.
+- story-jan03-2: plain question «Bugun kimni eslab duo qildingiz?», no verse/hadith, no source needed.
+- story-jan03-3: Baqara 2:127 https://quran.com/al-baqarah/127/translations/uz?translations=55 . Page text: «Ibrohim bilan Ismoil «Ey Robbimiz, bizdan qabul et, albatta, Sening O`zing eshituvchi, biluvchi Zotsan», deb Baytning poydevorlarini ko`tarayotganini esla.» ; inner dua copied exactly (` -> ʻ), closing quote replaced by a full stop. Chose this over Baqara 2:250 (its dua is about victory over an enemy army and could be misread out of context).
+
+## 2027-01-03 · trial-kinetic (Kinetic text, Trial Reel, silent + music) — prebuilt 2027-01-02, to be posted 18:00 Tashkent on Jan 3
+- Source: quran.com Uzbek translation id 55 https://quran.com/fussilat/34/translations/uz?translations=55 (page read in full, scraped 2027-01-02). Copied exactly (` -> ʻ; the page's ' in daf' -> ʼ; footnote marker "1" dropped): «Yaxshilik bilan yomonlik barobar boʻlmas. Sen yaxshilik boʻlgan narsa ila dafʼ qil. Koʻribsanki, sen bilan orasida adovati bor kimsa xuddi sodiq doʻstdek boʻlur.»
+- Own words only: hook «Sizga yomonlik qilganga nima qilasiz?» and closing «Bu oyatni xafa yurgan insonga yuboring.» (no ruling, no claim beyond the verse). 30-day check: Fussilat 41:34 not posted before.
+- Music: original, synthesized locally (no third-party audio).
