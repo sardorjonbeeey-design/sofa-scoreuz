@@ -123,3 +123,4 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - Source: quran.com Uzbek translation id 55 https://quran.com/fussilat/34/translations/uz?translations=55 (page read in full, scraped 2027-01-02). Copied exactly (` -> ʻ; the page's ' in daf' -> ʼ; footnote marker "1" dropped): «Yaxshilik bilan yomonlik barobar boʻlmas. Sen yaxshilik boʻlgan narsa ila dafʼ qil. Koʻribsanki, sen bilan orasida adovati bor kimsa xuddi sodiq doʻstdek boʻlur.»
 - Own words only: hook «Sizga yomonlik qilganga nima qilasiz?» and closing «Bu oyatni xafa yurgan insonga yuboring.» (no ruling, no claim beyond the verse). 30-day check: Fussilat 41:34 not posted before.
 - Music: original, synthesized locally (no third-party audio).
+- reel-jan02 POSTED to @18.sakinat at 20:31 Tashkent (15:31 UTC), verified in Windsor data (timestamp 2027-01-02T15:31:01+0000). The create_video_post call timed out at 60s; the post had gone through, no duplicate.
