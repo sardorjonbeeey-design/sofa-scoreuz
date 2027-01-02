@@ -87,3 +87,8 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - 30-day check: Yusuf 12:86 not posted before.
 - Own words (no religious claim): hook «Ichingizdagi ogʻirlikni kimga aytasiz?», chat lines «Bugun ichim juda ogʻir…», «Bir oyat yuboraman.», «Rahmat. Yengil tortdim.», closing «Bu oyatni ichi ogʻir insonga yuboring.» No "sen/siz" mixing.
 - Audio: original ambient music generated locally (reels/qissa/trial_music.py), no third-party audio.
+
+## 2027-01-02 · story-jan02-1 (Baqara 2:153) — scraped 2027-01-02; POSTED as story 13:00 Tashkent, media id 18126499699959731
+- Source: quran.com Uzbek translation id 55 https://quran.com/al-baqarah/153/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ; footnote marker dropped): «Ey, iymon keltirganlar! Sabr va namoz ila madad so`ranglar. Albatta, Alloh sabrlilar bilandir.»
+- No Arabic on the story. 30-day check: Baqara 2:153 not posted before (2:152 was, a different verse).
+- Stories 2 and 3 for Jan 2 are still to be built by their tasks (14:30 question, 16:00 evening dua).
