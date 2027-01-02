@@ -92,3 +92,9 @@ Rebuild the voice and caption with the muslim.uz wording above: «Dunyo bir mato
 - Source: quran.com Uzbek translation id 55 https://quran.com/al-baqarah/153/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ; footnote marker dropped): «Ey, iymon keltirganlar! Sabr va namoz ila madad so`ranglar. Albatta, Alloh sabrlilar bilandir.»
 - No Arabic on the story. 30-day check: Baqara 2:153 not posted before (2:152 was, a different verse).
 - Stories 2 and 3 for Jan 2 are still to be built by their tasks (14:30 question, 16:00 evening dua).
+
+## 2027-01-02 · story-jan02-3 (A'rof 7:23, evening dua) — scraped 2027-01-02; POSTED as story 16:00 Tashkent, media id 18090500216753027
+- Source: quran.com Uzbek translation id 55 https://quran.com/al-araf/23/translations/uz?translations=55 (page read in full). Copied exactly (backtick -> ʻ; the lead-in "Ikkovlari:" and the closing "– dedilar" dropped, quote closed): «Ey Robbimiz, biz o`zimizga zulm qildik. Agar Sen bizni mag`firat qilmasang va bizga rahim qilmasang, albatta, ziyon ko`rganlardan bo`lamiz.»
+- Arabic from the same page (tafsir excerpt, vocalized): رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ (without the opening قَالَا).
+- 30-day check: A'rof 7:23 not posted before.
+- story-jan02-2 (question «Bugun kimga yaxshi gap aytdingiz?», media id 18044684396907423) has no verse and needs no source.
